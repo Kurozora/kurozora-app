@@ -348,30 +348,35 @@ class EpisodesListCollectionViewController: ListCollectionViewController, Sectio
 		guard let userID = User.current?.id, !self.episodeIdentities.isEmpty else { return }
 		let userIdentity = UserIdentity(id: userID)
 		let episodeIDs = self.episodeIdentities.map(\.id)
+		var hasChanges = false
 
-		do {
-			let requestedIDs = episodeIDs.map(\.rawValue)
-			let cachedETag = WatchedStore.shared.etag(forRequestedIDs: requestedIDs)
-			let overlayResult = try await KService
-				.watchedOverlay(forUser: userIdentity, episodes: episodeIDs)
-				.response(ifNoneMatch: cachedETag)
+		for startIndex in stride(from: 0, to: episodeIDs.count, by: WatchedOverlayRequest.maximumEpisodeCount) {
+			let batchIDs = Array(episodeIDs[startIndex ..< min(startIndex + WatchedOverlayRequest.maximumEpisodeCount, episodeIDs.count)])
+			let requestedIDs = batchIDs.map(\.rawValue)
 
-			// A 304 means the cache already reflects the current state.
-			guard case .modified(let response, let etag) = overlayResult else { return }
+			do {
+				let cachedETag = WatchedStore.shared.etag(forRequestedIDs: requestedIDs)
+				let overlayResult = try await KService
+					.watchedOverlay(forUser: userIdentity, episodes: batchIDs)
+					.response(ifNoneMatch: cachedETag)
 
-			// Record the overlay in the cache.
-			WatchedStore.shared.apply(response.data, requestedIDs: requestedIDs)
-			WatchedStore.shared.setETag(etag, forRequestedIDs: requestedIDs)
+				guard case .modified(let response, let etag) = overlayResult else { continue }
 
-			// `apply(unchanged-snapshot)` is a no-op; mark every item for reconfiguration explicitly.
-			await MainActor.run { [weak self] in
-				guard let self = self else { return }
-				var newSnapshot = self.dataSource.snapshot()
-				newSnapshot.reconfigureItems(newSnapshot.itemIdentifiers)
-				self.dataSource.apply(newSnapshot)
+				WatchedStore.shared.apply(response.data, requestedIDs: requestedIDs)
+				WatchedStore.shared.setETag(etag, forRequestedIDs: requestedIDs)
+				hasChanges = true
+			} catch {
+				print("watchedOverlay fetch failed: \(error.localizedDescription)")
 			}
-		} catch {
-			print("watchedOverlay fetch failed: \(error.localizedDescription)")
+		}
+
+		guard hasChanges else { return }
+
+		await MainActor.run { [weak self] in
+			guard let self = self else { return }
+			var newSnapshot = self.dataSource.snapshot()
+			newSnapshot.reconfigureItems(newSnapshot.itemIdentifiers)
+			self.dataSource.apply(newSnapshot)
 		}
 	}
 
@@ -481,19 +486,23 @@ class EpisodesListCollectionViewController: ListCollectionViewController, Sectio
 		self.collectionView.safeScrollToItem(at: IndexPath(item: lastItem, section: 0), at: .centeredVertically, animated: true)
 	}
 
+	/// Scrolls to the last watched episode.
 	fileprivate func goToLastWatchedEpisode() async {
-		guard let episodes = self.cache as? [IndexPath: Episode] else {
-			await self.goToLastEpisode()
-			return
+		await self.loadRemainingEpisodes()
+
+		let lastWatchedItemKind = self.dataSource.snapshot().itemIdentifiers.last { itemKind in
+			switch itemKind {
+			case .episodeIdentity(let episodeIdentity):
+				return WatchedStore.shared.status(forEpisodeID: episodeIdentity.id.rawValue) == .watched
+			}
 		}
 
-		if let lastWatchedEpisode = episodes.sorted(by: { $0.value.attributes.number < $1.value.attributes.number }).first(where: { _, episode in
-			episode.watchStatus == .notWatched
-		}) {
-			self.collectionView.safeScrollToItem(at: lastWatchedEpisode.key, at: .centeredVertically, animated: true)
-		} else {
-			await self.goToLastEpisode()
-		}
+		guard
+			let lastWatchedItemKind = lastWatchedItemKind,
+			let indexPath = self.dataSource.indexPath(for: lastWatchedItemKind)
+		else { return }
+
+		self.collectionView.safeScrollToItem(at: indexPath, at: .centeredVertically, animated: true)
 	}
 
 	/// Requests every remaining page of episodes.
