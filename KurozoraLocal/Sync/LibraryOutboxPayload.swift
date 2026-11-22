@@ -25,6 +25,6 @@ nonisolated struct LibraryOutboxPayload: Codable, Sendable {
 	/// The submitted review text, for `rate`.
 	var reviewDescription: String?
 
-	/// Raw value of the target `WatchStatus`, for `setEpisodeWatchStatus` and `setSeasonWatchStatus`.
+	/// Raw value of the target `WatchStatus` for episode and season watch status operations.
 	var watchStatusRaw: Int?
 }

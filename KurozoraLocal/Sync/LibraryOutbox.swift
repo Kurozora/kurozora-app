@@ -161,6 +161,27 @@ actor LibraryOutbox {
 		self.scheduleFlush()
 	}
 
+	/// Enqueues the given watch status for each of the given episodes.
+	///
+	/// - Parameters:
+	///    - status: The watch status the episodes are given.
+	///    - episodeIDs: The identifiers of the episodes.
+	///    - userSlug: The user's account slug.
+	func enqueueEpisodesWatchStatus(_ status: WatchStatus, episodeIDs: [String], userSlug: String) async {
+		let payload = LibraryOutboxPayload(watchStatusRaw: status.rawValue)
+
+		for episodeID in episodeIDs {
+			await self.cancelPendingOp(type: .setEpisodeWatchStatus, userSlug: userSlug, kind: .shows, trackableID: "", targetID: episodeID)
+			await self.persistOp(type: .markEpisodeWatchStatus, userSlug: userSlug, kind: .shows, trackableID: "", targetID: episodeID, payload: payload, seed: nil, coalescing: .replace)
+
+			if await WatchedStore.shared.status(forEpisodeID: episodeID) != status {
+				await WatchedStore.shared.setStatus(status, forEpisodeID: episodeID)
+			}
+		}
+
+		self.scheduleFlush()
+	}
+
 	/// Enqueues a season watch-status flip and returns the new status.
 	@discardableResult
 	func enqueueSeasonWatchToggle(seasonID: String, userSlug: String, currentStatus: WatchStatus) async -> WatchStatus {
@@ -424,7 +445,11 @@ actor LibraryOutbox {
 				if let watchStatusRaw = op.payload?.watchStatusRaw, let status = WatchStatus(rawValue: watchStatusRaw) {
 					await WatchedStore.shared.setStatus(status, forEpisodeID: episodeID)
 				}
-				_ = try await KService.updateWatchStatus(forEpisode: EpisodeIdentity(id: KurozoraItemID(episodeID))).response()
+				let response = try await KService.updateWatchStatus(forEpisode: EpisodeIdentity(id: KurozoraItemID(episodeID))).response()
+
+				if response.data.watchStatus == .watched {
+					await self.refreshViewingCounts(forEpisodeIDs: [episodeID])
+				}
 
 				await MainActor.run {
 					NotificationCenter.default.post(name: .KEpisodeWatchStatusDidSync, object: nil, userInfo: ["episodeID": episodeID])
@@ -433,6 +458,47 @@ actor LibraryOutbox {
 		case .setSeasonWatchStatus:
 			for op in group {
 				_ = try await KService.updateWatchStatus(forSeason: SeasonIdentity(id: KurozoraItemID(op.targetID))).response()
+			}
+		case .markEpisodeWatchStatus:
+			guard let watchStatusRaw = first.payload?.watchStatusRaw, let status = WatchStatus(rawValue: watchStatusRaw) else { return }
+			let episodeIDs = group.map(\.targetID)
+
+			_ = try await KService.updateWatchStatus(forEpisodes: episodeIDs.map { KurozoraItemID($0) }, isWatched: status == .watched).response()
+
+			if status == .watched {
+				await self.refreshViewingCounts(forEpisodeIDs: episodeIDs)
+			}
+
+			await MainActor.run {
+				for episodeID in episodeIDs {
+					NotificationCenter.default.post(name: .KEpisodeWatchStatusDidSync, object: nil, userInfo: ["episodeID": episodeID])
+				}
+			}
+		}
+	}
+
+	/// Records the server's viewing counts of the given episodes.
+	///
+	/// - Parameter episodeIDs: The identifiers of the episodes.
+	private func refreshViewingCounts(forEpisodeIDs episodeIDs: [String]) async {
+		guard let userID = User.current?.id else { return }
+		let userIdentity = UserIdentity(id: userID)
+
+		for startIndex in stride(from: 0, to: episodeIDs.count, by: 50) {
+			let requestedIDs = Array(episodeIDs[startIndex ..< min(startIndex + 50, episodeIDs.count)])
+
+			do {
+				let response = try await KService.watchedOverlay(forUser: userIdentity, episodes: requestedIDs.map { KurozoraItemID($0) }).response()
+				await WatchedStore.shared.apply(response.data, requestedIDs: requestedIDs)
+			} catch {
+				outboxLogger.error("Failed to refresh viewing counts: \(error.localizedDescription, privacy: .public)")
+				return
+			}
+
+			await MainActor.run {
+				for episodeID in requestedIDs {
+					NotificationCenter.default.post(name: .KEpisodeWatchStatusDidUpdate, object: nil, userInfo: ["episodeID": episodeID])
+				}
 			}
 		}
 	}
@@ -515,6 +581,8 @@ actor LibraryOutbox {
 			return lhs.payload?.flag == rhs.payload?.flag
 		case .setRewatchCount:
 			return lhs.payload?.rewatchCount == rhs.payload?.rewatchCount
+		case .markEpisodeWatchStatus:
+			return lhs.payload?.watchStatusRaw == rhs.payload?.watchStatusRaw
 		case .rate, .deleteRating, .setEpisodeWatchStatus, .setSeasonWatchStatus:
 			return false
 		}

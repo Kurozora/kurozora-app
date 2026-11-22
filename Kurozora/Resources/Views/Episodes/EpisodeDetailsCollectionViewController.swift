@@ -265,6 +265,7 @@ class EpisodeDetailsCollectionViewController: DetailsCollectionViewController, S
 		guard let episode = self.episode else { return }
 
 		guard !WatchedStore.shared.isPending(forEpisodeID: episode.id.rawValue) else { return }
+		guard await episode.confirmWatchStatusUpdate(on: self) else { return }
 
 		defer { self.setWatchStatusPending(false, for: episode) }
 
@@ -486,6 +487,7 @@ extension EpisodeDetailsCollectionViewController: EpisodeLockupCollectionViewCel
 
 		let suggestedEpisode = self.suggestedEpisodes[indexPath.item]
 		guard !WatchedStore.shared.isPending(forEpisodeID: suggestedEpisode.id.rawValue) else { return }
+		guard await suggestedEpisode.confirmWatchStatusUpdate(on: self) else { return }
 
 		defer { self.setWatchStatusPending(false, for: suggestedEpisode) }
 
@@ -496,6 +498,18 @@ extension EpisodeDetailsCollectionViewController: EpisodeLockupCollectionViewCel
 
 		if suggestedEpisode.id == self.episode.id {
 			self.configureNavBarButtons()
+		}
+	}
+
+	func episodeLockupCollectionViewCell(_ cell: EpisodeLockupCollectionViewCell, menuFor button: UIButton) -> UIMenu? {
+		guard
+			let indexPath = self.collectionView.indexPath(for: cell),
+			let suggestedEpisode = self.suggestedEpisodes[safe: indexPath.item]
+		else { return nil }
+
+		return suggestedEpisode.makeContextMenu(in: self, userInfo: nil, sourceView: button, barButtonItem: nil) { [weak self, weak cell] in
+			guard let self = self, let cell = cell else { return }
+			await self.episodeLockupCollectionViewCell(cell, didPressWatchStatusButton: cell.watchStatusButton)
 		}
 	}
 
@@ -511,6 +525,18 @@ extension EpisodeDetailsCollectionViewController: EpisodeLockupCollectionViewCel
 		guard let seasonIdentity = self.suggestedEpisodes[indexPath.item].relationships?.seasons?.data.first else { return }
 
 		self.show(.episodesListSegue, sender: seasonIdentity)
+	}
+}
+
+// MARK: - EpisodeDetailHeaderCollectionViewCellDelegate
+extension EpisodeDetailsCollectionViewController: EpisodeDetailHeaderCollectionViewCellDelegate {
+	func episodeDetailHeaderCollectionViewCell(_ cell: EpisodeDetailHeaderCollectionViewCell, menuFor button: UIButton) -> UIMenu? {
+		guard let episode = self.episode else { return nil }
+
+		return episode.makeContextMenu(in: self, userInfo: nil, sourceView: button, barButtonItem: nil) { [weak self, weak cell] in
+			guard let self = self, let cell = cell else { return }
+			await self.baseDetailHeaderCollectionViewCell(cell, didPressStatus: button)
+		}
 	}
 }
 

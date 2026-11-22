@@ -853,7 +853,16 @@ extension EpisodesListCollectionViewController {
 		guard let episode = self.cachedItem(at: indexPath) as? Episode else { return nil }
 
 		let collectionViewCell = collectionView.cellForItem(at: indexPath)
-		return episode.contextMenuConfiguration(in: self, userInfo: ["indexPath": indexPath], sourceView: collectionViewCell?.contentView, barButtonItem: nil)
+		return episode.contextMenuConfiguration(in: self, userInfo: ["indexPath": indexPath], sourceView: collectionViewCell?.contentView, barButtonItem: nil, seasonEpisodeIDs: self.seasonEpisodeIDs(through: episode)) { [weak self] in
+			guard let self = self else { return }
+
+			if let episodeLockupCollectionViewCell = self.collectionView.cellForItem(at: indexPath) as? EpisodeLockupCollectionViewCell {
+				await self.episodeLockupCollectionViewCell(episodeLockupCollectionViewCell, didPressWatchStatusButton: episodeLockupCollectionViewCell.watchStatusButton)
+			} else {
+				guard await episode.confirmWatchStatusUpdate(on: self) else { return }
+				await episode.updateWatchStatus()
+			}
+		}
 	}
 }
 
@@ -876,6 +885,7 @@ extension EpisodesListCollectionViewController: EpisodeLockupCollectionViewCellD
 
 		let episodeID = episode.id.rawValue
 		guard !WatchedStore.shared.isPending(forEpisodeID: episodeID) else { return }
+		guard await episode.confirmWatchStatusUpdate(on: self) else { return }
 
 		defer { self.setEpisodeWatchStatusPending(false, forEpisodeID: episodeID) }
 
@@ -888,6 +898,32 @@ extension EpisodesListCollectionViewController: EpisodeLockupCollectionViewCellD
 			self.prepareUpNextRefresh(forEpisodeID: episodeID)
 			await self.fetchItems()
 		}
+	}
+
+	func episodeLockupCollectionViewCell(_ cell: EpisodeLockupCollectionViewCell, menuFor button: UIButton) -> UIMenu? {
+		guard
+			let indexPath = self.collectionView.indexPath(for: cell),
+			let episode = self.cachedItem(at: indexPath) as? Episode
+		else { return nil }
+
+		return episode.makeContextMenu(in: self, userInfo: nil, sourceView: button, barButtonItem: nil, seasonEpisodeIDs: self.seasonEpisodeIDs(through: episode)) { [weak self, weak cell] in
+			guard let self = self, let cell = cell else { return }
+			await self.episodeLockupCollectionViewCell(cell, didPressWatchStatusButton: cell.watchStatusButton)
+		}
+	}
+
+	/// Returns the identifiers of the season's episodes up to the given episode.
+	///
+	/// - Parameter episode: The last episode of the range.
+	///
+	/// - Returns: The identifiers of the season's episodes up to the episode.
+	private func seasonEpisodeIDs(through episode: Episode) -> [KurozoraItemID]? {
+		guard
+			self.episodesListFetchType == .season,
+			let index = self.episodeIdentities.firstIndex(where: { $0.id == episode.id })
+		else { return nil }
+
+		return self.episodeIdentities[...index].map(\.id)
 	}
 
 	func episodeLockupCollectionViewCell(_ cell: EpisodeLockupCollectionViewCell, didPressShowButton button: UIButton) async {

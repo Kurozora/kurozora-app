@@ -152,6 +152,20 @@ protocol KStepperDelegate: AnyObject {
 	/// Whether a change to [value](x-source-tag://KStepper-value) reaches the target and the delegate.
 	private var reportsValueChanges = true
 
+	override open var accessibilityTraits: UIAccessibilityTraits {
+		get {
+			return self.isEnabled ? .adjustable : [.adjustable, .notEnabled]
+		}
+		set {}
+	}
+
+	override open var accessibilityValue: String? {
+		get {
+			return self.value.withoutTrailingZeros
+		}
+		set {}
+	}
+
 	private var repeatTimer: Timer?
 
 	// MARK: - Initializers
@@ -192,11 +206,21 @@ protocol KStepperDelegate: AnyObject {
 		self.value = value
 		self.reportsValueChanges = true
 	}
+
+	// MARK: - Accessibility
+	override open func accessibilityIncrement() {
+		self.incrementValue()
+	}
+
+	override open func accessibilityDecrement() {
+		self.decrementValue()
+	}
 }
 
 // MARK: - Configure View
 extension KStepper {
 	private func configure() {
+		self.isAccessibilityElement = true
 		self.configureViews()
 		self.configureViewHierarchy()
 		self.configureViewConstraints()
@@ -241,6 +265,7 @@ extension KStepper {
 		self.valueTextField.keyboardType = .numberPad
 		self.valueTextField.textAlignment = .center
 		self.valueTextField.font = .preferredFont(forTextStyle: .body)
+		self.valueTextField.adjustsFontForContentSizeCategory = true
 		self.valueTextField.backgroundColor = .clear
 		self.valueTextField.theme_tintColor = KThemePicker.tintColor.rawValue
 		self.valueTextField.theme_textColor = KThemePicker.textColor.rawValue

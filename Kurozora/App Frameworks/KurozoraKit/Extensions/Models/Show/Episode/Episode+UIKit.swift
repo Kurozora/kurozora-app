@@ -28,18 +28,20 @@ import WidgetKit
 	///    - userInfo: Additional information about the context menu.
 	///    - sourceView: The `UIView` sending the request.
 	///    - barButtonItem: The `UIBarButtonItem` sending the request.
+	///    - seasonEpisodeIDs: The identifiers of the season's episodes up to the episode.
+	///    - toggleHandler: The handler toggling the episode's watch status.
 	///
 	/// - Returns: A `UIContextMenuConfiguration` representing the context menu for the episode.
 	///
 	/// - NOTE: If both `sourceView` and `barButtonItem` are provided, `sourceView` will take precedence.
 	@MainActor
-	func contextMenuConfiguration(in viewController: UIViewController, userInfo: [AnyHashable: Any]?, sourceView: UIView?, barButtonItem: UIBarButtonItem?) -> UIContextMenuConfiguration? {
+	func contextMenuConfiguration(in viewController: UIViewController, userInfo: [AnyHashable: Any]?, sourceView: UIView?, barButtonItem: UIBarButtonItem?, seasonEpisodeIDs: [KurozoraItemID]? = nil, toggleHandler: (() async -> Void)? = nil) -> UIContextMenuConfiguration? {
 		let identifier = userInfo?["indexPath"] as? NSCopying
 
 		return UIContextMenuConfiguration(identifier: identifier, previewProvider: {
 			return EpisodeDetailsCollectionViewController()(with: self.id)
 		}, actionProvider: { _ in
-			return self.makeContextMenu(in: viewController, userInfo: userInfo, sourceView: sourceView, barButtonItem: barButtonItem)
+			return self.makeContextMenu(in: viewController, userInfo: userInfo, sourceView: sourceView, barButtonItem: barButtonItem, seasonEpisodeIDs: seasonEpisodeIDs, toggleHandler: toggleHandler)
 		})
 	}
 
@@ -50,27 +52,23 @@ import WidgetKit
 	///    - userInfo: Additional information about the context menu.
 	///    - sourceView: The `UIView` sending the request.
 	///    - barButtonItem: The `UIBarButtonItem` sending the request.
+	///    - seasonEpisodeIDs: The identifiers of the season's episodes up to the episode.
+	///    - toggleHandler: The handler toggling the episode's watch status.
 	///
 	/// - Returns: A `UIMenu` representing the context menu for the episode.
 	///
 	/// - NOTE: If both `sourceView` and `barButtonItem` are provided, `sourceView` will take precedence.
 	@MainActor
-	func makeContextMenu(in viewController: UIViewController, userInfo: [AnyHashable: Any]?, sourceView: UIView?, barButtonItem: UIBarButtonItem?) -> UIMenu {
+	func makeContextMenu(in viewController: UIViewController, userInfo: [AnyHashable: Any]?, sourceView: UIView?, barButtonItem: UIBarButtonItem?, seasonEpisodeIDs: [KurozoraItemID]? = nil, toggleHandler: (() async -> Void)? = nil) -> UIMenu {
 		var menuElements: [UIMenuElement] = []
 
 		if User.isSignedIn {
-			// Create "update watch status" element
-			let watchStatus = self.watchStatus
-			let updateWatchStatusTitle = watchStatus == .watched ? L10n.markAsUnwatched : L10n.markAsWatched
-			let updateWatchStatusImage = watchStatus == .watched ? UIImage(systemName: "eye.slash.fill") : UIImage(systemName: "eye.fill")
-			let attributes: UIAction.Attributes = watchStatus == .watched ? .destructive : []
-
-			let watchAction = UIAction(title: updateWatchStatusTitle, image: updateWatchStatusImage, attributes: attributes) { _ in
-				Task {
-					await self.updateWatchStatus()
-				}
+			let defaultToggleHandler: () async -> Void = {
+				guard await self.confirmWatchStatusUpdate(on: viewController) else { return }
+				await self.updateWatchStatus()
 			}
-			menuElements.append(watchAction)
+			let watchStatusMenu = self.makeWatchStatusMenu(in: viewController, seasonEpisodeIDs: seasonEpisodeIDs, toggleHandler: toggleHandler ?? defaultToggleHandler)
+			menuElements.append(contentsOf: watchStatusMenu.children)
 		}
 
 		// Create "share" menu
@@ -135,7 +133,7 @@ import WidgetKit
 			if let popoverController = activityViewController.popoverPresentationController {
 				if let sourceView = sourceView {
 					popoverController.sourceView = sourceView
-					popoverController.sourceRect = sourceView.frame
+					popoverController.sourceRect = sourceView.bounds
 				} else {
 					popoverController.barButtonItem = barButtonItem
 				}

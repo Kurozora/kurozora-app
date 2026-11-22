@@ -253,6 +253,417 @@ extension L10n {
 		}
 	}
 
+	// MARK: - Episode Viewings
+	/// The watch button title of an episode watched more than once.
+	///
+	/// - Tag: L10n-watchedTimes
+	static func watchedTimes(_ count: Int) -> String {
+		L10n.resolve {
+			String(
+				localized: "Watched \(count)×",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The watch button title of an episode watched more than once."
+			)
+		}
+	}
+	/// The watch menu option adding a past viewing of an unwatched episode.
+	///
+	/// - Tag: L10n-watchedEarlier
+	static var watchedEarlier: String {
+		L10n.resolve {
+			String(
+				localized: "Watched Earlier…",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The watch menu option adding a past viewing of an unwatched episode."
+			)
+		}
+	}
+	/// The watch menu option adding a viewing of a watched episode now.
+	///
+	/// - Tag: L10n-watchedAgain
+	static var watchedAgain: String {
+		L10n.resolve {
+			String(
+				localized: "Watched Again",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The watch menu option adding a viewing of a watched episode now."
+			)
+		}
+	}
+	/// The watch menu option opening the past viewing editor.
+	///
+	/// - Tag: L10n-addPastViewingEllipsis
+	static var addPastViewingEllipsis: String {
+		L10n.resolve {
+			String(
+				localized: "Add Past Viewing…",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The watch menu option opening the past viewing editor."
+			)
+		}
+	}
+	/// The title of the past viewing editor.
+	///
+	/// - Tag: L10n-addPastViewing
+	static var addPastViewing: String {
+		L10n.resolve {
+			String(
+				localized: "Add Past Viewing",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title of the past viewing editor."
+			)
+		}
+	}
+	/// The title of an episode's list of viewings.
+	///
+	/// - Tag: L10n-viewingHistory
+	static var viewingHistory: String {
+		L10n.resolve {
+			String(
+				localized: "Viewing History",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title of an episode's list of viewings."
+			)
+		}
+	}
+	/// The watch menu section title for the season's episodes up to the given one.
+	///
+	/// - Tag: L10n-episodesOneTo
+	static func episodesOneTo(_ number: Int) -> String {
+		L10n.resolve {
+			String(
+				localized: "Episodes 1 to \(number)",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The watch menu section title for the season's episodes up to the given one."
+			)
+		}
+	}
+	/// The watch menu option marking the season's episodes up to the given one as watched.
+	///
+	/// - Tag: L10n-markAllAsWatched
+	static var markAllAsWatched: String {
+		L10n.resolve {
+			String(
+				localized: "Mark All as Watched",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The watch menu option marking the season's episodes up to the given one as watched."
+			)
+		}
+	}
+	/// The watch menu option marking the season's episodes up to the given one as unwatched.
+	///
+	/// - Tag: L10n-markAllAsUnwatched
+	static var markAllAsUnwatched: String {
+		L10n.resolve {
+			String(
+				localized: "Mark All as Unwatched",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The watch menu option marking the season's episodes up to the given one as unwatched."
+			)
+		}
+	}
+	/// The title of the confirmation for unwatching an episode watched more than once.
+	///
+	/// - Tag: L10n-markAsUnwatchedQuestion
+	static var markAsUnwatchedQuestion: String {
+		L10n.resolve {
+			String(
+				localized: "Mark as Unwatched?",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title of the confirmation for unwatching an episode watched more than once."
+			)
+		}
+	}
+	/// The message of the confirmation for unwatching an episode watched more than once.
+	///
+	/// - Tag: L10n-markAsUnwatchedMessage
+	static func markAsUnwatchedMessage(_ count: Int) -> String {
+		L10n.resolve {
+			String(
+				localized: "This removes all \(count) viewings of this episode, including their dates. To remove a single viewing, open Viewing History instead.",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The message of the confirmation for unwatching an episode watched more than once."
+			)
+		}
+	}
+	/// The title of the confirmation for unwatching the season's episodes up to the given one.
+	///
+	/// - Tag: L10n-markAllAsUnwatchedQuestion
+	static var markAllAsUnwatchedQuestion: String {
+		L10n.resolve {
+			String(
+				localized: "Mark All as Unwatched?",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title of the confirmation for unwatching the season's episodes up to the given one."
+			)
+		}
+	}
+	/// The message of the confirmation for unwatching the season's episodes up to the given one.
+	///
+	/// - Tag: L10n-markAllAsUnwatchedMessage
+	static func markAllAsUnwatchedMessage(_ number: Int) -> String {
+		L10n.resolve {
+			String(
+				localized: "This removes every viewing of episodes 1 to \(number), including their dates.",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The message of the confirmation for unwatching the season's episodes up to the given one."
+			)
+		}
+	}
+	/// The subtitle of the viewing screens naming the episode.
+	///
+	/// - Tag: L10n-episodeNumberAndTitle
+	static func episodeNumberAndTitle(_ number: Int, _ title: String) -> String {
+		L10n.resolve {
+			String(
+				format: String(
+					localized: "Episode %1$lld · %2$@",
+					table: "Content",
+					bundle: LanguageManager.shared.bundle,
+					locale: LanguageManager.shared.locale,
+					comment: "The subtitle of the viewing screens naming the episode."
+				),
+				number, title
+			)
+		}
+	}
+	/// The viewing editor option for a viewing with a known date.
+	///
+	/// - Tag: L10n-onADate
+	static var onADate: String {
+		L10n.resolve {
+			String(
+				localized: "On a date",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The viewing editor option for a viewing with a known date."
+			)
+		}
+	}
+	/// The viewing editor label of the viewing's date.
+	///
+	/// - Tag: L10n-viewingDate
+	static var viewingDate: String {
+		L10n.resolve {
+			String(
+				localized: "Date",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The viewing editor label of the viewing's date."
+			)
+		}
+	}
+	/// The viewing editor label of the viewing's optional time.
+	///
+	/// - Tag: L10n-viewingTime
+	static var viewingTime: String {
+		L10n.resolve {
+			String(
+				localized: "Time",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The viewing editor label of the viewing's optional time."
+			)
+		}
+	}
+	/// The viewing editor option for a viewing without a date.
+	///
+	/// - Tag: L10n-dontRememberTheDate
+	static var dontRememberTheDate: String {
+		L10n.resolve {
+			String(
+				localized: "I don’t remember the date",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The viewing editor option for a viewing without a date."
+			)
+		}
+	}
+	/// The viewing editor label of the number of viewings to add.
+	///
+	/// - Tag: L10n-timesWatched
+	static var timesWatched: String {
+		L10n.resolve {
+			String(
+				localized: "Times watched",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The viewing editor label of the number of viewings to add."
+			)
+		}
+	}
+	/// The button adding the past viewing.
+	///
+	/// - Tag: L10n-addViewing
+	static var addViewing: String {
+		L10n.resolve {
+			String(
+				localized: "Add Viewing",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The button adding the past viewing."
+			)
+		}
+	}
+	/// The title of the editor changing a viewing's date.
+	///
+	/// - Tag: L10n-editViewing
+	static var editViewing: String {
+		L10n.resolve {
+			String(
+				localized: "Edit Viewing",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title of the editor changing a viewing's date."
+			)
+		}
+	}
+	/// The action removing a viewing.
+	///
+	/// - Tag: L10n-removeViewing
+	static var removeViewing: String {
+		L10n.resolve {
+			String(
+				localized: "Remove Viewing",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The action removing a viewing."
+			)
+		}
+	}
+	/// The date label of a viewing without a date.
+	///
+	/// - Tag: L10n-dateUnknown
+	static var dateUnknown: String {
+		L10n.resolve {
+			String(
+				localized: "Date unknown",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The date label of a viewing without a date."
+			)
+		}
+	}
+	/// The label of an episode's earliest viewing.
+	///
+	/// - Tag: L10n-viewingFirstWatch
+	static var viewingFirstWatch: String {
+		L10n.resolve {
+			String(
+				localized: "First watch",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The label of an episode's earliest viewing."
+			)
+		}
+	}
+	/// The label of an episode's later viewings.
+	///
+	/// - Tag: L10n-viewingRewatch
+	static var viewingRewatch: String {
+		L10n.resolve {
+			String(
+				localized: "Rewatch",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The label of an episode's later viewings."
+			)
+		}
+	}
+	/// The source label of a viewing the user marked.
+	///
+	/// - Tag: L10n-viewingSourceManual
+	static var viewingSourceManual: String {
+		L10n.resolve {
+			String(
+				localized: "Marked on Kurozora",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The source label of a viewing the user marked."
+			)
+		}
+	}
+	/// The source label of a viewing scrobbled while streaming.
+	///
+	/// - Tag: L10n-viewingSourceScrobble
+	static var viewingSourceScrobble: String {
+		L10n.resolve {
+			String(
+				localized: "Scrobbled while streaming",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The source label of a viewing scrobbled while streaming."
+			)
+		}
+	}
+	/// The source label of an imported viewing.
+	///
+	/// - Tag: L10n-viewingSourceImport
+	static var viewingSourceImport: String {
+		L10n.resolve {
+			String(
+				localized: "Imported",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The source label of an imported viewing."
+			)
+		}
+	}
+	/// The empty state of an episode's viewing history.
+	///
+	/// - Tag: L10n-noViewings
+	static var noViewings: String {
+		L10n.resolve {
+			String(
+				localized: "No viewings. This episode is now unwatched.",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The empty state of an episode's viewing history."
+			)
+		}
+	}
+
 	// MARK: - Feed
 	/// The placeholder string for creating a new feed message.
 	///

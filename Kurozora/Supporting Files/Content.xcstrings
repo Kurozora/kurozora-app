@@ -20263,6 +20263,15 @@
         }
       }
     },
+    "Add Past Viewing" : {
+      "comment" : "The title of the past viewing editor."
+    },
+    "Add Past Viewing…" : {
+      "comment" : "The watch menu option opening the past viewing editor."
+    },
+    "Add Viewing" : {
+      "comment" : "The button adding the past viewing."
+    },
     "Add a %@ to your %@ list and it will show up here." : {
       "comment" : "The library empty-state prompt to add an item to a list.",
       "localizations" : {
@@ -41012,6 +41021,12 @@
         }
       }
     },
+    "Date" : {
+      "comment" : "The viewing editor label of the viewing's date."
+    },
+    "Date unknown" : {
+      "comment" : "The date label of a viewing without a date."
+    },
     "Deceased" : {
       "comment" : "The display value 'Deceased'.",
       "localizations" : {
@@ -47536,6 +47551,9 @@
         }
       }
     },
+    "Edit Viewing" : {
+      "comment" : "The title of the editor changing a viewing's date."
+    },
     "Edited" : {
       "comment" : "Marker on a review whose text was rewritten.",
       "localizations" : {
@@ -50565,6 +50583,9 @@
         }
       }
     },
+    "Episode %1$lld · %2$@" : {
+      "comment" : "The subtitle of the viewing screens naming the episode."
+    },
     "Episode %lld is airing now." : {
       "comment" : "The message of a reminder naming the episode that is airing. The argument is the episode number.",
       "localizations" : {
@@ -51030,6 +51051,9 @@
           }
         }
       }
+    },
+    "Episodes 1 to %lld" : {
+      "comment" : "The watch menu section title for the season's episodes up to the given one."
     },
     "Episodes Watched" : {
       "comment" : "The label for the 'episodes watched' milestone.",
@@ -54528,6 +54552,9 @@
           }
         }
       }
+    },
+    "First watch" : {
+      "comment" : "The label of an episode's earliest viewing."
     },
     "Follow %@ via @KurozoraApp" : {
       "comment" : "The share text inviting others to follow a user.",
@@ -63620,6 +63647,9 @@
         }
       }
     },
+    "I don’t remember the date" : {
+      "comment" : "The viewing editor option for a viewing without a date."
+    },
     "I'm new here!" : {
       "comment" : "The title shown on the new-user profile badge.",
       "localizations" : {
@@ -64322,6 +64352,9 @@
           }
         }
       }
+    },
+    "Imported" : {
+      "comment" : "The source label of an imported viewing."
     },
     "In Apple Music Library" : {
       "comment" : "The menu action shown when a song is already in the Apple Music library.",
@@ -74829,6 +74862,15 @@
         }
       }
     },
+    "Mark All as Unwatched" : {
+      "comment" : "The watch menu option marking the season's episodes up to the given one as unwatched."
+    },
+    "Mark All as Unwatched?" : {
+      "comment" : "The title of the confirmation for unwatching the season's episodes up to the given one."
+    },
+    "Mark All as Watched" : {
+      "comment" : "The watch menu option marking the season's episodes up to the given one as watched."
+    },
     "Mark as Community Pick" : {
       "comment" : "Context-menu action that makes a review the item's Community Pick.",
       "localizations" : {
@@ -75527,6 +75569,12 @@
           }
         }
       }
+    },
+    "Mark as Unwatched?" : {
+      "comment" : "The title of the confirmation for unwatching an episode watched more than once."
+    },
+    "Marked on Kurozora" : {
+      "comment" : "The source label of a viewing the user marked."
     },
     "Max streak" : {
       "comment" : "The player's longest run of consecutive Kotodama dailies solved.",
@@ -85329,6 +85377,9 @@
         }
       }
     },
+    "No viewings. This episode is now unwatched." : {
+      "comment" : "The empty state of an episode's viewing history."
+    },
     "Nobody has solved today's puzzle yet." : {
       "comment" : "The message shown when today's Kotodama puzzle has no solves.",
       "localizations" : {
@@ -90253,6 +90304,9 @@
           }
         }
       }
+    },
+    "On a date" : {
+      "comment" : "The viewing editor option for a viewing with a known date."
     },
     "Once your library is deleted, all of its resources and data will be permanently deleted. This includes ratings, favorites, reminders, watched episodes, and You will be asked for your password to confirm the deletion." : {
       "comment" : "The footer string for the Library Delete view.",
@@ -108059,6 +108113,9 @@
         }
       }
     },
+    "Remove Viewing" : {
+      "comment" : "The action removing a viewing."
+    },
     "Replay past puzzles." : {
       "comment" : "The description of the Kotodama archive of past puzzles.",
       "localizations" : {
@@ -110622,6 +110679,9 @@
         }
       }
     },
+    "Rewatch" : {
+      "comment" : "The label of an episode's later viewings."
+    },
     "Rounded" : {
       "comment" : "The monogram style 'Rounded'.",
       "localizations" : {
@@ -111553,6 +111613,9 @@
           }
         }
       }
+    },
+    "Scrobbled while streaming" : {
+      "comment" : "The source label of a viewing scrobbled while streaming."
     },
     "Search for the person you want to mention" : {
       "comment" : "The subtitle string for the search pop-up when trying to tag a user in a message or reply.",
@@ -134231,6 +134294,12 @@
         }
       }
     },
+    "This removes all %lld viewings of this episode, including their dates. To remove a single viewing, open Viewing History instead." : {
+      "comment" : "The message of the confirmation for unwatching an episode watched more than once."
+    },
+    "This removes every viewing of episodes 1 to %lld, including their dates." : {
+      "comment" : "The message of the confirmation for unwatching the season's episodes up to the given one."
+    },
     "This user" : {
       "comment" : "Fallback used in place of a user's display name when one is unavailable.",
       "localizations" : {
@@ -134696,6 +134765,12 @@
           }
         }
       }
+    },
+    "Time" : {
+      "comment" : "The viewing editor label of the viewing's optional time."
+    },
+    "Times watched" : {
+      "comment" : "The viewing editor label of the number of viewings to add."
     },
     "Titles Added" : {
       "comment" : "The ReCap stat title for the titles added.",
@@ -147512,6 +147587,9 @@
         }
       }
     },
+    "Viewing History" : {
+      "comment" : "The title of an episode's list of viewings."
+    },
     "Violence & Gore" : {
       "comment" : "The Parental Guide category 'Violence & Gore'.",
       "localizations" : {
@@ -149142,6 +149220,15 @@
           }
         }
       }
+    },
+    "Watched %lld×" : {
+      "comment" : "The watch button title of an episode watched more than once."
+    },
+    "Watched Again" : {
+      "comment" : "The watch menu option adding a viewing of a watched episode now."
+    },
+    "Watched Earlier…" : {
+      "comment" : "The watch menu option adding a past viewing of an unwatched episode."
     },
     "Watching" : {
       "comment" : "The library status 'Watching' for shows.",

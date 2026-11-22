@@ -20,13 +20,14 @@ enum LibraryOutboxOperationType: Int16, Sendable, CaseIterable {
 	case deleteRating = 7
 	case setEpisodeWatchStatus = 8
 	case setSeasonWatchStatus = 9
+	case markEpisodeWatchStatus = 10
 
-	/// Whether the operation changes a `LocalLibraryEntry` row rather than an episode or season watch status.
+	/// Whether the operation changes a `LocalLibraryEntry` row.
 	nonisolated var mutatesLibraryEntry: Bool {
 		switch self {
 		case .setStatus, .remove, .setFavorite, .setReminder, .setHidden, .setRewatchCount, .rate, .deleteRating:
 			return true
-		case .setEpisodeWatchStatus, .setSeasonWatchStatus:
+		case .setEpisodeWatchStatus, .setSeasonWatchStatus, .markEpisodeWatchStatus:
 			return false
 		}
 	}

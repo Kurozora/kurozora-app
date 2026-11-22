@@ -1449,6 +1449,7 @@ extension SearchResultsCollectionViewController: EpisodeLockupCollectionViewCell
 
 		let episodeID = episode.id.rawValue
 		guard !WatchedStore.shared.isPending(forEpisodeID: episodeID) else { return }
+		guard await episode.confirmWatchStatusUpdate(on: self) else { return }
 
 		defer { self.setEpisodeWatchStatusPending(false, forEpisodeID: episodeID) }
 
@@ -1456,6 +1457,18 @@ extension SearchResultsCollectionViewController: EpisodeLockupCollectionViewCell
 
 		await episode.updateWatchStatus()
 		await LibraryOutbox.shared.flush()
+	}
+
+	func episodeLockupCollectionViewCell(_ cell: EpisodeLockupCollectionViewCell, menuFor button: UIButton) -> UIMenu? {
+		guard
+			let indexPath = self.collectionView.indexPath(for: cell),
+			let episode = self.fetchModel(at: indexPath) as Episode?
+		else { return nil }
+
+		return episode.makeContextMenu(in: self, userInfo: nil, sourceView: button, barButtonItem: nil) { [weak self, weak cell] in
+			guard let self = self, let cell = cell else { return }
+			await self.episodeLockupCollectionViewCell(cell, didPressWatchStatusButton: cell.watchStatusButton)
+		}
 	}
 
 	func episodeLockupCollectionViewCell(_ cell: EpisodeLockupCollectionViewCell, didPressShowButton button: UIButton) {

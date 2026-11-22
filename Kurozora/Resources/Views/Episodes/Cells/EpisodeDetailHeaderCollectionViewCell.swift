@@ -9,6 +9,10 @@
 import KurozoraKit
 import UIKit
 
+protocol EpisodeDetailHeaderCollectionViewCellDelegate: BaseDetailHeaderCollectionViewCellDelegate {
+	func episodeDetailHeaderCollectionViewCell(_ cell: EpisodeDetailHeaderCollectionViewCell, menuFor button: UIButton) -> UIMenu?
+}
+
 class EpisodeDetailHeaderCollectionViewCell: BaseDetailHeaderCollectionViewCell {
 	// MARK: - IBOutlet
 	// Action buttons
@@ -30,7 +34,8 @@ class EpisodeDetailHeaderCollectionViewCell: BaseDetailHeaderCollectionViewCell 
 		NotificationCenter.default.addObserver(self, selector: #selector(self.handleWatchStatusUpdate(_:)), name: .KEpisodeWatchStatusDidUpdate, object: nil)
 
 		self.watchStatusButton.isEnabled = !isWatchStatusPending
-		self.configureWatchButton(with: episode.watchStatus)
+		self.watchStatusButton.menu = self.makeMenu()
+		self.configureWatchButton(for: episode)
 
 		// Configure title label
 		self.primaryLabel.text = episode.attributes.title
@@ -67,15 +72,34 @@ class EpisodeDetailHeaderCollectionViewCell: BaseDetailHeaderCollectionViewCell 
 	@objc func handleWatchStatusUpdate(_ notification: NSNotification) {
 		DispatchQueue.main.async { [weak self] in
 			guard let self = self else { return }
-			self.configureWatchButton(with: self.episode?.watchStatus)
+			self.configureWatchButton(for: self.episode)
 		}
 	}
 
 	/// Configures the watch status button of the episode.
 	///
-	/// - Parameter watchStatus: The WatchStatus object used to configure the button.
-	func configureWatchButton(with watchStatus: WatchStatus?) {
-		let watchStatusButtonTitle = watchStatus == .watched ? "✓ \(L10n.watched)" : L10n.markAsWatched
-		self.watchStatusButton.setTitle(watchStatusButtonTitle, for: .normal)
+	/// - Parameter episode: The episode whose watch status the button shows.
+	func configureWatchButton(for episode: Episode?) {
+		self.watchStatusButton.setTitle(episode?.watchStatusButtonTitle ?? L10n.markAsWatched, for: .normal)
+		self.watchStatusButton.accessibilityLabel = episode?.watchStatusButtonAccessibilityLabel ?? L10n.markAsWatched
+	}
+
+	/// Creates the episode's menu the watch status button shows when pressed and held.
+	///
+	/// - Returns: The episode's menu.
+	private func makeMenu() -> UIMenu {
+		let menuElement = UIDeferredMenuElement.uncached { [weak self] completion in
+			guard
+				let self = self,
+				let delegate = self.delegate as? EpisodeDetailHeaderCollectionViewCellDelegate
+			else {
+				completion([])
+				return
+			}
+
+			completion(delegate.episodeDetailHeaderCollectionViewCell(self, menuFor: self.watchStatusButton)?.children ?? [])
+		}
+
+		return UIMenu(title: "", children: [menuElement])
 	}
 }
