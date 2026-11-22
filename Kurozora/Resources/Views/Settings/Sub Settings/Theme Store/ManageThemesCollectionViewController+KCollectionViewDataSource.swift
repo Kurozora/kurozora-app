@@ -34,12 +34,12 @@ extension ManageThemesCollectionViewController {
 
 			return themesCollectionViewCell
 		}
-		self.dataSource.supplementaryViewProvider = { (collectionView: UICollectionView, kind: String, indexPath: IndexPath) -> UICollectionReusableView? in
-			// Get a supplementary view of the desired kind.
-			let titleHeaderCollectionReusableView = collectionView.dequeueReusableSupplementaryView(ofKind: kind, withClass: TitleHeaderCollectionReusableView.self, for: indexPath)
-			titleHeaderCollectionReusableView.configure(withTitle: indexPath.section == 0 ? L10n.default : L10n.premium, indexPath: indexPath, segueID: nil)
+		self.dataSource.supplementaryViewProvider = { [weak self] (collectionView: UICollectionView, kind: String, indexPath: IndexPath) -> UICollectionReusableView? in
+			guard let self = self else { return nil }
+			let sectionLayoutKind = self.dataSource.sectionIdentifier(for: indexPath.section)
 
-			// Return the view.
+			let titleHeaderCollectionReusableView = collectionView.dequeueReusableSupplementaryView(ofKind: kind, withClass: TitleHeaderCollectionReusableView.self, for: indexPath)
+			titleHeaderCollectionReusableView.configure(withTitle: sectionLayoutKind == .premium ? L10n.premium : L10n.default)
 			return titleHeaderCollectionReusableView
 		}
 	}

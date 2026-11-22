@@ -25,7 +25,7 @@ extension HomeCollectionViewController {
 				self.show(.gameDetailsSegue, sender: game)
 			case .episodes, .upNextEpisodes:
 				guard let episode = self.cachedItem(at: indexPath) as? Episode else { return }
-				self.show(.episodeDetailsSegue, sender: [indexPath: episode])
+				self.show(.episodeDetailsSegue, sender: episode)
 			case .genres:
 				guard let genre = self.cachedItem(at: indexPath) as? Genre else { return }
 				self.show(.exploreSegue, sender: genre)
@@ -108,8 +108,13 @@ extension HomeCollectionViewController {
 // MARK: - TitleHeaderCollectionReusableViewDelegate
 extension HomeCollectionViewController: TitleHeaderCollectionReusableViewDelegate {
 	func titleHeaderCollectionReusableView(_ reusableView: TitleHeaderCollectionReusableView, didPress button: UIButton) {
-		guard let segueID = reusableView.segueID as? SegueIdentifiers else { return }
-		self.show(segueID, sender: reusableView.indexPath)
+		guard
+			let indexPath = self.collectionView.indexPath(forSupplementaryView: reusableView),
+			let sectionLayoutKind = self.dataSource.sectionIdentifier(for: indexPath.section),
+			let segueID = sectionLayoutKind.segueIdentifier
+		else { return }
+
+		self.show(segueID, sender: sectionLayoutKind.exploreCategory)
 	}
 }
 
@@ -190,7 +195,7 @@ extension HomeCollectionViewController: EpisodeLockupCollectionViewCellDelegate 
 
 		self.setEpisodeWatchStatusPending(true, forEpisodeID: episodeID)
 
-		await episode.updateWatchStatus(userInfo: [:])
+		await episode.updateWatchStatus()
 		await LibraryOutbox.shared.flush()
 		await self.refreshUpNextAndWait()
 	}
@@ -218,12 +223,16 @@ extension HomeCollectionViewController: EpisodeLockupCollectionViewCellDelegate 
 
 // MARK: - MusicLockupCollectionViewCellDelegate
 extension HomeCollectionViewController: MusicLockupCollectionViewCellDelegate {
-	func showButtonPressed(_ sender: UIButton, indexPath: IndexPath) {
-		guard let show = self.exploreCategories[indexPath.section].relationships.showSongs?.data[indexPath.item].show else { return }
+	func showButtonPressed(_ sender: UIButton, cell: MusicLockupCollectionViewCell) {
+		guard
+			let indexPath = self.collectionView.indexPath(for: cell),
+			let show = self.exploreCategories[indexPath.section].relationships.showSongs?.data[indexPath.item].show
+		else { return }
 		self.show(.showDetailsSegue, sender: show)
 	}
 
-	func musicLockupCollectionViewCell(_ cell: MusicLockupCollectionViewCell, didTapPlayButtonAt indexPath: IndexPath) {
+	func musicLockupCollectionViewCellDidTapPlayButton(_ cell: MusicLockupCollectionViewCell) {
+		guard let indexPath = self.collectionView.indexPath(for: cell) else { return }
 		self.playSongs(startingAt: indexPath)
 	}
 }

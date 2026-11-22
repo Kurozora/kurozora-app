@@ -54,20 +54,17 @@ extension ParentalGuideCollectionViewController {
 			let sectionIdentifier = self.snapshot.sectionIdentifiers[indexPath.section]
 			let titleHeaderCollectionReusableView = collectionView.dequeueReusableSupplementaryView(ofKind: kind, withClass: TitleHeaderCollectionReusableView.self, for: indexPath)
 
-			let segueID: (any SegueIdentifier)?
 			let subtitle: String?
 
 			switch sectionIdentifier {
 			case .summary:
-				segueID = nil
 				subtitle = nil
 			case .category(let category):
-				segueID = SegueIdentifiers.parentalGuideCategoryEntriesSegue
 				subtitle = self.sentimentSubtitle(for: category)
 			}
 
 			titleHeaderCollectionReusableView.delegate = self
-			titleHeaderCollectionReusableView.configure(withTitle: sectionIdentifier.stringValue, subtitle, indexPath: indexPath, segueID: segueID)
+			titleHeaderCollectionReusableView.configure(withTitle: sectionIdentifier.stringValue, subtitle, showsSeeAllButton: sectionIdentifier.category != nil)
 			return titleHeaderCollectionReusableView
 		}
 	}

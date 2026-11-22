@@ -684,8 +684,7 @@ class HomeCollectionViewController: KCollectionViewController, SectionFetchable,
 			}
 		case .songsListSegue:
 			guard let showSongsListCollectionViewController = destination as? ShowSongsListCollectionViewController else { return }
-			guard let indexPath = sender as? IndexPath else { return }
-			let exploreCategory = self.exploreCategories[indexPath.section]
+			guard let exploreCategory = sender as? ExploreCategory else { return }
 			showSongsListCollectionViewController.title = exploreCategory.attributes.title
 			showSongsListCollectionViewController.showSongs = exploreCategory.relationships.showSongs?.data ?? []
 		case .exploreSegue:
@@ -712,10 +711,9 @@ class HomeCollectionViewController: KCollectionViewController, SectionFetchable,
 			}
 		case .showsListSegue:
 			guard let showsListCollectionViewController = destination as? ShowsListCollectionViewController else { return }
-			guard let indexPath = sender as? IndexPath else { return }
-			let exploreCategory = self.exploreCategories[indexPath.section]
+			guard let exploreCategory = sender as? ExploreCategory else { return }
 
-			showsListCollectionViewController.title = self.exploreCategories[indexPath.section].attributes.title
+			showsListCollectionViewController.title = exploreCategory.attributes.title
 
 			if exploreCategory.attributes.exploreCategoryType == .upcomingShows {
 				showsListCollectionViewController.showsListFetchType = .upcoming
@@ -725,10 +723,9 @@ class HomeCollectionViewController: KCollectionViewController, SectionFetchable,
 			}
 		case .literaturesListSegue:
 			guard let literaturesListCollectionViewController = destination as? LiteraturesListCollectionViewController else { return }
-			guard let indexPath = sender as? IndexPath else { return }
-			let exploreCategory = self.exploreCategories[indexPath.section]
+			guard let exploreCategory = sender as? ExploreCategory else { return }
 
-			literaturesListCollectionViewController.title = self.exploreCategories[indexPath.section].attributes.title
+			literaturesListCollectionViewController.title = exploreCategory.attributes.title
 
 			if exploreCategory.attributes.exploreCategoryType == .upcomingLiteratures {
 				literaturesListCollectionViewController.literaturesListFetchType = .upcoming
@@ -738,10 +735,9 @@ class HomeCollectionViewController: KCollectionViewController, SectionFetchable,
 			}
 		case .gamesListSegue:
 			guard let gamesListCollectionViewController = destination as? GamesListCollectionViewController else { return }
-			guard let indexPath = sender as? IndexPath else { return }
-			let exploreCategory = self.exploreCategories[indexPath.section]
+			guard let exploreCategory = sender as? ExploreCategory else { return }
 
-			gamesListCollectionViewController.title = self.exploreCategories[indexPath.section].attributes.title
+			gamesListCollectionViewController.title = exploreCategory.attributes.title
 
 			if exploreCategory.attributes.exploreCategoryType == .upcomingGames {
 				gamesListCollectionViewController.gamesListFetchType = .upcoming
@@ -751,15 +747,13 @@ class HomeCollectionViewController: KCollectionViewController, SectionFetchable,
 			}
 		case .charactersListSegue:
 			guard let charactersListCollectionViewController = destination as? CharactersListCollectionViewController else { return }
-			guard let indexPath = sender as? IndexPath else { return }
-			let exploreCategory = self.exploreCategories[indexPath.section]
+			guard let exploreCategory = sender as? ExploreCategory else { return }
 			charactersListCollectionViewController.title = exploreCategory.attributes.title
 			charactersListCollectionViewController.exploreCategoryIdentity = ExploreCategoryIdentity(id: exploreCategory.id)
 			charactersListCollectionViewController.charactersListFetchType = .explore
 		case .peopleListSegue:
 			guard let peopleListCollectionViewController = destination as? PeopleListCollectionViewController else { return }
-			guard let indexPath = sender as? IndexPath else { return }
-			let exploreCategory = self.exploreCategories[indexPath.section]
+			guard let exploreCategory = sender as? ExploreCategory else { return }
 			peopleListCollectionViewController.title = exploreCategory.attributes.title
 			peopleListCollectionViewController.exploreCategoryIdentity = ExploreCategoryIdentity(id: exploreCategory.id)
 			peopleListCollectionViewController.peopleListFetchType = .explore
@@ -770,9 +764,8 @@ class HomeCollectionViewController: KCollectionViewController, SectionFetchable,
 			reCapCollectionViewController.month = recap.attributes.month
 		case .episodeDetailsSegue:
 			guard let episodeDetailsCollectionViewController = destination as? EpisodeDetailsCollectionViewController else { return }
-			guard let episodeDict = (sender as? [IndexPath: Episode])?.first else { return }
-			episodeDetailsCollectionViewController.indexPath = episodeDict.key
-			episodeDetailsCollectionViewController.episode = episodeDict.value
+			guard let episode = sender as? Episode else { return }
+			episodeDetailsCollectionViewController.episode = episode
 		case .episodesListSegue:
 			guard let episodesListCollectionViewController = destination as? EpisodesListCollectionViewController else { return }
 			if let seasonIdentity = sender as? SeasonIdentity {
@@ -783,8 +776,7 @@ class HomeCollectionViewController: KCollectionViewController, SectionFetchable,
 			}
 		case .seasonalBrowseSegue:
 			guard let seasonalCollectionViewController = destination as? SeasonalCollectionViewController else { return }
-			guard let indexPath = sender as? IndexPath else { return }
-			let exploreCategory = self.exploreCategories[indexPath.section]
+			guard let exploreCategory = sender as? ExploreCategory else { return }
 			var serverCalendar = Calendar(identifier: .gregorian)
 			serverCalendar.timeZone = TimeZone(identifier: "UTC") ?? .current
 
@@ -1049,7 +1041,7 @@ extension HomeCollectionViewController {
 
 		guard let showSong = showSong else {
 			return CellHeightMeasurer.Item(cellType: MusicLockupCollectionViewCell.self, isSkeleton: true) { cell in
-				cell.configure(using: nil as ShowSong?, at: MusicLockupCollectionViewCell.measurementIndexPath, showEpisodes: false, showShow: true)
+				cell.configure(using: nil as ShowSong?, showEpisodes: false, showShow: true)
 			}
 		}
 

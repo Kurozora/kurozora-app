@@ -101,10 +101,8 @@ import UIKit
 		let image = readStatus == .read ? UIImage(systemName: "circlebadge") : UIImage(systemName: "circlebadge.fill")
 		let updateReadStatusAction = UIAction(title: title, image: image) { [weak self] _ in
 			guard let self = self else { return }
-			if let indexPath = userInfo?["indexPath"] as? IndexPath {
-				Task {
-					await self.update(at: indexPath, withReadStatus: readStatus)
-				}
+			Task {
+				await self.update(withReadStatus: readStatus)
 			}
 		}
 		menuElements.append(updateReadStatusAction)
@@ -128,10 +126,8 @@ import UIKit
 		// Delete action
 		let deleteAction = UIAction(title: L10n.removeNotification, image: UIImage(systemName: "minus.circle"), attributes: .destructive) { [weak self] _ in
 			guard let self = self else { return }
-			if let indexPath = userInfo?["indexPath"] as? IndexPath {
-				Task {
-					await self.remove(at: indexPath)
-				}
+			Task {
+				await self.remove()
 			}
 		}
 		menuElements.append(UIMenu(title: "", options: .displayInline, children: [deleteAction]))
@@ -142,10 +138,8 @@ import UIKit
 
 	/// Updates the read/unread status of the user's notification.
 	///
-	/// - Parameters:
-	///    - indexPath: The index path of the notification.
-	///    - readStatus: The `ReadStatus` value indicating whether to mark the notification as read or unread.
-	func update(at indexPath: IndexPath, withReadStatus readStatus: ReadStatus) async {
+	/// - Parameter readStatus: The `ReadStatus` value indicating whether to mark the notification as read or unread.
+	func update(withReadStatus readStatus: ReadStatus) async {
 		do {
 			let userNotificationUpdateResponse = try await KService.updateNotification(self.id.rawValue, readStatus: readStatus).response()
 			self.attributes.readStatus = userNotificationUpdateResponse.data.readStatus
@@ -157,9 +151,7 @@ import UIKit
 	}
 
 	/// Removes the notification from the user's notification list.
-	///
-	/// - Parameter indexPath: The index path of the notification.
-	func remove(at indexPath: IndexPath) async {
+	func remove() async {
 		do {
 			let notificationIdentity = UserNotificationIdentity(id: self.id)
 			_ = try await KService.deleteNotification(notificationIdentity).response()

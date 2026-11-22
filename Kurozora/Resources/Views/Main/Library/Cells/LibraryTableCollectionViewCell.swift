@@ -13,32 +13,25 @@ import UIKit
 protocol LibraryTableCollectionViewCellDelegate: AnyObject {
 	/// Tells the delegate that the user tapped the cell's favorite affordance.
 	///
-	/// - Parameters:
-	///    - cell: The cell that emitted the event.
-	///    - indexPath: The index path of the row whose favorite state should toggle.
-	func libraryTableCell(_ cell: LibraryTableCollectionViewCell, didToggleFavoriteAt indexPath: IndexPath)
+	/// - Parameter cell: The cell that emitted the event.
+	func libraryTableCellDidToggleFavorite(_ cell: LibraryTableCollectionViewCell)
 
 	/// Tells the delegate that the user tapped the cell's reminder affordance.
 	///
-	/// - Parameters:
-	///    - cell: The cell that emitted the event.
-	///    - indexPath: The index path of the row whose reminder state should toggle.
-	func libraryTableCell(_ cell: LibraryTableCollectionViewCell, didToggleReminderAt indexPath: IndexPath)
+	/// - Parameter cell: The cell that emitted the event.
+	func libraryTableCellDidToggleReminder(_ cell: LibraryTableCollectionViewCell)
 
 	/// Tells the delegate that the user tapped the cell's visibility affordance.
 	///
-	/// - Parameters:
-	///    - cell: The cell that emitted the event.
-	///    - indexPath: The index path of the row whose visibility state should toggle.
-	func libraryTableCell(_ cell: LibraryTableCollectionViewCell, didToggleVisibilityAt indexPath: IndexPath)
+	/// - Parameter cell: The cell that emitted the event.
+	func libraryTableCellDidToggleVisibility(_ cell: LibraryTableCollectionViewCell)
 
 	/// Tells the delegate that the user finished rating the cell's item.
 	///
 	/// - Parameters:
 	///    - cell: The cell that emitted the event.
 	///    - rating: The new rating value in stars.
-	///    - indexPath: The index path of the row whose rating changed.
-	func libraryTableCell(_ cell: LibraryTableCollectionViewCell, didUpdateRating rating: Double, at indexPath: IndexPath)
+	func libraryTableCell(_ cell: LibraryTableCollectionViewCell, didUpdateRating rating: Double)
 }
 
 class LibraryTableCollectionViewCell: UICollectionViewCell {
@@ -89,9 +82,6 @@ class LibraryTableCollectionViewCell: UICollectionViewCell {
 	/// The horizontal space reserved for the leading selection indicator.
 	private let selectionIconReservedWidth: CGFloat = 38
 
-	/// The index path the cell currently represents.
-	private(set) var indexPath: IndexPath?
-
 	/// The object that receives toggle and rating callbacks from the cell.
 	weak var delegate: LibraryTableCollectionViewCellDelegate?
 
@@ -126,7 +116,6 @@ class LibraryTableCollectionViewCell: UICollectionViewCell {
 		super.prepareForReuse()
 
 		self.showSelectionIcon = false
-		self.indexPath = nil
 		self.delegate = nil
 	}
 
@@ -151,7 +140,6 @@ class LibraryTableCollectionViewCell: UICollectionViewCell {
 	///    - showPoster: A Boolean that indicates whether the title cell renders a poster with inline metadata.
 	///    - showSelectionIcon: A Boolean that indicates whether the cell renders its selection indicator.
 	///    - isLastRow: A Boolean that indicates whether the cell is the last row in its section. When `true`, the bottom row divider is hidden.
-	///    - indexPath: The index path of the row. Relayed to the delegate on interactive events.
 	///    - delegate: The object that receives favorite, reminder, and rating callbacks.
 	func configure(
 		using entry: LocalLibraryEntry,
@@ -160,10 +148,8 @@ class LibraryTableCollectionViewCell: UICollectionViewCell {
 		showPoster: Bool,
 		showSelectionIcon: Bool,
 		isLastRow: Bool,
-		indexPath: IndexPath,
 		delegate: LibraryTableCollectionViewCellDelegate?
 	) {
-		self.indexPath = indexPath
 		self.delegate = delegate
 
 		let columnIdentities = columns.map(\.column)
@@ -453,8 +439,8 @@ class LibraryTableCollectionViewCell: UICollectionViewCell {
 		cosmosView.settings.fillMode = .half
 		cosmosView.settings.updateOnTouch = true
 		cosmosView.didFinishTouchingCosmos = { [weak self] rating in
-			guard let self = self, let indexPath = self.indexPath else { return }
-			self.delegate?.libraryTableCell(self, didUpdateRating: rating, at: indexPath)
+			guard let self = self else { return }
+			self.delegate?.libraryTableCell(self, didUpdateRating: rating)
 		}
 
 		let favoriteButton = self.makeTintButton(action: #selector(self.didTapFavoriteInline), accessibilityLabel: L10n.favorite, symbolPointSize: 14)
@@ -591,10 +577,8 @@ class LibraryTableCollectionViewCell: UICollectionViewCell {
 		cosmosView.tag = self.cosmosValueTag
 		cosmosView.translatesAutoresizingMaskIntoConstraints = false
 		cosmosView.didFinishTouchingCosmos = { [weak self] rating in
-			guard let self = self, let indexPath = self.indexPath else {
-				return
-			}
-			self.delegate?.libraryTableCell(self, didUpdateRating: rating, at: indexPath)
+			guard let self = self else { return }
+			self.delegate?.libraryTableCell(self, didUpdateRating: rating)
 		}
 		container.addSubview(cosmosView)
 
@@ -776,33 +760,27 @@ class LibraryTableCollectionViewCell: UICollectionViewCell {
 
 	// MARK: - Actions
 	@objc private func didTapFavoriteInline() {
-		guard let indexPath = self.indexPath else { return }
-		self.delegate?.libraryTableCell(self, didToggleFavoriteAt: indexPath)
+		self.delegate?.libraryTableCellDidToggleFavorite(self)
 	}
 
 	@objc private func didTapReminderInline() {
-		guard let indexPath = self.indexPath else { return }
-		self.delegate?.libraryTableCell(self, didToggleReminderAt: indexPath)
+		self.delegate?.libraryTableCellDidToggleReminder(self)
 	}
 
 	@objc private func didTapFavoriteStandalone() {
-		guard let indexPath = self.indexPath else { return }
-		self.delegate?.libraryTableCell(self, didToggleFavoriteAt: indexPath)
+		self.delegate?.libraryTableCellDidToggleFavorite(self)
 	}
 
 	@objc private func didTapReminderStandalone() {
-		guard let indexPath = self.indexPath else { return }
-		self.delegate?.libraryTableCell(self, didToggleReminderAt: indexPath)
+		self.delegate?.libraryTableCellDidToggleReminder(self)
 	}
 
 	@objc private func didTapVisibilityInline() {
-		guard let indexPath = self.indexPath else { return }
-		self.delegate?.libraryTableCell(self, didToggleVisibilityAt: indexPath)
+		self.delegate?.libraryTableCellDidToggleVisibility(self)
 	}
 
 	@objc private func didTapVisibilityStandalone() {
-		guard let indexPath = self.indexPath else { return }
-		self.delegate?.libraryTableCell(self, didToggleVisibilityAt: indexPath)
+		self.delegate?.libraryTableCellDidToggleVisibility(self)
 	}
 
 	// MARK: - Model accessors

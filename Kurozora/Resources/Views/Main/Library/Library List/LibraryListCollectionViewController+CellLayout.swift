@@ -31,36 +31,44 @@ extension LibraryListCollectionViewController {
 
 // MARK: - LibraryTableCollectionViewCellDelegate
 extension LibraryListCollectionViewController: LibraryTableCollectionViewCellDelegate {
-	func libraryTableCell(_ cell: LibraryTableCollectionViewCell, didToggleFavoriteAt indexPath: IndexPath) {
+	func libraryTableCellDidToggleFavorite(_ cell: LibraryTableCollectionViewCell) {
+		guard let entry = self.entry(for: cell) else { return }
+
 		Task { [weak self] in
-			guard let self = self, let entry = self.entries[safe: indexPath.item] else { return }
+			guard let self = self else { return }
 
 			await self.toggleFavorite(for: entry)
 			self.reconfigureAllSnapshotItems()
 		}
 	}
 
-	func libraryTableCell(_ cell: LibraryTableCollectionViewCell, didToggleReminderAt indexPath: IndexPath) {
+	func libraryTableCellDidToggleReminder(_ cell: LibraryTableCollectionViewCell) {
+		guard let entry = self.entry(for: cell) else { return }
+
 		Task { [weak self] in
-			guard let self = self, let entry = self.entries[safe: indexPath.item] else { return }
+			guard let self = self else { return }
 
 			await self.toggleReminder(for: entry)
 			self.reconfigureAllSnapshotItems()
 		}
 	}
 
-	func libraryTableCell(_ cell: LibraryTableCollectionViewCell, didToggleVisibilityAt indexPath: IndexPath) {
+	func libraryTableCellDidToggleVisibility(_ cell: LibraryTableCollectionViewCell) {
+		guard let entry = self.entry(for: cell) else { return }
+
 		Task { [weak self] in
-			guard let self = self, let entry = self.entries[safe: indexPath.item] else { return }
+			guard let self = self else { return }
 
 			await self.toggleVisibility(for: entry)
 			self.reconfigureAllSnapshotItems()
 		}
 	}
 
-	func libraryTableCell(_ cell: LibraryTableCollectionViewCell, didUpdateRating rating: Double, at indexPath: IndexPath) {
+	func libraryTableCell(_ cell: LibraryTableCollectionViewCell, didUpdateRating rating: Double) {
+		guard let entry = self.entry(for: cell) else { return }
+
 		Task { [weak self] in
-			guard let self = self, let entry = self.entries[safe: indexPath.item] else { return }
+			guard let self = self else { return }
 
 			await self.rate(entry, score: rating)
 			self.reconfigureAllSnapshotItems()
@@ -68,6 +76,16 @@ extension LibraryListCollectionViewController: LibraryTableCollectionViewCellDel
 	}
 
 	// MARK: - Helpers
+	/// Returns the library entry the given cell currently shows.
+	///
+	/// - Parameter cell: The cell whose entry is returned.
+	///
+	/// - Returns: The library entry the cell shows.
+	private func entry(for cell: LibraryTableCollectionViewCell) -> LocalLibraryEntry? {
+		guard let indexPath = self.collectionView.indexPath(for: cell) else { return nil }
+		return self.entries[safe: indexPath.item]
+	}
+
 	/// Enqueues a favorite toggle for the given entry.
 	///
 	/// - Parameter entry: The local library entry to toggle.

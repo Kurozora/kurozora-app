@@ -58,49 +58,68 @@ extension SearchResultsCollectionViewController {
 		}
 		self.dataSource.supplementaryViewProvider = { [weak self] (collectionView: UICollectionView, kind: String, indexPath: IndexPath) -> UICollectionReusableView? in
 			guard let self = self else { return nil }
-			var segueID: SegueIdentifiers?
 			let sectionLayoutKind = self.dataSource.snapshot().sectionIdentifiers[indexPath.section]
+			let showsSeeAllButton = self.segueIdentifier(for: sectionLayoutKind) != nil
 
-			// Get a supplementary view of the desired kind.
 			let exploreSectionTitleCell = collectionView.dequeueReusableSupplementaryView(ofKind: kind, withClass: TitleHeaderCollectionReusableView.self, for: indexPath)
 			exploreSectionTitleCell.delegate = self
 
 			switch sectionLayoutKind {
 			case .discover:
-				exploreSectionTitleCell.configure(withTitle: L10n.discover, indexPath: indexPath, segueID: segueID)
+				exploreSectionTitleCell.configure(withTitle: L10n.discover, showsSeeAllButton: showsSeeAllButton)
 			case .browse:
-				exploreSectionTitleCell.configure(withTitle: L10n.browse, indexPath: indexPath, segueID: segueID)
+				exploreSectionTitleCell.configure(withTitle: L10n.browse, showsSeeAllButton: showsSeeAllButton)
 			case .characters:
-				segueID = .charactersListSegue
-				exploreSectionTitleCell.configure(withTitle: L10n.characters, indexPath: indexPath, segueID: segueID)
+				exploreSectionTitleCell.configure(withTitle: L10n.characters, showsSeeAllButton: showsSeeAllButton)
 			case .episodes:
-				segueID = .episodesListSegue
-				exploreSectionTitleCell.configure(withTitle: L10n.episodes, indexPath: indexPath, segueID: segueID)
+				exploreSectionTitleCell.configure(withTitle: L10n.episodes, showsSeeAllButton: showsSeeAllButton)
 			case .games:
-				segueID = .gamesListSegue
-				exploreSectionTitleCell.configure(withTitle: L10n.games, indexPath: indexPath, segueID: segueID)
+				exploreSectionTitleCell.configure(withTitle: L10n.games, showsSeeAllButton: showsSeeAllButton)
 			case .literatures:
-				segueID = .literaturesListSegue
-				exploreSectionTitleCell.configure(withTitle: L10n.literatures, indexPath: indexPath, segueID: segueID)
+				exploreSectionTitleCell.configure(withTitle: L10n.literatures, showsSeeAllButton: showsSeeAllButton)
 			case .people:
-				segueID = .peopleListSegue
-				exploreSectionTitleCell.configure(withTitle: L10n.people, indexPath: indexPath, segueID: segueID)
+				exploreSectionTitleCell.configure(withTitle: L10n.people, showsSeeAllButton: showsSeeAllButton)
 			case .songs:
-				segueID = .songsListSegue
-				exploreSectionTitleCell.configure(withTitle: L10n.songs, indexPath: indexPath, segueID: segueID)
+				exploreSectionTitleCell.configure(withTitle: L10n.songs, showsSeeAllButton: showsSeeAllButton)
 			case .shows:
-				segueID = .showsListSegue
-				exploreSectionTitleCell.configure(withTitle: L10n.shows, indexPath: indexPath, segueID: segueID)
+				exploreSectionTitleCell.configure(withTitle: L10n.shows, showsSeeAllButton: showsSeeAllButton)
 			case .studios:
-				segueID = .studiosListSegue
-				exploreSectionTitleCell.configure(withTitle: L10n.studios, indexPath: indexPath, segueID: segueID)
+				exploreSectionTitleCell.configure(withTitle: L10n.studios, showsSeeAllButton: showsSeeAllButton)
 			case .users:
-				segueID = .usersListSegue
-				exploreSectionTitleCell.configure(withTitle: L10n.users, indexPath: indexPath, segueID: segueID)
+				exploreSectionTitleCell.configure(withTitle: L10n.users, showsSeeAllButton: showsSeeAllButton)
 			}
 
-			// Return the view.
 			return exploreSectionTitleCell
+		}
+	}
+
+	/// Returns the segue identifier of the section's see all button.
+	///
+	/// - Parameter section: The section of the see all button.
+	///
+	/// - Returns: The segue identifier of the section's see all button.
+	func segueIdentifier(for section: SearchResults.Section) -> SegueIdentifiers? {
+		switch section {
+		case .discover, .browse:
+			return nil
+		case .characters:
+			return .charactersListSegue
+		case .episodes:
+			return .episodesListSegue
+		case .games:
+			return .gamesListSegue
+		case .literatures:
+			return .literaturesListSegue
+		case .people:
+			return .peopleListSegue
+		case .songs:
+			return .songsListSegue
+		case .shows:
+			return .showsListSegue
+		case .studios:
+			return .studiosListSegue
+		case .users:
+			return .usersListSegue
 		}
 	}
 
@@ -274,7 +293,7 @@ extension SearchResultsCollectionViewController {
 				musicLockupCollectionViewCell.delegate = self
 				let song: Song? = self.fetchModel(at: indexPath)
 				let resolvedSong = song?.attributes.amID.flatMap { self.resolvedSongs[$0] }
-				musicLockupCollectionViewCell.configure(using: song, at: indexPath, resolvedSong: resolvedSong)
+				musicLockupCollectionViewCell.configure(using: song, resolvedSong: resolvedSong)
 
 				if let song = song {
 					self.resolveMusicSong(song)

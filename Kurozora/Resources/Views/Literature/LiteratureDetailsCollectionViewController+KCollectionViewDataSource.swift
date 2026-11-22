@@ -156,7 +156,7 @@ extension LiteratureDetailsCollectionViewController {
 
 			let titleHeaderCollectionReusableView = collectionView.dequeueReusableSupplementaryView(ofKind: kind, withClass: TitleHeaderCollectionReusableView.self, for: indexPath)
 			titleHeaderCollectionReusableView.delegate = self
-			titleHeaderCollectionReusableView.configure(withTitle: sectionTitle, indexPath: indexPath, segueID: literatureDetailSection.segueIdentifier)
+			titleHeaderCollectionReusableView.configure(withTitle: sectionTitle, showsSeeAllButton: literatureDetailSection.segueIdentifier != nil)
 			return titleHeaderCollectionReusableView
 		}
 	}

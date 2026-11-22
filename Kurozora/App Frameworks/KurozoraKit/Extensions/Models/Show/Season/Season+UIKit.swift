@@ -64,7 +64,7 @@ import WidgetKit
 			let watchAction = UIAction(title: updateWatchStatusTitle, image: updateWatchStatusImage, attributes: attributes) { [weak self] _ in
 				guard let self = self else { return }
 				Task {
-					await self.updateWatchStatus(userInfo: userInfo)
+					await self.updateWatchStatus()
 				}
 			}
 			menuElements.append(watchAction)
@@ -100,16 +100,14 @@ import WidgetKit
 	}
 
 	/// Updates the watch status of the season.
-	///
-	/// - Parameter userInfo: A dictionary that contains information related to the notification.
-	func updateWatchStatus(userInfo: [AnyHashable: Any]?) async {
+	func updateWatchStatus() async {
 		guard let slug = User.current?.attributes.slug else { return }
 
 		let currentStatus = self.attributes.watchStatus ?? .notWatched
 		let newStatus = await LibraryOutbox.shared.enqueueSeasonWatchToggle(seasonID: self.id.rawValue, userSlug: slug, currentStatus: currentStatus)
 		self.attributes = self.attributes.updated(using: newStatus)
 
-		NotificationCenter.default.post(name: .KSeasonWatchStatusDidUpdate, object: nil, userInfo: userInfo)
+		NotificationCenter.default.post(name: .KSeasonWatchStatusDidUpdate, object: nil, userInfo: ["seasonID": self.id.rawValue])
 		WidgetCenter.shared.reloadTimelines(ofKind: "app.kurozora.tracker.upNextWidget")
 	}
 

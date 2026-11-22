@@ -22,7 +22,7 @@ extension DigestCollectionViewController {
 			self.show(.gameDetailsSegue, sender: game)
 		case .newEpisodes, .finales, .trending:
 			guard let episode = self.cachedItem(at: indexPath) as? Episode else { return }
-			self.show(.episodeDetailsSegue, sender: [indexPath: episode])
+			self.show(.episodeDetailsSegue, sender: episode)
 		case .birthdays:
 			guard let person = self.cachedItem(at: indexPath) as? Person else { return }
 			self.show(.personDetailsSegue, sender: person)

@@ -373,15 +373,12 @@ class SearchResultsCollectionViewController: KCollectionViewController, SectionF
 	/// - Parameter notification: An object containing information broadcast to registered observers that bridges to Notification.
 	@objc func handleEpisodeWatchStatusDidUpdate(_ notification: NSNotification) {
 		Task { @MainActor [weak self] in
-			guard let self = self else { return }
 			guard
-				let indexPath = notification.userInfo?["indexPath"] as? IndexPath,
-				let updatedEpisode = self.dataSource.itemIdentifier(for: indexPath)
+				let self = self,
+				let episodeID = notification.userInfo?["episodeID"] as? String
 			else { return }
 
-			var snapshot = self.dataSource.snapshot()
-			snapshot.reconfigureItems([updatedEpisode])
-			self.dataSource.apply(snapshot, animatingDifferences: false)
+			self.reconfigureEpisodeItems(forEpisodeID: episodeID)
 		}
 	}
 
@@ -1411,8 +1408,13 @@ extension SearchResultsCollectionViewController: BaseLockupCollectionViewCellDel
 // MARK: - TitleHeaderCollectionReusableViewDelegate
 extension SearchResultsCollectionViewController: TitleHeaderCollectionReusableViewDelegate {
 	func titleHeaderCollectionReusableView(_ reusableView: TitleHeaderCollectionReusableView, didPress button: UIButton) {
-		guard let segueID = reusableView.segueID else { return }
-		self.show(segueID, sender: reusableView.indexPath)
+		guard
+			let indexPath = self.collectionView.indexPath(forSupplementaryView: reusableView),
+			let section = self.dataSource.sectionIdentifier(for: indexPath.section),
+			let segueID = self.segueIdentifier(for: section)
+		else { return }
+
+		self.show(segueID, sender: section)
 	}
 }
 
@@ -1452,7 +1454,7 @@ extension SearchResultsCollectionViewController: EpisodeLockupCollectionViewCell
 
 		self.setEpisodeWatchStatusPending(true, forEpisodeID: episodeID)
 
-		await episode.updateWatchStatus(userInfo: ["indexPath": indexPath])
+		await episode.updateWatchStatus()
 		await LibraryOutbox.shared.flush()
 	}
 
@@ -1473,9 +1475,10 @@ extension SearchResultsCollectionViewController: EpisodeLockupCollectionViewCell
 
 // MARK: - MusicLockupCollectionViewCellDelegate
 extension SearchResultsCollectionViewController: MusicLockupCollectionViewCellDelegate {
-	func showButtonPressed(_ sender: UIButton, indexPath: IndexPath) {}
+	func showButtonPressed(_ sender: UIButton, cell: MusicLockupCollectionViewCell) {}
 
-	func musicLockupCollectionViewCell(_ cell: MusicLockupCollectionViewCell, didTapPlayButtonAt indexPath: IndexPath) {
+	func musicLockupCollectionViewCellDidTapPlayButton(_ cell: MusicLockupCollectionViewCell) {
+		guard let indexPath = self.collectionView.indexPath(for: cell) else { return }
 		self.playSongs(startingAt: indexPath)
 	}
 }

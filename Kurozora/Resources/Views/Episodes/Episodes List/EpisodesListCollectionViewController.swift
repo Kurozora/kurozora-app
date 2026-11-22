@@ -404,32 +404,27 @@ class EpisodesListCollectionViewController: ListCollectionViewController, Sectio
 	}
 
 	@objc func handleEpisodeWatchStatusDidUpdate(_ notification: NSNotification) {
-		switch self.episodesListFetchType {
-		case .charts, .season, .search:
-			Task { @MainActor [weak self] in
-				guard let self = self else { return }
-				guard let indexPath = notification.userInfo?["indexPath"] as? IndexPath, let selectedEpisode = self.dataSource.itemIdentifier(for: indexPath) else { return }
+		Task { @MainActor [weak self] in
+			guard
+				let self = self,
+				let episodeID = notification.userInfo?["episodeID"] as? String
+			else { return }
 
-				var newSnapshot = self.dataSource.snapshot()
-				newSnapshot.reloadItems([selectedEpisode])
-				self.dataSource.apply(newSnapshot)
-			}
-		case .upNext:
-			guard let indexPath = notification.userInfo?["indexPath"] as? IndexPath else { return }
-
-			self.prepareUpNextRefresh(indexPath)
-
-			Task { @MainActor [weak self] in
-				guard let self = self else { return }
-				await self.fetchItems()
-			}
+			self.reconfigureEpisodeItems(forEpisodeID: episodeID)
 		}
 	}
 
-	fileprivate func prepareUpNextRefresh(_ indexPath: IndexPath) {
-		guard let itemKind = self.dataSource.itemIdentifier(for: indexPath) else { return }
+	/// Drops the cached details of every item that shows the given episode.
+	///
+	/// - Parameter episodeID: The identifier of the episode.
+	fileprivate func prepareUpNextRefresh(forEpisodeID episodeID: String) {
+		for itemKind in self.dataSource.snapshot().itemIdentifiers {
+			let episodeIdentity: EpisodeIdentity? = self.extractIdentity(from: itemKind)
 
-		self.cache.removeValue(forKey: itemKind)
+			if episodeIdentity?.id.rawValue == episodeID {
+				self.cache.removeValue(forKey: itemKind)
+			}
+		}
 	}
 
 	/// Refetches the Up Next queue once the watch status has reached the server.
@@ -753,9 +748,8 @@ class EpisodesListCollectionViewController: ListCollectionViewController, Sectio
 			}
 		case .episodeDetailsSegue:
 			guard let destination = destination as? EpisodeDetailsCollectionViewController else { return }
-			guard let episodeDict = (sender as? [IndexPath: Episode])?.first else { return }
-			destination.indexPath = episodeDict.key
-			destination.episode = episodeDict.value
+			guard let episode = sender as? Episode else { return }
+			destination.episode = episode
 		case .episodesListSegue:
 			guard let destination = destination as? EpisodesListCollectionViewController else { return }
 			guard let seasonIdentity = sender as? SeasonIdentity else { return }
@@ -848,7 +842,7 @@ extension EpisodesListCollectionViewController {
 	override func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
 		guard let episode = self.cachedItem(at: indexPath) as? Episode else { return }
 
-		self.show(.episodeDetailsSegue, sender: [indexPath: episode])
+		self.show(.episodeDetailsSegue, sender: episode)
 	}
 
 	override func collectionView(_ collectionView: UICollectionView, willDisplay cell: UICollectionViewCell, forItemAt indexPath: IndexPath) {
@@ -887,14 +881,11 @@ extension EpisodesListCollectionViewController: EpisodeLockupCollectionViewCellD
 
 		self.setEpisodeWatchStatusPending(true, forEpisodeID: episodeID)
 
-		switch self.episodesListFetchType {
-		case .charts, .season, .search:
-			await episode.updateWatchStatus(userInfo: ["indexPath": indexPath])
-			await LibraryOutbox.shared.flush()
-		case .upNext:
-			await episode.updateWatchStatus(userInfo: [:])
-			await LibraryOutbox.shared.flush()
-			self.prepareUpNextRefresh(indexPath)
+		await episode.updateWatchStatus()
+		await LibraryOutbox.shared.flush()
+
+		if self.episodesListFetchType.isUpNext {
+			self.prepareUpNextRefresh(forEpisodeID: episodeID)
 			await self.fetchItems()
 		}
 	}

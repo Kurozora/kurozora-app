@@ -244,7 +244,7 @@ extension ReCapCollectionViewController {
 				subtitle = nil
 			}
 
-			titleHeaderCollectionReusableView.configure(withTitle: title, subtitle, segueID: nil, separatorIsHidden: true)
+			titleHeaderCollectionReusableView.configure(withTitle: title, subtitle, separatorIsHidden: true)
 
 			return titleHeaderCollectionReusableView
 		}

@@ -184,7 +184,6 @@ extension FeedMessageQuotesViewController {
 		cell.liveReShareEnabled = false
 		cell.configureCell(using: quote, isOnProfile: false, isExpanded: true, isOPExpanded: false)
 		cell.moreButton.menu = quote.makeContextMenu(in: self, userInfo: [
-			"indexPath": indexPath,
 			"liveReplyEnabled": false,
 			"liveReShareEnabled": false
 		], sourceView: cell.moreButton, barButtonItem: nil)
@@ -221,7 +220,7 @@ extension FeedMessageQuotesViewController {
 extension FeedMessageQuotesViewController: BaseFeedMessageCellDelegate {
 	func baseFeedMessageCell(_ cell: BaseFeedMessageCell, didPressHeartButton button: UIButton) async {
 		guard let indexPath = self.tableView.indexPath(for: cell) else { return }
-		await self.quotes[indexPath.row].heartMessage(via: self, userInfo: ["indexPath": indexPath])
+		await self.quotes[indexPath.row].heartMessage(via: self)
 	}
 
 	func baseFeedMessageCell(_ cell: BaseFeedMessageCell, didPressReplyButton button: UIButton) async {
@@ -232,7 +231,6 @@ extension FeedMessageQuotesViewController: BaseFeedMessageCellDelegate {
 	func baseFeedMessageCellReShareMenu(_ cell: BaseFeedMessageCell) -> UIMenu? {
 		guard let indexPath = self.tableView.indexPath(for: cell) else { return nil }
 		return self.quotes[indexPath.row].reShareMenu(in: self, userInfo: [
-			"indexPath": indexPath,
 			"liveReShareEnabled": false
 		])
 	}

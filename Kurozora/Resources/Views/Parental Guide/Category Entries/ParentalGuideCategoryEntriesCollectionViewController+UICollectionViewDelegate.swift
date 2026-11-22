@@ -16,7 +16,7 @@ extension ParentalGuideCategoryEntriesCollectionViewController {
 		switch itemKind {
 		case .entry(let entry):
 			let cell = collectionView.cellForItem(at: indexPath)
-			var info: [AnyHashable: Any] = ["indexPath": indexPath]
+			var info: [AnyHashable: Any] = [:]
 
 			if let mediaType = self.mediaType {
 				info["mediaType"] = mediaType
@@ -49,7 +49,7 @@ extension ParentalGuideCategoryEntriesCollectionViewController: ParentalGuideRea
 			NotificationCenter.default.post(
 				name: .KPGEntryDidUpdate,
 				object: nil,
-				userInfo: ["entry": entry, "indexPath": indexPath]
+				userInfo: ["entry": entry]
 			)
 
 			let entryIdentity = ParentalGuideEntryIdentity(id: entry.id)
@@ -61,14 +61,14 @@ extension ParentalGuideCategoryEntriesCollectionViewController: ParentalGuideRea
 				NotificationCenter.default.post(
 					name: .KPGEntryDidUpdate,
 					object: nil,
-					userInfo: ["entry": entry, "indexPath": indexPath]
+					userInfo: ["entry": entry]
 				)
 			} catch {
 				entry.attributes.applyVote(oldHelpful)
 				NotificationCenter.default.post(
 					name: .KPGEntryDidUpdate,
 					object: nil,
-					userInfo: ["entry": entry, "indexPath": indexPath]
+					userInfo: ["entry": entry]
 				)
 				print(error.localizedDescription)
 			}
@@ -76,9 +76,7 @@ extension ParentalGuideCategoryEntriesCollectionViewController: ParentalGuideRea
 	}
 
 	func parentalGuideReasonCollectionViewCell(_ cell: ParentalGuideReasonCollectionViewCell, contextMenuFor entry: ParentalGuideEntry) -> UIMenu? {
-		guard let indexPath = self.collectionView.indexPath(for: cell) else { return nil }
-
-		var info: [AnyHashable: Any] = ["indexPath": indexPath]
+		var info: [AnyHashable: Any] = [:]
 
 		if let mediaType = self.mediaType {
 			info["mediaType"] = mediaType

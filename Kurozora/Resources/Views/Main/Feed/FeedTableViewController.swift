@@ -168,12 +168,15 @@ class FeedTableViewController: KTableViewController, ProfileNavigable, TypedSegu
 		}
 	}
 
-	/// Deletes a message from the given index path.
+	/// Deletes the message with the given identifier.
 	///
-	/// - Parameter indexPath: The index path of the message to be deleted.
-	func deleteMessage(at indexPath: IndexPath) {
+	/// - Parameter feedMessageID: The identifier of the message to be deleted.
+	func deleteMessage(with feedMessageID: KurozoraItemID) {
+		guard let row = self.feedMessages.firstIndex(where: { $0.id == feedMessageID }) else { return }
+		let indexPath = IndexPath(row: row, section: 0)
+
 		self.tableView.performBatchUpdates({
-			self.feedMessages.remove(at: indexPath.row)
+			self.feedMessages.remove(at: row)
 			self.tableView.deleteRows(at: [indexPath], with: .automatic)
 		}, completion: nil)
 	}
@@ -183,12 +186,13 @@ class FeedTableViewController: KTableViewController, ProfileNavigable, TypedSegu
 	/// - Parameter notification: An object containing information broadcast to registered observers.
 	@objc func updateFeedMessage(_ notification: NSNotification) {
 		Task { @MainActor [weak self] in
-			guard let self = self else { return }
+			guard
+				let self = self,
+				let feedMessageID = notification.userInfo?["feedMessageID"] as? KurozoraItemID,
+				let row = self.feedMessages.firstIndex(where: { $0.id == feedMessageID })
+			else { return }
 
-			// Start update process
-			if let indexPath = notification.userInfo?["indexPath"] as? IndexPath {
-				self.tableView.reloadSections([indexPath.section], with: .none)
-			}
+			self.tableView.reloadRows(at: [IndexPath(row: row, section: 0)], with: .none)
 		}
 	}
 
@@ -224,8 +228,8 @@ class FeedTableViewController: KTableViewController, ProfileNavigable, TypedSegu
 		Task { @MainActor [weak self] in
 			guard let self = self else { return }
 
-			if let indexPath = notification.userInfo?["indexPath"] as? IndexPath {
-				self.deleteMessage(at: indexPath)
+			if let feedMessageID = notification.userInfo?["feedMessageID"] as? KurozoraItemID {
+				self.deleteMessage(with: feedMessageID)
 			}
 		}
 	}
@@ -406,7 +410,6 @@ extension FeedTableViewController {
 		}
 
 		feedMessageCell?.moreButton.menu = feedMessage.makeContextMenu(in: self, userInfo: [
-			"indexPath": indexPath,
 			"liveReplyEnabled": feedMessageCell?.liveReplyEnabled ?? false,
 			"liveReShareEnabled": feedMessageCell?.liveReShareEnabled ?? false
 		], sourceView: feedMessageCell?.moreButton, barButtonItem: nil)
@@ -447,7 +450,7 @@ extension FeedTableViewController {
 extension FeedTableViewController: BaseFeedMessageCellDelegate {
 	func baseFeedMessageCell(_ cell: BaseFeedMessageCell, didPressHeartButton button: UIButton) async {
 		if let indexPath = self.tableView.indexPath(for: cell) {
-			await self.feedMessages[indexPath.row].heartMessage(via: self, userInfo: ["indexPath": indexPath])
+			await self.feedMessages[indexPath.row].heartMessage(via: self)
 		}
 	}
 
@@ -462,7 +465,6 @@ extension FeedTableViewController: BaseFeedMessageCellDelegate {
 		let feedMessage = self.feedMessages[indexPath.row]
 
 		return feedMessage.reShareMenu(in: self, userInfo: [
-			"indexPath": indexPath,
 			"liveReShareEnabled": cell.liveReShareEnabled
 		])
 	}

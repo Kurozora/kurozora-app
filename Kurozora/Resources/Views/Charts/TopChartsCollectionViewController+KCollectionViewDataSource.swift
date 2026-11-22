@@ -52,7 +52,7 @@ extension TopChartsCollectionViewController {
 
 			switch sectionLayoutKind {
 			case .chart(let chartKind):
-				titleHeaderCollectionReusableView.configure(withTitle: L10n.xTopCharts(self.name(for: chartKind)), indexPath: indexPath, segueID: self.listSegueIdentifier(for: chartKind))
+				titleHeaderCollectionReusableView.configure(withTitle: L10n.xTopCharts(self.name(for: chartKind)), showsSeeAllButton: true)
 			}
 
 			return titleHeaderCollectionReusableView
@@ -224,14 +224,14 @@ extension TopChartsCollectionViewController {
 			case .songIdentity:
 				let song: Song? = self.fetchModelOrTriggerSectionFetch(for: itemKind, response: ResourceCollection<Song>.self, identity: SongIdentity.self)
 				let resolvedSong = song?.attributes.amID.flatMap { self.resolvedSongs[$0] }
-				cell.configure(using: song, at: indexPath, rank: indexPath.item + 1, resolvedSong: resolvedSong)
+				cell.configure(using: song, rank: indexPath.item + 1, resolvedSong: resolvedSong)
 
 				if let song = song {
 					self.resolveMusicSong(song)
 				}
 			case .pending:
 				let song: Song? = nil
-				cell.configure(using: song, at: indexPath, rank: indexPath.item + 1)
+				cell.configure(using: song, rank: indexPath.item + 1)
 			default: break
 			}
 		}

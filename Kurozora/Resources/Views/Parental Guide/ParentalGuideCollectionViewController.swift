@@ -374,8 +374,7 @@ class ParentalGuideCollectionViewController: KCollectionViewController, TypedSeg
 		switch identifier {
 		case .parentalGuideCategoryEntriesSegue:
 			guard let destination = destination as? ParentalGuideCategoryEntriesCollectionViewController else { return }
-			guard let indexPath = sender as? IndexPath else { return }
-			guard let category = self.snapshot.sectionIdentifiers[indexPath.section].category else { return }
+			guard let category = sender as? ParentalGuideCategory else { return }
 
 			destination.mediaType = self.mediaType
 			destination.category = category

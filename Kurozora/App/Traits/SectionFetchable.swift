@@ -196,7 +196,13 @@ extension SectionFetchable {
 	///    - episodeID: The identifier of the episode.
 	func setEpisodeWatchStatusPending(_ isPending: Bool, forEpisodeID episodeID: String) {
 		WatchedStore.shared.setPending(isPending, forEpisodeID: episodeID)
+		self.reconfigureEpisodeItems(forEpisodeID: episodeID)
+	}
 
+	/// Reconfigures every item that shows the given episode.
+	///
+	/// - Parameter episodeID: The identifier of the episode.
+	func reconfigureEpisodeItems(forEpisodeID episodeID: String) {
 		self.reconfigureItems { itemKind in
 			let episodeIdentity: EpisodeIdentity? = self.extractIdentity(from: itemKind)
 

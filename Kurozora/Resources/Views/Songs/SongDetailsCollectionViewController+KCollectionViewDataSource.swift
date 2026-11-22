@@ -94,7 +94,7 @@ extension SongDetailsCollectionViewController {
 			let songDetailSection = self.snapshot.sectionIdentifiers[indexPath.section]
 			let titleHeaderCollectionReusableView = collectionView.dequeueReusableSupplementaryView(ofKind: kind, withClass: TitleHeaderCollectionReusableView.self, for: indexPath)
 			titleHeaderCollectionReusableView.delegate = self
-			titleHeaderCollectionReusableView.configure(withTitle: songDetailSection.stringValue, indexPath: indexPath, segueID: songDetailSection.segueIdentifier)
+			titleHeaderCollectionReusableView.configure(withTitle: songDetailSection.stringValue, showsSeeAllButton: songDetailSection.segueIdentifier != nil)
 			return titleHeaderCollectionReusableView
 		}
 	}

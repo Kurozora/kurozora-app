@@ -199,11 +199,15 @@ class FMDetailsTableViewController: KTableViewController, TypedSegueHandling {
 	/// - Parameter notification: An object containing information broadcast to registered observers.
 	@objc func updateFeedMessage(_ notification: NSNotification) {
 		DispatchQueue.main.async { [weak self] in
-			guard let self = self else { return }
+			guard
+				let self = self,
+				let feedMessageID = notification.userInfo?["feedMessageID"] as? KurozoraItemID
+			else { return }
 
-			// Start update process
-			if let indexPath = notification.userInfo?["indexPath"] as? IndexPath {
-				self.tableView.reloadRows(at: [indexPath], with: .none)
+			if self.feedMessage != nil, feedMessageID == self.feedMessageID {
+				self.tableView.reloadRows(at: [IndexPath(row: 0, section: 0)], with: .none)
+			} else if let row = self.feedMessageReplies.firstIndex(where: { $0.id == feedMessageID }) {
+				self.tableView.reloadRows(at: [IndexPath(row: row, section: 1)], with: .none)
 			}
 		}
 	}
@@ -215,18 +219,18 @@ class FMDetailsTableViewController: KTableViewController, TypedSegueHandling {
 		DispatchQueue.main.async { [weak self] in
 			guard let self = self else { return }
 
-			if let indexPath = notification.userInfo?["indexPath"] as? IndexPath {
-				switch indexPath.section {
-				case 1:
-					// Start delete process
-					self.tableView.performBatchUpdates({
-						self.feedMessageReplies.remove(at: indexPath.item)
-						self.tableView.deleteRows(at: [indexPath], with: .automatic)
-					}, completion: nil)
-				default:
-					self.fmDetailsTableViewControllerDelegate?.fmDetailsTableViewController(delete: self.feedMessageID)
-					self.navigationController?.popViewController(animated: true)
-				}
+			guard let feedMessageID = notification.userInfo?["feedMessageID"] as? KurozoraItemID else { return }
+
+			if feedMessageID == self.feedMessageID {
+				self.fmDetailsTableViewControllerDelegate?.fmDetailsTableViewController(delete: feedMessageID)
+				self.navigationController?.popViewController(animated: true)
+			} else if let row = self.feedMessageReplies.firstIndex(where: { $0.id == feedMessageID }) {
+				let indexPath = IndexPath(row: row, section: 1)
+
+				self.tableView.performBatchUpdates({
+					self.feedMessageReplies.remove(at: row)
+					self.tableView.deleteRows(at: [indexPath], with: .automatic)
+				}, completion: nil)
 			}
 		}
 	}
@@ -361,7 +365,6 @@ extension FMDetailsTableViewController {
 			}
 
 			feedMessageCell.moreButton.menu = self.feedMessage.makeContextMenu(in: self, userInfo: [
-				"indexPath": indexPath,
 				"liveReplyEnabled": feedMessageCell.liveReplyEnabled,
 				"liveReShareEnabled": feedMessageCell.liveReShareEnabled
 			], sourceView: feedMessageCell.moreButton, barButtonItem: nil)
@@ -376,7 +379,6 @@ extension FMDetailsTableViewController {
 			feedMessageCell.liveReShareEnabled = false
 			feedMessageCell.configureCell(using: reply, isOnProfile: false, isExpanded: self.expandedMessageIDs.contains(reply.id))
 			feedMessageCell.moreButton.menu = reply.makeContextMenu(in: self, userInfo: [
-				"indexPath": indexPath,
 				"liveReplyEnabled": feedMessageCell.liveReplyEnabled,
 				"liveReShareEnabled": feedMessageCell.liveReShareEnabled
 			], sourceView: feedMessageCell.moreButton, barButtonItem: nil)
@@ -425,9 +427,9 @@ extension FMDetailsTableViewController: BaseFeedMessageCellDelegate {
 		if let indexPath = self.tableView.indexPath(for: cell) {
 			switch indexPath.section {
 			case 0:
-				await self.feedMessage.heartMessage(via: self, userInfo: ["indexPath": indexPath])
+				await self.feedMessage.heartMessage(via: self)
 			default:
-				await self.feedMessageReplies[indexPath.row].heartMessage(via: self, userInfo: ["indexPath": indexPath])
+				await self.feedMessageReplies[indexPath.row].heartMessage(via: self)
 			}
 		}
 	}
@@ -449,7 +451,6 @@ extension FMDetailsTableViewController: BaseFeedMessageCellDelegate {
 			? self.feedMessage
 			: self.feedMessageReplies[indexPath.row]
 		return feedMessage.reShareMenu(in: self, userInfo: [
-			"indexPath": indexPath,
 			"liveReShareEnabled": cell.liveReShareEnabled
 		])
 	}

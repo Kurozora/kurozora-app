@@ -312,11 +312,11 @@ extension ShowSongsListCollectionViewController {
 			case .showSong(let showSong, _):
 				let showIDExists = self.showIdentity != nil
 				let resolvedSong = showSong.song.attributes.amID.flatMap { self.resolvedSongs[$0] }
-				cell.configure(using: showSong, at: indexPath, showEpisodes: showIDExists, showShow: !showIDExists, resolvedSong: resolvedSong)
+				cell.configure(using: showSong, showEpisodes: showIDExists, showShow: !showIDExists, resolvedSong: resolvedSong)
 				self.resolveMusicSong(showSong.song)
 			case .song(let song, _):
 				let resolvedSong = song.attributes.amID.flatMap { self.resolvedSongs[$0] }
-				cell.configure(using: song, at: indexPath, resolvedSong: resolvedSong)
+				cell.configure(using: song, resolvedSong: resolvedSong)
 				self.resolveMusicSong(song)
 			case .songIdentity:
 				let song: Song? = self.fetchModel(at: indexPath)
@@ -328,7 +328,7 @@ extension ShowSongsListCollectionViewController {
 				}
 
 				let resolvedSong = song?.attributes.amID.flatMap { self.resolvedSongs[$0] }
-				cell.configure(using: song, at: indexPath, rank: indexPath.item + 1, resolvedSong: resolvedSong)
+				cell.configure(using: song, rank: indexPath.item + 1, resolvedSong: resolvedSong)
 
 				if let song = song {
 					self.resolveMusicSong(song)
@@ -427,13 +427,17 @@ extension ShowSongsListCollectionViewController: TitleHeaderCollectionReusableVi
 
 // MARK: - MusicLockupCollectionViewCellDelegate
 extension ShowSongsListCollectionViewController: MusicLockupCollectionViewCellDelegate {
-	func showButtonPressed(_ sender: UIButton, indexPath: IndexPath) {
-		guard let show = self.showSongs[safe: indexPath.item]?.show else { return }
+	func showButtonPressed(_ sender: UIButton, cell: MusicLockupCollectionViewCell) {
+		guard
+			let indexPath = self.collectionView.indexPath(for: cell),
+			let show = self.showSongs[safe: indexPath.item]?.show
+		else { return }
 
 		self.show(.showDetailsSegue, sender: show)
 	}
 
-	func musicLockupCollectionViewCell(_ cell: MusicLockupCollectionViewCell, didTapPlayButtonAt indexPath: IndexPath) {
+	func musicLockupCollectionViewCellDidTapPlayButton(_ cell: MusicLockupCollectionViewCell) {
+		guard let indexPath = self.collectionView.indexPath(for: cell) else { return }
 		self.playSongs(startingAt: indexPath)
 	}
 }

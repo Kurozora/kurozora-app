@@ -161,7 +161,7 @@ extension ShowDetailsCollectionViewController {
 
 			let titleHeaderCollectionReusableView = collectionView.dequeueReusableSupplementaryView(ofKind: kind, withClass: TitleHeaderCollectionReusableView.self, for: indexPath)
 			titleHeaderCollectionReusableView.delegate = self
-			titleHeaderCollectionReusableView.configure(withTitle: sectionTitle, indexPath: indexPath, segueID: showDetailSection.segueIdentifier)
+			titleHeaderCollectionReusableView.configure(withTitle: sectionTitle, showsSeeAllButton: showDetailSection.segueIdentifier != nil)
 			return titleHeaderCollectionReusableView
 		}
 	}

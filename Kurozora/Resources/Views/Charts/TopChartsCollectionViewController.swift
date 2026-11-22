@@ -290,16 +290,12 @@ class TopChartsCollectionViewController: KCollectionViewController, SectionFetch
 	/// - Parameter notification: An object containing information broadcast to registered observers that bridges to Notification.
 	@objc func handleEpisodeWatchStatusDidUpdate(_ notification: NSNotification) {
 		Task { @MainActor [weak self] in
-			guard let self = self else { return }
 			guard
-				let indexPath = notification.userInfo?["indexPath"] as? IndexPath,
-				let updatedEpisode = self.dataSource.itemIdentifier(for: indexPath)
+				let self = self,
+				let episodeID = notification.userInfo?["episodeID"] as? String
 			else { return }
 
-			var snapshot = self.dataSource.snapshot()
-			snapshot.reconfigureItems([updatedEpisode])
-			self.measureCellHeights(of: [updatedEpisode])
-			self.dataSource.apply(snapshot, animatingDifferences: false)
+			self.reconfigureEpisodeItems(forEpisodeID: episodeID)
 		}
 	}
 
@@ -402,9 +398,8 @@ class TopChartsCollectionViewController: KCollectionViewController, SectionFetch
 			characterDetailsCollectionViewController.character = character
 		case .episodeDetailsSegue:
 			guard let episodeDetailsCollectionViewController = destination as? EpisodeDetailsCollectionViewController else { return }
-			guard let episodeDictionary = (sender as? [IndexPath: Episode])?.first else { return }
-			episodeDetailsCollectionViewController.indexPath = episodeDictionary.key
-			episodeDetailsCollectionViewController.episode = episodeDictionary.value
+			guard let episode = sender as? Episode else { return }
+			episodeDetailsCollectionViewController.episode = episode
 		case .gameDetailsSegue:
 			guard let gameDetailsCollectionViewController = destination as? GameDetailsCollectionViewController else { return }
 			guard let game = sender as? Game else { return }
@@ -633,7 +628,7 @@ extension TopChartsCollectionViewController {
 
 		guard let song = song else {
 			return CellHeightMeasurer.Item(cellType: MusicLockupCollectionViewCell.self, isSkeleton: true) { cell in
-				cell.configure(using: nil as KKSong?, at: MusicLockupCollectionViewCell.measurementIndexPath, rank: rank)
+				cell.configure(using: nil as KKSong?, rank: rank)
 			}
 		}
 
@@ -663,8 +658,15 @@ extension TopChartsCollectionViewController {
 // MARK: - TitleHeaderCollectionReusableViewDelegate
 extension TopChartsCollectionViewController: TitleHeaderCollectionReusableViewDelegate {
 	func titleHeaderCollectionReusableView(_ reusableView: TitleHeaderCollectionReusableView, didPress button: UIButton) {
-		guard let segueID = reusableView.segueID as? SegueIdentifiers else { return }
-		self.show(segueID, sender: nil)
+		guard
+			let indexPath = self.collectionView.indexPath(forSupplementaryView: reusableView),
+			let sectionLayoutKind = self.dataSource.sectionIdentifier(for: indexPath.section)
+		else { return }
+
+		switch sectionLayoutKind {
+		case .chart(let chartKind):
+			self.show(self.listSegueIdentifier(for: chartKind), sender: nil)
+		}
 	}
 }
 
@@ -735,7 +737,7 @@ extension TopChartsCollectionViewController: EpisodeLockupCollectionViewCellDele
 
 		self.setEpisodeWatchStatusPending(true, forEpisodeID: episodeID)
 
-		await episode.updateWatchStatus(userInfo: ["indexPath": indexPath])
+		await episode.updateWatchStatus()
 		await LibraryOutbox.shared.flush()
 	}
 
@@ -762,9 +764,10 @@ extension TopChartsCollectionViewController: EpisodeLockupCollectionViewCellDele
 
 // MARK: - MusicLockupCollectionViewCellDelegate
 extension TopChartsCollectionViewController: MusicLockupCollectionViewCellDelegate {
-	func showButtonPressed(_ sender: UIButton, indexPath: IndexPath) {}
+	func showButtonPressed(_ sender: UIButton, cell: MusicLockupCollectionViewCell) {}
 
-	func musicLockupCollectionViewCell(_ cell: MusicLockupCollectionViewCell, didTapPlayButtonAt indexPath: IndexPath) {
+	func musicLockupCollectionViewCellDidTapPlayButton(_ cell: MusicLockupCollectionViewCell) {
+		guard let indexPath = self.collectionView.indexPath(for: cell) else { return }
 		self.playSongs(startingAt: indexPath)
 	}
 }

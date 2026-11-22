@@ -866,14 +866,6 @@ extension DetailsCollectionViewController: ReviewCollectionViewCellDelegate {
 	}
 }
 
-// MARK: - TitleHeaderCollectionReusableViewDelegate
-extension DetailsCollectionViewController: TitleHeaderCollectionReusableViewDelegate {
-	func titleHeaderCollectionReusableView(_ reusableView: TitleHeaderCollectionReusableView, didPress button: UIButton) {
-		guard let segueID = reusableView.segueID else { return }
-		self.show(segueID, sender: reusableView.indexPath)
-	}
-}
-
 // MARK: - MediaTransitionDelegate
 extension DetailsCollectionViewController: MediaTransitionDelegate {
 	func imageViewForMedia(at index: Int) -> UIImageView? {

@@ -156,7 +156,7 @@ extension GameDetailsCollectionViewController {
 
 			let titleHeaderCollectionReusableView = collectionView.dequeueReusableSupplementaryView(ofKind: kind, withClass: TitleHeaderCollectionReusableView.self, for: indexPath)
 			titleHeaderCollectionReusableView.delegate = self
-			titleHeaderCollectionReusableView.configure(withTitle: sectionTitle, indexPath: indexPath, segueID: gameDetailSection.segueIdentifier)
+			titleHeaderCollectionReusableView.configure(withTitle: sectionTitle, showsSeeAllButton: gameDetailSection.segueIdentifier != nil)
 			return titleHeaderCollectionReusableView
 		}
 	}

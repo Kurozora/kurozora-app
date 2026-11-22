@@ -638,6 +638,19 @@ extension ShowDetailsCollectionViewController: CastCollectionViewCellDelegate {
 	}
 }
 
+// MARK: - TitleHeaderCollectionReusableViewDelegate
+extension ShowDetailsCollectionViewController: TitleHeaderCollectionReusableViewDelegate {
+	func titleHeaderCollectionReusableView(_ reusableView: TitleHeaderCollectionReusableView, didPress button: UIButton) {
+		guard
+			let indexPath = self.collectionView.indexPath(forSupplementaryView: reusableView),
+			let showDetailSection = self.dataSource.sectionIdentifier(for: indexPath.section),
+			let segueID = showDetailSection.segueIdentifier
+		else { return }
+
+		self.show(segueID, sender: showDetailSection)
+	}
+}
+
 // MARK: - TextViewCollectionViewCellDelegate
 extension ShowDetailsCollectionViewController: TextViewCollectionViewCellDelegate {
 	func textViewCollectionViewCell(_ cell: TextViewCollectionViewCell, didPressButton button: UIButton) {
@@ -654,9 +667,10 @@ extension ShowDetailsCollectionViewController: TextViewCollectionViewCellDelegat
 
 // MARK: - MusicLockupCollectionViewCellDelegate
 extension ShowDetailsCollectionViewController: MusicLockupCollectionViewCellDelegate {
-	func showButtonPressed(_ sender: UIButton, indexPath: IndexPath) {}
+	func showButtonPressed(_ sender: UIButton, cell: MusicLockupCollectionViewCell) {}
 
-	func musicLockupCollectionViewCell(_ cell: MusicLockupCollectionViewCell, didTapPlayButtonAt indexPath: IndexPath) {
+	func musicLockupCollectionViewCellDidTapPlayButton(_ cell: MusicLockupCollectionViewCell) {
+		guard let indexPath = self.collectionView.indexPath(for: cell) else { return }
 		MusicManager.shared.play(kkSongs: self.showSongs.map { $0.song }, startingAt: indexPath.item)
 	}
 }

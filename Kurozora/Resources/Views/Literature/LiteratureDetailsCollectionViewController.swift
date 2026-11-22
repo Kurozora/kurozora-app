@@ -552,6 +552,19 @@ extension LiteratureDetailsCollectionViewController: CastCollectionViewCellDeleg
 	}
 }
 
+// MARK: - TitleHeaderCollectionReusableViewDelegate
+extension LiteratureDetailsCollectionViewController: TitleHeaderCollectionReusableViewDelegate {
+	func titleHeaderCollectionReusableView(_ reusableView: TitleHeaderCollectionReusableView, didPress button: UIButton) {
+		guard
+			let indexPath = self.collectionView.indexPath(forSupplementaryView: reusableView),
+			let literatureDetailSection = self.dataSource.sectionIdentifier(for: indexPath.section),
+			let segueID = literatureDetailSection.segueIdentifier
+		else { return }
+
+		self.show(segueID, sender: literatureDetailSection)
+	}
+}
+
 // MARK: - TextViewCollectionViewCellDelegate
 extension LiteratureDetailsCollectionViewController: TextViewCollectionViewCellDelegate {
 	func textViewCollectionViewCell(_ cell: TextViewCollectionViewCell, didPressButton button: UIButton) {

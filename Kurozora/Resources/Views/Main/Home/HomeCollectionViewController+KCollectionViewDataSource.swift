@@ -85,54 +85,16 @@ extension HomeCollectionViewController {
 		}
 		self.dataSource.supplementaryViewProvider = { [weak self] (collectionView: UICollectionView, kind: String, indexPath: IndexPath) -> UICollectionReusableView? in
 			guard let self = self else { return nil }
-			var segueID: SegueIdentifiers?
 			let sectionLayoutKind = self.snapshot.sectionIdentifiers[indexPath.section]
 
-			// Get a supplementary view of the desired kind.
 			let exploreSectionTitleCell = collectionView.dequeueReusableSupplementaryView(ofKind: kind, withClass: TitleHeaderCollectionReusableView.self, for: indexPath)
 			exploreSectionTitleCell.delegate = self
 
 			switch sectionLayoutKind {
-			case .banner(let exploreCategory), .video(let exploreCategory), .upcoming(let exploreCategory), .small(let exploreCategory), .large(let exploreCategory):
-				switch exploreCategory.attributes.exploreCategoryType {
-				case .literatures, .mostPopularLiteratures, .upcomingLiteratures, .newLiteratures:
-					segueID = .literaturesListSegue
-				case .games, .mostPopularGames, .upcomingGames, .newGames:
-					segueID = .gamesListSegue
-				case .showsSeason, .literaturesSeason, .gamesSeason:
-					segueID = .seasonalBrowseSegue
-				case .recap:
-					break
-				default:
-					segueID = .showsListSegue
-				}
-				exploreSectionTitleCell.configure(withTitle: exploreCategory.attributes.title, exploreCategory.attributes.description, indexPath: indexPath, segueID: segueID)
-			case .medium(let exploreCategory):
-				switch exploreCategory.attributes.exploreCategoryType {
-				case .genres:
-					segueID = .genresSegue
-				case .themes:
-					segueID = .themesSegue
-				default: break
-				}
-				exploreSectionTitleCell.configure(withTitle: exploreCategory.attributes.title, exploreCategory.attributes.description, indexPath: indexPath, segueID: segueID)
-			case .profile(let exploreCategory):
-				switch exploreCategory.attributes.exploreCategoryType {
-				case .characters:
-					segueID = .charactersListSegue
-				case .people:
-					segueID = .peopleListSegue
-				default: break
-				}
-				exploreSectionTitleCell.configure(withTitle: exploreCategory.attributes.title, exploreCategory.attributes.description, indexPath: indexPath, segueID: segueID)
-			case .episode(let exploreCategory):
-				segueID = .episodesListSegue
-				exploreSectionTitleCell.configure(withTitle: exploreCategory.attributes.title, exploreCategory.attributes.description, indexPath: indexPath, segueID: segueID)
-			case .music(let exploreCategory):
-				segueID = .songsListSegue
-				exploreSectionTitleCell.configure(withTitle: exploreCategory.attributes.title, exploreCategory.attributes.description, indexPath: indexPath, segueID: segueID)
+			case .banner(let exploreCategory), .video(let exploreCategory), .upcoming(let exploreCategory), .small(let exploreCategory), .large(let exploreCategory), .medium(let exploreCategory), .profile(let exploreCategory), .episode(let exploreCategory), .music(let exploreCategory):
+				exploreSectionTitleCell.configure(withTitle: exploreCategory.attributes.title, exploreCategory.attributes.description, showsSeeAllButton: sectionLayoutKind.segueIdentifier != nil)
 			case .quickLinks:
-				exploreSectionTitleCell.configure(withTitle: L10n.quickLinks, indexPath: indexPath)
+				exploreSectionTitleCell.configure(withTitle: L10n.quickLinks)
 			case .quickActions: break
 			case .legal: break
 			}
@@ -430,12 +392,12 @@ extension HomeCollectionViewController {
 	}
 
 	func getConfiguredMusicCell() -> UICollectionView.CellRegistration<MusicLockupCollectionViewCell, ItemKind> {
-		return UICollectionView.CellRegistration<MusicLockupCollectionViewCell, ItemKind>(cellNib: MusicLockupCollectionViewCell.nib) { [weak self] cell, indexPath, itemKind in
+		return UICollectionView.CellRegistration<MusicLockupCollectionViewCell, ItemKind>(cellNib: MusicLockupCollectionViewCell.nib) { [weak self] cell, _, itemKind in
 			guard let self = self, case .showSong(let showSong, _) = itemKind else { return }
 
 			cell.delegate = self
 			let resolvedSong = showSong.song.attributes.amID.flatMap { self.resolvedSongs[$0] }
-			cell.configure(using: showSong, at: indexPath, showEpisodes: false, showShow: true, resolvedSong: resolvedSong)
+			cell.configure(using: showSong, showEpisodes: false, showShow: true, resolvedSong: resolvedSong)
 			self.resolveMusicSong(showSong.song)
 		}
 	}

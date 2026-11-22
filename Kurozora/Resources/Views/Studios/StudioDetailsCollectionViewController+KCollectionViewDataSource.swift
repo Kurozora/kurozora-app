@@ -109,7 +109,7 @@ extension StudioDetailsCollectionViewController {
 			let studioDetailSection = self.snapshot.sectionIdentifiers[indexPath.section]
 			let titleHeaderCollectionReusableView = collectionView.dequeueReusableSupplementaryView(ofKind: kind, withClass: TitleHeaderCollectionReusableView.self, for: indexPath)
 			titleHeaderCollectionReusableView.delegate = self
-			titleHeaderCollectionReusableView.configure(withTitle: studioDetailSection.stringValue, indexPath: indexPath, segueID: studioDetailSection.segueIdentifier)
+			titleHeaderCollectionReusableView.configure(withTitle: studioDetailSection.stringValue, showsSeeAllButton: studioDetailSection.segueIdentifier != nil)
 			return titleHeaderCollectionReusableView
 		}
 	}

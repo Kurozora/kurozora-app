@@ -55,13 +55,13 @@ import UIKit
 
 		let helpfulAction = UIAction(title: L10n.helpful, image: UIImage(systemName: "hand.thumbsup")) { _ in
 			Task {
-				await self.castVote(.helpful, indexPath: userInfo?["indexPath"] as? IndexPath)
+				await self.castVote(.helpful)
 			}
 		}
 
 		let unhelpfulAction = UIAction(title: L10n.unhelpful, image: UIImage(systemName: "hand.thumbsdown")) { _ in
 			Task {
-				await self.castVote(.unhelpful, indexPath: userInfo?["indexPath"] as? IndexPath)
+				await self.castVote(.unhelpful)
 			}
 		}
 
@@ -82,7 +82,7 @@ import UIKit
 			}
 
 			let deleteAction = UIAction(title: L10n.delete, image: UIImage(systemName: "trash"), attributes: .destructive) { _ in
-				self.confirmDelete(via: viewController, indexPath: userInfo?["indexPath"] as? IndexPath)
+				self.confirmDelete(via: viewController)
 			}
 
 			menuElements.append(UIMenu(title: "", options: .displayInline, children: [editAction, deleteAction]))
@@ -101,10 +101,8 @@ import UIKit
 
 	/// Casts a helpful or unhelpful vote on the entry.
 	///
-	/// - Parameters:
-	///    - vote: The vote to cast, or `nil` to clear an existing one.
-	///    - indexPath: The index path of the cell that initiated the vote.
-	private func castVote(_ vote: ParentalGuideVote?, indexPath: IndexPath?) async {
+	/// - Parameter vote: The vote to cast.
+	private func castVote(_ vote: ParentalGuideVote?) async {
 		let signedIn = await WorkflowController.shared.isSignedIn(on: nil)
 		guard signedIn else { return }
 
@@ -112,10 +110,7 @@ import UIKit
 		let tapHelpful: Bool? = vote.map { $0 == .helpful }
 		let predicted: Bool? = (oldHelpful == tapHelpful) ? nil : tapHelpful
 
-		var userInfo: [AnyHashable: Any] = ["entry": self]
-		if let indexPath = indexPath {
-			userInfo["indexPath"] = indexPath
-		}
+		let userInfo: [AnyHashable: Any] = ["entry": self]
 
 		self.attributes.applyVote(predicted)
 		NotificationCenter.default.post(name: .KPGEntryDidUpdate, object: nil, userInfo: userInfo)
@@ -225,21 +220,13 @@ import UIKit
 	}
 
 	/// Deletes the entry.
-	///
-	/// - Parameter indexPath: The index path of the cell that initiated the delete.
-	private func remove(at indexPath: IndexPath?) async {
+	private func remove() async {
 		let identity = ParentalGuideEntryIdentity(id: self.id)
 
 		do {
 			_ = try await KService.deleteParentalGuideEntry(identity).response()
 
-			var userInfo: [AnyHashable: Any] = ["entryID": self.id]
-
-			if let indexPath = indexPath {
-				userInfo["indexPath"] = indexPath
-			}
-
-			NotificationCenter.default.post(name: .KPGEntryDidDelete, object: nil, userInfo: userInfo)
+			NotificationCenter.default.post(name: .KPGEntryDidDelete, object: nil, userInfo: ["entryID": self.id])
 		} catch {
 			print(error.localizedDescription)
 		}
@@ -247,14 +234,12 @@ import UIKit
 
 	/// Confirms then deletes the entry.
 	///
-	/// - Parameters:
-	///    - viewController: The view controller presenting the alert.
-	///    - indexPath: The index path of the cell that initiated the delete.
-	private func confirmDelete(via viewController: UIViewController? = UIApplication.topViewController, indexPath: IndexPath?) {
+	/// - Parameter viewController: The view controller presenting the alert.
+	private func confirmDelete(via viewController: UIViewController? = UIApplication.topViewController) {
 		let alert = UIAlertController.alert(title: nil, message: L10n.deleteEntryConfirmMessage) { alertController in
 			let deleteAction = UIAlertAction(title: L10n.delete, style: .destructive) { _ in
 				Task {
-					await self.remove(at: indexPath)
+					await self.remove()
 				}
 			}
 

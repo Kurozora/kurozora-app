@@ -87,10 +87,10 @@ extension ManageActiveSessionsController {
 				Task {
 					switch itemKind {
 					case .accessToken(let accessToken):
-						await accessToken.signOutOfAccessToken(at: indexPath)
+						await accessToken.signOutOfAccessToken()
 					case .sessionIdentity:
 						if let session = self.cachedItem(at: indexPath) as? Session {
-							await session.signOutOfSession(at: indexPath)
+							await session.signOutOfSession()
 						}
 					}
 					completionHandler(true)

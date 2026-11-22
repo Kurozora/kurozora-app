@@ -14,10 +14,8 @@ import SwiftyJSON
 protocol MusicReviewLockupCollectionViewCellDelegate: AnyObject {
 	/// Tells the delegate the cell's play button was tapped.
 	///
-	/// - Parameters:
-	///    - cell: The cell whose play button was tapped.
-	///    - indexPath: The index path of the cell within the collection view.
-	func musicReviewLockupCollectionViewCell(_ cell: MusicReviewLockupCollectionViewCell, didTapPlayButtonAt indexPath: IndexPath)
+	/// - Parameter cell: The cell whose play button was tapped.
+	func musicReviewLockupCollectionViewCellDidTapPlayButton(_ cell: MusicReviewLockupCollectionViewCell)
 }
 
 class MusicReviewLockupCollectionViewCell: BaseReviewLockupCollectionViewCell {
@@ -30,9 +28,6 @@ class MusicReviewLockupCollectionViewCell: BaseReviewLockupCollectionViewCell {
 
 	/// A single music item.
 	var song: MKSong?
-
-	/// The index path of the cell within the parent collection view.
-	var indexPath: IndexPath?
 
 	/// The object responsible for delegating actions.
 	weak var delegate: MusicReviewLockupCollectionViewCellDelegate?
@@ -128,7 +123,6 @@ class MusicReviewLockupCollectionViewCell: BaseReviewLockupCollectionViewCell {
 
 	// MARK: - IBActions
 	@IBAction func playButtonPressed(_ sender: UIButton) {
-		guard let indexPath = self.indexPath else { return }
-		self.delegate?.musicReviewLockupCollectionViewCell(self, didTapPlayButtonAt: indexPath)
+		self.delegate?.musicReviewLockupCollectionViewCellDidTapPlayButton(self)
 	}
 }

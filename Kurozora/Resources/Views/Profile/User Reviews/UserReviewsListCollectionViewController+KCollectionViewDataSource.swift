@@ -108,7 +108,6 @@ extension UserReviewsListCollectionViewController {
 			guard let review = itemKind.review else { return }
 
 			musicReviewLockupCollectionViewCell.delegate = self
-			musicReviewLockupCollectionViewCell.indexPath = indexPath
 
 			let song: Song? = self.fetchModel(at: indexPath)
 

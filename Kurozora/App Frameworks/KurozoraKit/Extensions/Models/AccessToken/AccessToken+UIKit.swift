@@ -46,10 +46,8 @@ import KurozoraKit
 
 		// Sign out of session action
 		let signOutOfSessionAction = UIAction(title: L10n.signOutOfSession, image: UIImage(systemName: "minus.circle"), attributes: .destructive) { _ in
-			if let indexPath = userInfo?["indexPath"] as? IndexPath {
-				Task {
-					await self.signOutOfAccessToken(at: indexPath)
-				}
+			Task {
+				await self.signOutOfAccessToken()
 			}
 		}
 		menuElements.append(signOutOfSessionAction)
@@ -59,10 +57,10 @@ import KurozoraKit
 	}
 
 	/// Sends a request to remove the access token from the user's session list.
-	func signOutOfAccessToken(at indexPath: IndexPath) async {
+	func signOutOfAccessToken() async {
 		do {
 			_ = try await KService.deleteAccessToken(self.id.rawValue).response()
-			NotificationCenter.default.post(name: .KSSessionIsDeleted, object: nil, userInfo: ["indexPath": indexPath])
+			NotificationCenter.default.post(name: .KSSessionIsDeleted, object: nil, userInfo: ["accessTokenID": self.id])
 		} catch {
 			print(error.localizedDescription)
 		}

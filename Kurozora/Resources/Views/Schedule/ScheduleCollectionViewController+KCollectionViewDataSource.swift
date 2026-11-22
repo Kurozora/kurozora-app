@@ -56,7 +56,7 @@ extension ScheduleCollectionViewController {
 				}
 			}
 
-			exploreSectionTitleCell.configure(withTitle: title, segueID: nil, separatorIsHidden: true)
+			exploreSectionTitleCell.configure(withTitle: title, separatorIsHidden: true)
 
 			// Return the view.
 			return exploreSectionTitleCell

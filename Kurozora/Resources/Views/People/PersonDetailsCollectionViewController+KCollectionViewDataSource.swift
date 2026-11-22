@@ -102,7 +102,7 @@ extension PersonDetailsCollectionViewController {
 			let personDetailSection = self.snapshot.sectionIdentifiers[indexPath.section]
 			let titleHeaderCollectionReusableView = collectionView.dequeueReusableSupplementaryView(ofKind: kind, withClass: TitleHeaderCollectionReusableView.self, for: indexPath)
 			titleHeaderCollectionReusableView.delegate = self
-			titleHeaderCollectionReusableView.configure(withTitle: personDetailSection.stringValue, indexPath: indexPath, segueID: personDetailSection.segueIdentifier)
+			titleHeaderCollectionReusableView.configure(withTitle: personDetailSection.stringValue, showsSeeAllButton: personDetailSection.segueIdentifier != nil)
 			return titleHeaderCollectionReusableView
 		}
 	}

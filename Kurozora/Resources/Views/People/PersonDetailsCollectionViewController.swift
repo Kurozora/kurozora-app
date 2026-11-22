@@ -549,6 +549,19 @@ extension PersonDetailsCollectionViewController {
 	}
 }
 
+// MARK: - TitleHeaderCollectionReusableViewDelegate
+extension PersonDetailsCollectionViewController: TitleHeaderCollectionReusableViewDelegate {
+	func titleHeaderCollectionReusableView(_ reusableView: TitleHeaderCollectionReusableView, didPress button: UIButton) {
+		guard
+			let indexPath = self.collectionView.indexPath(forSupplementaryView: reusableView),
+			let personDetailSection = self.dataSource.sectionIdentifier(for: indexPath.section),
+			let segueID = personDetailSection.segueIdentifier
+		else { return }
+
+		self.show(segueID, sender: personDetailSection)
+	}
+}
+
 // MARK: - TextViewCollectionViewCellDelegate
 extension PersonDetailsCollectionViewController: TextViewCollectionViewCellDelegate {
 	func textViewCollectionViewCell(_ cell: TextViewCollectionViewCell, didPressButton button: UIButton) {

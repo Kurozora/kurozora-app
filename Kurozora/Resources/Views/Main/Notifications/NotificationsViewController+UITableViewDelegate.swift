@@ -20,7 +20,7 @@ extension NotificationsTableViewController {
 
 		if userNotification.attributes.readStatus == .unread {
 			Task {
-				await userNotification.update(at: indexPath, withReadStatus: .read)
+				await userNotification.update(withReadStatus: .read)
 			}
 		}
 
@@ -97,7 +97,7 @@ extension NotificationsTableViewController {
 		switch self.dataSource.sectionIdentifier(for: section) {
 		case .grouped(let groupNotification):
 			let titleHeaderTableReusableView = tableView.dequeueReusableHeaderFooterView(withIdentifier: TitleHeaderTableReusableView.reuseIdentifier) as? TitleHeaderTableReusableView
-			titleHeaderTableReusableView?.configure(withTitle: groupNotification.sectionTitle, buttonIsHidden: true, section: section)
+			titleHeaderTableReusableView?.configure(withTitle: groupNotification.sectionTitle, buttonIsHidden: true)
 			return titleHeaderTableReusableView
 		case .main, .none:
 			return nil
@@ -114,7 +114,7 @@ extension NotificationsTableViewController {
 
 		let readUnreadAction = UIContextualAction(style: .normal, title: "") { _, _, completionHandler in
 			Task {
-				await userNotification.update(at: indexPath, withReadStatus: readStatus)
+				await userNotification.update(withReadStatus: readStatus)
 				completionHandler(true)
 			}
 		}
@@ -133,7 +133,7 @@ extension NotificationsTableViewController {
 
 		let deleteAction = UIContextualAction(style: .destructive, title: L10n.remove) { _, _, completionHandler in
 			Task {
-				await userNotification.remove(at: indexPath)
+				await userNotification.remove()
 				completionHandler(true)
 			}
 		}
@@ -209,7 +209,7 @@ extension NotificationsTableViewController {
 			guard let self = self else { return }
 
 			Task {
-				await userNotification?.update(at: indexPath, withReadStatus: .read)
+				await userNotification?.update(withReadStatus: .read)
 				self.show(previewViewController, sender: self)
 			}
 		}

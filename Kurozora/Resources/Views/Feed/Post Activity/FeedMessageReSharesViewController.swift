@@ -70,11 +70,10 @@ final class FeedMessageReSharesViewController: ListCollectionViewController {
 			guard let self = self else { return }
 			Task { @MainActor in
 				if self.feedMessage.attributes.isReShared {
-					await self.feedMessage.undoSimpleReShareMessage(via: self, userInfo: nil)
+					await self.feedMessage.undoSimpleReShareMessage(via: self)
 				} else {
-					await self.feedMessage.simpleReShareMessage(via: self, userInfo: nil)
+					await self.feedMessage.simpleReShareMessage(via: self)
 				}
-				self.handleRefreshControl()
 			}
 		}
 	}

@@ -122,14 +122,14 @@ import UIKit
 				heartAction = UIAction(title: L10n.unlike, image: UIImage(systemName: "heart.slash")) { [weak self] _ in
 					guard let self = self else { return }
 					Task {
-						await self.heartMessage(via: viewController, userInfo: userInfo)
+						await self.heartMessage(via: viewController)
 					}
 				}
 			} else {
 				heartAction = UIAction(title: L10n.like, image: UIImage(systemName: "heart")) { [weak self] _ in
 					guard let self = self else { return }
 					Task {
-						await self.heartMessage(via: viewController, userInfo: userInfo)
+						await self.heartMessage(via: viewController)
 					}
 				}
 			}
@@ -169,7 +169,7 @@ import UIKit
 				// Delete action
 				let deleteAction = UIAction(title: L10n.deleteMessage, attributes: .destructive) { [weak self] _ in
 					guard let self = self else { return }
-					self.confirmDelete(via: viewController, userInfo: userInfo)
+					self.confirmDelete(via: viewController)
 				}
 				deleteMenuElements.append(deleteAction)
 
@@ -216,11 +216,9 @@ import UIKit
 
 	/// Heart or un-heart the message.
 	///
-	/// - Parameters:
-	///    - viewController: The view controller initiating the action.
-	///    - userInfo: Any information passed by the user.
+	/// - Parameter viewController: The view controller initiating the action.
 	@MainActor
-	func heartMessage(via viewController: UIViewController? = nil, userInfo: [AnyHashable: Any]?) async {
+	func heartMessage(via viewController: UIViewController? = nil) async {
 		let signedIn = await WorkflowController.shared.isSignedIn(on: viewController)
 		guard signedIn else { return }
 
@@ -230,9 +228,7 @@ import UIKit
 
 			self.attributes.update(using: feedMessageUpdateResponse.data)
 
-			if let indexPath = userInfo?["indexPath"] as? IndexPath {
-				NotificationCenter.default.post(name: .KFMDidUpdate, object: nil, userInfo: ["indexPath": indexPath])
-			}
+			NotificationCenter.default.post(name: .KFMDidUpdate, object: nil, userInfo: ["feedMessageID": self.id])
 		} catch let error as APIError {
 			viewController?.presentAlertController(title: nil, message: error.message)
 			print(error.localizedDescription)
@@ -262,9 +258,7 @@ import UIKit
 
 						self.attributes.update(using: feedMessageUpdateResponse.data)
 
-						if let indexPath = userInfo?["indexPath"] as? IndexPath {
-							NotificationCenter.default.post(name: .KFMDidUpdate, object: nil, userInfo: ["indexPath": indexPath])
-						}
+						NotificationCenter.default.post(name: .KFMDidUpdate, object: nil, userInfo: ["feedMessageID": self.id])
 					} catch let error as APIError {
 						viewController?.presentAlertController(title: nil, message: error.message)
 						print(error.localizedDescription)
@@ -321,9 +315,9 @@ import UIKit
 			guard let self = self else { return }
 			Task { @MainActor in
 				if self.attributes.isReShared {
-					await self.undoSimpleReShareMessage(via: viewController, userInfo: userInfo)
+					await self.undoSimpleReShareMessage(via: viewController)
 				} else {
-					await self.simpleReShareMessage(via: viewController, userInfo: userInfo)
+					await self.simpleReShareMessage(via: viewController)
 				}
 			}
 		}
@@ -358,11 +352,9 @@ import UIKit
 
 	/// Re-shares the current message.
 	///
-	/// - Parameters:
-	///    - viewController: The view controller initiating the action.
-	///    - userInfo: Any information passed by the user.
+	/// - Parameter viewController: The view controller initiating the action.
 	@MainActor
-	func simpleReShareMessage(via viewController: UIViewController? = nil, userInfo: [AnyHashable: Any]?) async {
+	func simpleReShareMessage(via viewController: UIViewController? = nil) async {
 		let signedIn = await WorkflowController.shared.isSignedIn(on: viewController)
 		guard signedIn else { return }
 		guard !self.attributes.isReShared else { return }
@@ -383,9 +375,7 @@ import UIKit
 			self.attributes.metrics.reShareCount += 1
 			self.attributes.myReShareID = response.data.first?.id
 
-			if let indexPath = userInfo?["indexPath"] as? IndexPath {
-				NotificationCenter.default.post(name: .KFMDidUpdate, object: nil, userInfo: ["indexPath": indexPath])
-			}
+			NotificationCenter.default.post(name: .KFMDidUpdate, object: nil, userInfo: ["feedMessageID": self.id])
 		} catch let error as APIError {
 			viewController?.presentAlertController(title: nil, message: error.message)
 			print(error.localizedDescription)
@@ -396,11 +386,9 @@ import UIKit
 
 	/// Undoes the simple re-share of the current message.
 	///
-	/// - Parameters:
-	///    - viewController: The view controller initiating the action.
-	///    - userInfo: Any information passed by the user.
+	/// - Parameter viewController: The view controller initiating the action.
 	@MainActor
-	func undoSimpleReShareMessage(via viewController: UIViewController? = nil, userInfo: [AnyHashable: Any]?) async {
+	func undoSimpleReShareMessage(via viewController: UIViewController? = nil) async {
 		let signedIn = await WorkflowController.shared.isSignedIn(on: viewController)
 		guard signedIn else { return }
 		guard let myReShareID = self.attributes.myReShareID else { return }
@@ -413,9 +401,7 @@ import UIKit
 			self.attributes.metrics.reShareCount = max(0, self.attributes.metrics.reShareCount - 1)
 			self.attributes.myReShareID = nil
 
-			if let indexPath = userInfo?["indexPath"] as? IndexPath {
-				NotificationCenter.default.post(name: .KFMDidUpdate, object: nil, userInfo: ["indexPath": indexPath])
-			}
+			NotificationCenter.default.post(name: .KFMDidUpdate, object: nil, userInfo: ["feedMessageID": self.id])
 		} catch let error as APIError {
 			viewController?.presentAlertController(title: nil, message: error.message)
 			print(error.localizedDescription)
@@ -447,7 +433,6 @@ import UIKit
 		if isEditingMessage {
 			editor.editingFeedMessage = self
 			editor.opFeedMessage = self.relationships.parent?.data.first
-			editor.userInfo = userInfo ?? [:]
 		} else {
 			switch layout {
 			case .reply:
@@ -488,29 +473,25 @@ import UIKit
 	}
 
 	/// Remove the feed message from the user's messages list.
-	///
-	/// - Parameter indexPath: The index path of the message.
-	private func remove(at indexPath: IndexPath) async {
+	private func remove() async {
 		do {
 			let messageIdentity = FeedMessageIdentity(id: self.id)
 			_ = try await KService.deleteFeedMessage(messageIdentity).response()
 
-			NotificationCenter.default.post(name: .KFMDidDelete, object: nil, userInfo: ["indexPath": indexPath])
+			NotificationCenter.default.post(name: .KFMDidDelete, object: nil, userInfo: ["feedMessageID": self.id])
 		} catch {
 			print(error.localizedDescription)
 		}
 	}
 
 	/// Confirm if the user wants to delete the message.
-	private func confirmDelete(via viewController: UIViewController? = UIApplication.topViewController, userInfo: [AnyHashable: Any]?) {
+	private func confirmDelete(via viewController: UIViewController? = UIApplication.topViewController) {
 		let actionSheetAlertController = UIAlertController.alert(title: nil, message: L10n.deleteMessageSubheadline) { [weak self] alertController in
 			guard let self = self else { return }
 
 			let deleteAction = UIAlertAction(title: L10n.deleteMessage, style: .destructive) { _ in
-				if let indexPath = userInfo?["indexPath"] as? IndexPath {
-					Task {
-						await self.remove(at: indexPath)
-					}
+				Task {
+					await self.remove()
 				}
 			}
 			alertController.addAction(deleteAction)

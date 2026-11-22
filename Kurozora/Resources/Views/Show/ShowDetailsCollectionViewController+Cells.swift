@@ -93,12 +93,12 @@ extension ShowDetailsCollectionViewController {
 	}
 
 	func getConfiguredMusicCell() -> UICollectionView.CellRegistration<MusicLockupCollectionViewCell, ItemKind> {
-		return UICollectionView.CellRegistration<MusicLockupCollectionViewCell, ItemKind>(cellNib: MusicLockupCollectionViewCell.nib) { musicLockupCollectionViewCell, indexPath, itemKind in
+		return UICollectionView.CellRegistration<MusicLockupCollectionViewCell, ItemKind>(cellNib: MusicLockupCollectionViewCell.nib) { musicLockupCollectionViewCell, _, itemKind in
 			switch itemKind {
 			case .showSong(let showSong):
 				musicLockupCollectionViewCell.delegate = self
 				let resolvedSong = showSong.song.attributes.amID.flatMap { self.resolvedSongs[$0] }
-				musicLockupCollectionViewCell.configure(using: showSong, at: indexPath, resolvedSong: resolvedSong)
+				musicLockupCollectionViewCell.configure(using: showSong, resolvedSong: resolvedSong)
 				self.resolveMusicSong(showSong.song)
 			default: break
 			}

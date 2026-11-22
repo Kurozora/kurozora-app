@@ -43,7 +43,6 @@ extension EpisodeDetailsCollectionViewController {
 				let episodeDetailHeaderCollectionViewCell = collectionView.dequeueReusableCell(withReuseIdentifier: EpisodeDetailHeaderCollectionViewCell.self, for: indexPath)
 				episodeDetailHeaderCollectionViewCell?.delegate = self
 				episodeDetailHeaderCollectionViewCell?.mediaViewerDelegate = self
-				episodeDetailHeaderCollectionViewCell?.indexPath = indexPath
 				episodeDetailHeaderCollectionViewCell?.configure(using: episode, isWatchStatusPending: WatchedStore.shared.isPending(forEpisodeID: episode.id.rawValue))
 				return episodeDetailHeaderCollectionViewCell
 			case .badge(let episodeDetailBadge):
@@ -106,7 +105,7 @@ extension EpisodeDetailsCollectionViewController {
 
 			let titleHeaderCollectionReusableView = collectionView.dequeueReusableSupplementaryView(ofKind: kind, withClass: TitleHeaderCollectionReusableView.self, for: indexPath)
 			titleHeaderCollectionReusableView.delegate = self
-			titleHeaderCollectionReusableView.configure(withTitle: sectionTitle, indexPath: indexPath, segueID: episodeDetailSection.segueIdentifier)
+			titleHeaderCollectionReusableView.configure(withTitle: sectionTitle, showsSeeAllButton: episodeDetailSection.segueIdentifier != nil)
 			return titleHeaderCollectionReusableView
 		}
 	}

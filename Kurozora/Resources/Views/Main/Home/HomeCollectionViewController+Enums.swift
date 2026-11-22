@@ -48,6 +48,60 @@ extension HomeCollectionViewController {
 
 		/// Indicates a legal section layout type.
 		case legal(id: UUID = UUID())
+
+		// MARK: - Properties
+		/// The explore category shown in the section.
+		var exploreCategory: ExploreCategory? {
+			switch self {
+			case .banner(let exploreCategory), .small(let exploreCategory), .medium(let exploreCategory), .large(let exploreCategory), .video(let exploreCategory), .upcoming(let exploreCategory), .profile(let exploreCategory), .episode(let exploreCategory), .music(let exploreCategory):
+				return exploreCategory
+			case .quickLinks, .quickActions, .legal:
+				return nil
+			}
+		}
+
+		/// The segue identifier of the section's see all button.
+		var segueIdentifier: SegueIdentifiers? {
+			switch self {
+			case .banner(let exploreCategory), .video(let exploreCategory), .upcoming(let exploreCategory), .small(let exploreCategory), .large(let exploreCategory):
+				switch exploreCategory.attributes.exploreCategoryType {
+				case .literatures, .mostPopularLiteratures, .upcomingLiteratures, .newLiteratures:
+					return .literaturesListSegue
+				case .games, .mostPopularGames, .upcomingGames, .newGames:
+					return .gamesListSegue
+				case .showsSeason, .literaturesSeason, .gamesSeason:
+					return .seasonalBrowseSegue
+				case .recap:
+					return nil
+				default:
+					return .showsListSegue
+				}
+			case .medium(let exploreCategory):
+				switch exploreCategory.attributes.exploreCategoryType {
+				case .genres:
+					return .genresSegue
+				case .themes:
+					return .themesSegue
+				default:
+					return nil
+				}
+			case .profile(let exploreCategory):
+				switch exploreCategory.attributes.exploreCategoryType {
+				case .characters:
+					return .charactersListSegue
+				case .people:
+					return .peopleListSegue
+				default:
+					return nil
+				}
+			case .episode:
+				return .episodesListSegue
+			case .music:
+				return .songsListSegue
+			case .quickLinks, .quickActions, .legal:
+				return nil
+			}
+		}
 	}
 
 	/// List of available Item Kind types.

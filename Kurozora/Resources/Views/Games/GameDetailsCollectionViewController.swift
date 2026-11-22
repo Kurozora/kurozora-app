@@ -552,6 +552,19 @@ extension GameDetailsCollectionViewController: CastCollectionViewCellDelegate {
 	}
 }
 
+// MARK: - TitleHeaderCollectionReusableViewDelegate
+extension GameDetailsCollectionViewController: TitleHeaderCollectionReusableViewDelegate {
+	func titleHeaderCollectionReusableView(_ reusableView: TitleHeaderCollectionReusableView, didPress button: UIButton) {
+		guard
+			let indexPath = self.collectionView.indexPath(forSupplementaryView: reusableView),
+			let gameDetailSection = self.dataSource.sectionIdentifier(for: indexPath.section),
+			let segueID = gameDetailSection.segueIdentifier
+		else { return }
+
+		self.show(segueID, sender: gameDetailSection)
+	}
+}
+
 // MARK: - TextViewCollectionViewCellDelegate
 extension GameDetailsCollectionViewController: TextViewCollectionViewCellDelegate {
 	func textViewCollectionViewCell(_ cell: TextViewCollectionViewCell, didPressButton button: UIButton) {

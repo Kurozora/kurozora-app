@@ -343,28 +343,24 @@ class ManageActiveSessionsController: KTableViewController, SectionFetchable {
 	///
 	/// - Parameter notification: An object containing information broadcast to registered observers.
 	@objc func removeSession(_ notification: NSNotification) {
-		guard let indexPath = notification.userInfo?["indexPath"] as? IndexPath else { return }
+		let accessTokenID = notification.userInfo?["accessTokenID"] as? KurozoraItemID
+		let sessionID = notification.userInfo?["sessionID"] as? KurozoraItemID
+		guard accessTokenID != nil || sessionID != nil else { return }
+
 		DispatchQueue.main.async { [weak self] in
 			guard let self = self else { return }
-			self.removeSession(at: indexPath)
+
+			if let accessTokenID = accessTokenID {
+				self.appSessions.removeAll { $0.id == accessTokenID }
+			}
+
+			if let sessionID = sessionID {
+				self.webSessions.removeAll { $0.id == sessionID }
+			}
+
+			self.updateDataSource()
+			self.createAnnotations()
 		}
-	}
-
-	/// Removes the session specified by the given index path.
-	///
-	/// - Parameter indexPath: The index path of the session.
-	func removeSession(at indexPath: IndexPath) {
-		guard let itemKind = self.dataSource.itemIdentifier(for: indexPath) else { return }
-
-		switch itemKind {
-		case .accessToken(let accessToken):
-			self.appSessions.removeAll { $0.id == accessToken.id }
-		case .sessionIdentity(let sessionIdentity):
-			self.webSessions.removeAll { $0.id == sessionIdentity.id }
-		}
-
-		self.updateDataSource()
-		self.createAnnotations()
 	}
 
 	// MARK: - SectionFetchable

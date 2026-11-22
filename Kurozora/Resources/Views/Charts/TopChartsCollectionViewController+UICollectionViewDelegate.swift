@@ -22,7 +22,7 @@ extension TopChartsCollectionViewController {
 			self.show(.characterDetailsSegue, sender: character)
 		case .episodeIdentity:
 			guard let episode = self.cachedItem(at: indexPath) as? Episode else { return }
-			self.show(.episodeDetailsSegue, sender: [indexPath: episode])
+			self.show(.episodeDetailsSegue, sender: episode)
 		case .gameIdentity:
 			guard let game = self.cachedItem(at: indexPath) as? Game else { return }
 			self.show(.gameDetailsSegue, sender: game)

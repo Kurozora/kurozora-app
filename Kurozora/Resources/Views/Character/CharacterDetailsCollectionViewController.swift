@@ -543,8 +543,21 @@ extension CharacterDetailsCollectionViewController {
 		let characterDetailSection = self.snapshot.sectionIdentifiers[indexPath.section]
 		let titleHeaderCollectionReusableView = collectionView.dequeueReusableSupplementaryView(ofKind: kind, withClass: TitleHeaderCollectionReusableView.self, for: indexPath)
 		titleHeaderCollectionReusableView.delegate = self
-		titleHeaderCollectionReusableView.configure(withTitle: characterDetailSection.stringValue, indexPath: indexPath, segueID: characterDetailSection.segueIdentifier)
+		titleHeaderCollectionReusableView.configure(withTitle: characterDetailSection.stringValue, showsSeeAllButton: characterDetailSection.segueIdentifier != nil)
 		return titleHeaderCollectionReusableView
+	}
+}
+
+// MARK: - TitleHeaderCollectionReusableViewDelegate
+extension CharacterDetailsCollectionViewController: TitleHeaderCollectionReusableViewDelegate {
+	func titleHeaderCollectionReusableView(_ reusableView: TitleHeaderCollectionReusableView, didPress button: UIButton) {
+		guard
+			let indexPath = self.collectionView.indexPath(forSupplementaryView: reusableView),
+			let characterDetailSection = self.dataSource.sectionIdentifier(for: indexPath.section),
+			let segueID = characterDetailSection.segueIdentifier
+		else { return }
+
+		self.show(segueID, sender: characterDetailSection)
 	}
 }
 

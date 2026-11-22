@@ -46,10 +46,8 @@ import KurozoraKit
 
 		// Sign out of session action
 		let signOutOfSessionAction = UIAction(title: L10n.signOutOfSession, image: UIImage(systemName: "minus.circle"), attributes: .destructive) { _ in
-			if let indexPath = userInfo?["indexPath"] as? IndexPath {
-				Task {
-					await self.signOutOfSession(at: indexPath)
-				}
+			Task {
+				await self.signOutOfSession()
 			}
 		}
 		menuElements.append(signOutOfSessionAction)
@@ -59,11 +57,11 @@ import KurozoraKit
 	}
 
 	/// Sends a request to remove the session from the user's session list.
-	func signOutOfSession(at indexPath: IndexPath) async {
+	func signOutOfSession() async {
 		do {
 			let sessionIdentity = SessionIdentity(id: self.id)
 			_ = try await KService.deleteSession(sessionIdentity).response()
-			NotificationCenter.default.post(name: .KSSessionIsDeleted, object: nil, userInfo: ["indexPath": indexPath])
+			NotificationCenter.default.post(name: .KSSessionIsDeleted, object: nil, userInfo: ["sessionID": self.id])
 		} catch {
 			print(error.localizedDescription)
 		}

@@ -122,7 +122,6 @@ extension LibraryListCollectionViewController {
 			showPoster: self.libraryColumnPreferences.showPoster,
 			showSelectionIcon: self.isEditing,
 			isLastRow: isLastRow,
-			indexPath: indexPath,
 			delegate: self
 		)
 

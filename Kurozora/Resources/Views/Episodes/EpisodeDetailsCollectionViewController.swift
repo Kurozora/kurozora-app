@@ -55,8 +55,6 @@ class EpisodeDetailsCollectionViewController: DetailsCollectionViewController, S
 		}
 	}
 
-	var indexPath = IndexPath()
-
 	var cast: [IndexPath: Cast] = [:]
 	var castIdentities: [CastIdentity] = []
 
@@ -272,7 +270,7 @@ class EpisodeDetailsCollectionViewController: DetailsCollectionViewController, S
 
 		self.setWatchStatusPending(true, for: episode)
 
-		await episode.updateWatchStatus(userInfo: ["indexPath": self.indexPath])
+		await episode.updateWatchStatus()
 		await LibraryOutbox.shared.flush()
 		await self.fetchUserOverlays()
 	}
@@ -281,12 +279,11 @@ class EpisodeDetailsCollectionViewController: DetailsCollectionViewController, S
 		DispatchQueue.main.async { [weak self] in
 			guard let self = self else { return }
 
-			if let indexPath = notification.userInfo?["indexPath"] as? IndexPath, let selectedEpisode = self.dataSource.itemIdentifier(for: indexPath) {
-				var newSnapshot = self.dataSource.snapshot()
-				newSnapshot.reloadItems([selectedEpisode])
-				self.dataSource.apply(newSnapshot)
-			} else if let episode = self.episode {
-				self.setItemKindNeedsUpdate(.episode(episode))
+			let episodeID = notification.userInfo?["episodeID"] as? String
+			let episodes = [self.episode].compactMap { $0 } + self.suggestedEpisodes
+
+			if let episode = episodes.first(where: { $0.id.rawValue == episodeID }) {
+				self.setItemKindsNeedUpdate([.episode(episode), .suggestedEpisode(episode)])
 			}
 
 			self.configureNavBarButtons()
@@ -494,7 +491,7 @@ extension EpisodeDetailsCollectionViewController: EpisodeLockupCollectionViewCel
 
 		self.setWatchStatusPending(true, for: suggestedEpisode)
 
-		await suggestedEpisode.updateWatchStatus(userInfo: ["indexPath": indexPath])
+		await suggestedEpisode.updateWatchStatus()
 		await LibraryOutbox.shared.flush()
 
 		if suggestedEpisode.id == self.episode.id {
@@ -514,6 +511,19 @@ extension EpisodeDetailsCollectionViewController: EpisodeLockupCollectionViewCel
 		guard let seasonIdentity = self.suggestedEpisodes[indexPath.item].relationships?.seasons?.data.first else { return }
 
 		self.show(.episodesListSegue, sender: seasonIdentity)
+	}
+}
+
+// MARK: - TitleHeaderCollectionReusableViewDelegate
+extension EpisodeDetailsCollectionViewController: TitleHeaderCollectionReusableViewDelegate {
+	func titleHeaderCollectionReusableView(_ reusableView: TitleHeaderCollectionReusableView, didPress button: UIButton) {
+		guard
+			let indexPath = self.collectionView.indexPath(forSupplementaryView: reusableView),
+			let episodeDetailSection = self.dataSource.sectionIdentifier(for: indexPath.section),
+			let segueID = episodeDetailSection.segueIdentifier
+		else { return }
+
+		self.show(segueID, sender: episodeDetailSection)
 	}
 }
 

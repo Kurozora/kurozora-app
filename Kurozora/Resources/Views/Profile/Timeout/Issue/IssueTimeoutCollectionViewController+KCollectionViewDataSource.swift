@@ -61,7 +61,7 @@ extension IssueTimeoutCollectionViewController {
 
 			let sectionIdentifier = self.snapshot.sectionIdentifiers[indexPath.section]
 			let titleHeaderCollectionReusableView = collectionView.dequeueReusableSupplementaryView(ofKind: kind, withClass: TitleHeaderCollectionReusableView.self, for: indexPath)
-			titleHeaderCollectionReusableView.configure(withTitle: sectionIdentifier.stringValue, indexPath: indexPath, segueID: nil)
+			titleHeaderCollectionReusableView.configure(withTitle: sectionIdentifier.stringValue)
 
 			return titleHeaderCollectionReusableView
 		}

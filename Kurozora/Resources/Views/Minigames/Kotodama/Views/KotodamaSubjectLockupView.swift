@@ -63,7 +63,7 @@ class KotodamaSubjectLockupView: UIView {
 			cell?.configure(using: studio)
 		case .song(let song):
 			let cell = self.host(MusicLockupCollectionViewCell.self, isRow: true)
-			cell?.configure(using: song, at: IndexPath(item: 0, section: 0))
+			cell?.configure(using: song)
 		}
 	}
 

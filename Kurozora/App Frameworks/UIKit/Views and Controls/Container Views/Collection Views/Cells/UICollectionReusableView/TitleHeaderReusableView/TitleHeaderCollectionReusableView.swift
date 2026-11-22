@@ -21,8 +21,6 @@ class TitleHeaderCollectionReusableView: UICollectionReusableView {
 	// MARK: - Properties
 	static let reuseIdentifier = "TitleHeaderCollectionReusableView"
 	weak var delegate: TitleHeaderCollectionReusableViewDelegate?
-	private(set) var segueID: (any SegueIdentifier)?
-	private(set) var indexPath: IndexPath?
 
 	// MARK: - View
 	nonisolated override func awakeFromNib() {
@@ -39,24 +37,17 @@ class TitleHeaderCollectionReusableView: UICollectionReusableView {
 	/// - Parameters:
 	///  - title: The title of the section.
 	///  - subtitle: The subtitle of the section.
-	///  - indexPath: The `IndexPath` of the section.
-	///  - segueID: The ID that should be used for the segue when pressing the header button.
+	///  - showsSeeAllButton: Whether the see all button is shown.
 	func configure(
 		withTitle title: String? = nil,
 		_ subtitle: String? = nil,
-		indexPath: IndexPath? = nil,
-		segueID: (any SegueIdentifier)? = nil,
+		showsSeeAllButton: Bool = false,
 		separatorIsHidden: Bool = false
 	) {
-		self.segueID = segueID
-		self.indexPath = indexPath
-
-		// Configure title
 		self.titleLabel.text = title
 		self.subTitleHeader.text = subtitle
 
-		// Show or hide see all button
-		self.headerButton.isHidden = segueID == nil
+		self.headerButton.isHidden = !showsSeeAllButton
 	}
 
 	// MARK: - IBActions

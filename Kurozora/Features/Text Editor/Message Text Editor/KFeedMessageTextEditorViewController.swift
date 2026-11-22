@@ -125,7 +125,6 @@ class KFeedMessageTextEditorViewController: KViewController {
 	var editingFeedMessage: FeedMessage?
 	var opFeedMessage: FeedMessage?
 	var dmToUser: User?
-	var userInfo: [AnyHashable: Any] = [:]
 	var segueToOPFeedDetails: Bool = false
 
 	weak var delegate: KFeedMessageTextEditorViewDelegate?
@@ -443,8 +442,8 @@ class KFeedMessageTextEditorViewController: KViewController {
 				let feedMessageUpdateResponse = try await KService.updateFeedMessage(feedMessageUpdateRequest).response()
 				let feedMessageUpdate = feedMessageUpdateResponse.data
 
-				self.editingFeedMessage?.attributes.update(using: feedMessageUpdate)
-				NotificationCenter.default.post(name: .KFMDidUpdate, object: nil, userInfo: self.userInfo)
+				feedMessage.attributes.update(using: feedMessageUpdate)
+				NotificationCenter.default.post(name: .KFMDidUpdate, object: nil, userInfo: ["feedMessageID": feedMessage.id])
 				self.deleteDraftIfActive()
 				self.dismiss(animated: true, completion: nil)
 			} catch let error as APIError {

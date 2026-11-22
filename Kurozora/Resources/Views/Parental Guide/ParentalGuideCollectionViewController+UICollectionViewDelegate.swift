@@ -29,7 +29,7 @@ extension ParentalGuideCollectionViewController {
 		case .entry(let entry):
 			let cell = collectionView.cellForItem(at: indexPath)
 
-			var info: [AnyHashable: Any] = ["indexPath": indexPath]
+			var info: [AnyHashable: Any] = [:]
 
 			if let mediaType = self.mediaType {
 				info["mediaType"] = mediaType
@@ -62,7 +62,7 @@ extension ParentalGuideCollectionViewController: ParentalGuideReasonCollectionVi
 			let predicted: Bool? = (oldHelpful == tapHelpful) ? nil : tapHelpful
 
 			entry.attributes.applyVote(predicted)
-			NotificationCenter.default.post(name: .KPGEntryDidUpdate, object: nil, userInfo: ["entry": entry, "indexPath": indexPath])
+			NotificationCenter.default.post(name: .KPGEntryDidUpdate, object: nil, userInfo: ["entry": entry])
 
 			let entryIdentity = ParentalGuideEntryIdentity(id: entry.id)
 			let request = ParentalGuideVoteRequest(vote: vote)
@@ -73,20 +73,18 @@ extension ParentalGuideCollectionViewController: ParentalGuideReasonCollectionVi
 				NotificationCenter.default.post(
 					name: .KPGEntryDidUpdate,
 					object: nil,
-					userInfo: ["entry": entry, "indexPath": indexPath]
+					userInfo: ["entry": entry]
 				)
 			} catch {
 				entry.attributes.applyVote(oldHelpful)
-				NotificationCenter.default.post(name: .KPGEntryDidUpdate, object: nil, userInfo: ["entry": entry, "indexPath": indexPath])
+				NotificationCenter.default.post(name: .KPGEntryDidUpdate, object: nil, userInfo: ["entry": entry])
 				print(error.localizedDescription)
 			}
 		}
 	}
 
 	func parentalGuideReasonCollectionViewCell(_ cell: ParentalGuideReasonCollectionViewCell, contextMenuFor entry: ParentalGuideEntry) -> UIMenu? {
-		guard let indexPath = self.collectionView.indexPath(for: cell) else { return nil }
-
-		var info: [AnyHashable: Any] = ["indexPath": indexPath]
+		var info: [AnyHashable: Any] = [:]
 
 		if let mediaType = self.mediaType {
 			info["mediaType"] = mediaType
@@ -122,7 +120,11 @@ extension ParentalGuideCollectionViewController: ParentalGuideReasonCollectionVi
 // MARK: - TitleHeaderCollectionReusableViewDelegate
 extension ParentalGuideCollectionViewController: TitleHeaderCollectionReusableViewDelegate {
 	func titleHeaderCollectionReusableView(_ reusableView: TitleHeaderCollectionReusableView, didPress button: UIButton) {
-		guard let segueID = reusableView.segueID as? SegueIdentifiers else { return }
-		self.show(segueID, sender: reusableView.indexPath)
+		guard
+			let indexPath = self.collectionView.indexPath(forSupplementaryView: reusableView),
+			let category = self.dataSource.sectionIdentifier(for: indexPath.section)?.category
+		else { return }
+
+		self.show(SegueIdentifiers.parentalGuideCategoryEntriesSegue, sender: category)
 	}
 }

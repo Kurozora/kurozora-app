@@ -85,9 +85,9 @@ extension ShowDetailsCollectionViewController {
 		case .showsListSegue:
 			// Segue to shows list
 			guard let showsListCollectionViewController = destination as? ShowsListCollectionViewController else { return }
-			guard let indexPath = sender as? IndexPath else { return }
+			guard let showDetailSection = sender as? SectionLayoutKind else { return }
 
-			if self.snapshot.sectionIdentifiers[indexPath.section] == .moreByStudio {
+			if showDetailSection == .moreByStudio {
 				showsListCollectionViewController.title = "\(L10n.moreBy) \(self.show.attributes.studio ?? L10n.studio)"
 				showsListCollectionViewController.showIdentity = self.showIdentity
 				showsListCollectionViewController.showsListFetchType = .moreByStudio

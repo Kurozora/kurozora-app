@@ -161,16 +161,12 @@ class DigestCollectionViewController: KCollectionViewController, SectionFetchabl
 	/// - Parameter notification: An object containing information broadcast to registered observers that bridges to Notification.
 	@objc func handleEpisodeWatchStatusDidUpdate(_ notification: NSNotification) {
 		Task { @MainActor [weak self] in
-			guard let self = self else { return }
 			guard
-				let indexPath = notification.userInfo?["indexPath"] as? IndexPath,
-				let updatedEpisode = self.dataSource.itemIdentifier(for: indexPath)
+				let self = self,
+				let episodeID = notification.userInfo?["episodeID"] as? String
 			else { return }
 
-			var snapshot = self.dataSource.snapshot()
-			snapshot.reconfigureItems([updatedEpisode])
-			self.measureCellHeights(of: [updatedEpisode])
-			self.dataSource.apply(snapshot, animatingDifferences: false)
+			self.reconfigureEpisodeItems(forEpisodeID: episodeID)
 		}
 	}
 
@@ -216,9 +212,8 @@ class DigestCollectionViewController: KCollectionViewController, SectionFetchabl
 			gameDetailsCollectionViewController.game = game
 		case .episodeDetailsSegue:
 			guard let episodeDetailsCollectionViewController = destination as? EpisodeDetailsCollectionViewController else { return }
-			guard let episodeDict = (sender as? [IndexPath: Episode])?.first else { return }
-			episodeDetailsCollectionViewController.indexPath = episodeDict.key
-			episodeDetailsCollectionViewController.episode = episodeDict.value
+			guard let episode = sender as? Episode else { return }
+			episodeDetailsCollectionViewController.episode = episode
 		case .personDetailsSegue:
 			guard let personDetailsCollectionViewController = destination as? PersonDetailsCollectionViewController else { return }
 			guard let person = sender as? Person else { return }
@@ -405,7 +400,7 @@ extension DigestCollectionViewController: EpisodeLockupCollectionViewCellDelegat
 
 		self.setEpisodeWatchStatusPending(true, forEpisodeID: episodeID)
 
-		await episode.updateWatchStatus(userInfo: ["indexPath": indexPath])
+		await episode.updateWatchStatus()
 		await LibraryOutbox.shared.flush()
 	}
 

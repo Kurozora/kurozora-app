@@ -15,15 +15,13 @@ protocol MusicLockupCollectionViewCellDelegate: AnyObject {
 	///
 	/// - Parameters:
 	///    - sender: The button that was tapped.
-	///    - indexPath: The index path of the cell within the collection view.
-	func showButtonPressed(_ sender: UIButton, indexPath: IndexPath)
+	///    - cell: The cell whose show button was tapped.
+	func showButtonPressed(_ sender: UIButton, cell: MusicLockupCollectionViewCell)
 
 	/// Tells the delegate the cell's play button was tapped.
 	///
-	/// - Parameters:
-	///    - cell: The cell whose play button was tapped.
-	///    - indexPath: The index path of the cell within the collection view.
-	func musicLockupCollectionViewCell(_ cell: MusicLockupCollectionViewCell, didTapPlayButtonAt indexPath: IndexPath)
+	/// - Parameter cell: The cell whose play button was tapped.
+	func musicLockupCollectionViewCellDidTapPlayButton(_ cell: MusicLockupCollectionViewCell)
 }
 
 class MusicLockupCollectionViewCell: KCollectionViewCell {
@@ -59,9 +57,6 @@ class MusicLockupCollectionViewCell: KCollectionViewCell {
 	@IBOutlet weak var typeButton: UIButton!
 
 	// MARK: - Properties
-	/// The index path of the cell within the parent collection view.
-	var indexPath: IndexPath?
-
 	/// The object responsible for delegating actions.
 	weak var delegate: MusicLockupCollectionViewCellDelegate?
 
@@ -90,12 +85,11 @@ class MusicLockupCollectionViewCell: KCollectionViewCell {
 	///
 	/// - Parameters:
 	///    - showSong: The `ShowSong` object used to configure the cell.
-	///    - indexPath: The index path of the cell within the collection view.
 	///    - rank: The rank of the song in a ranked list.
 	///    - showEpisodes: Whether to show which episodes this song played in.
 	///    - showShow: Whether to show which show this song belongs to.
 	///    - resolvedSong: The resolved Apple Music song.
-	func configure(using showSong: ShowSong?, at indexPath: IndexPath, rank: Int? = nil, showEpisodes: Bool = true, showShow: Bool = false, resolvedSong: MKSong? = nil) {
+	func configure(using showSong: ShowSong?, rank: Int? = nil, showEpisodes: Bool = true, showShow: Bool = false, resolvedSong: MKSong? = nil) {
 		guard let showSong = showSong else {
 			self.resetShowSong()
 			self.configureRank(rank)
@@ -106,7 +100,7 @@ class MusicLockupCollectionViewCell: KCollectionViewCell {
 		self.hideSkeleton()
 		self.applyContent(using: showSong, rank: rank, showEpisodes: showEpisodes, showShow: showShow)
 
-		self.configure(using: showSong.song, at: indexPath, fromShowSong: true, resolvedSong: resolvedSong)
+		self.configure(using: showSong.song, fromShowSong: true, resolvedSong: resolvedSong)
 	}
 
 	/// Applies the given show song's text to the cell.
@@ -156,13 +150,12 @@ class MusicLockupCollectionViewCell: KCollectionViewCell {
 	///
 	/// - Parameters:
 	///    - song: The `Song` object used to configure the cell.
-	///    - indexPath: The index path of the cell within the collection view.
 	///    - rank: The rank of the song in a ranked list.
 	///    - fromShowSong: Whether the method was called from the `ShowSong` overload.
 	///    - resolvedSong: The resolved Apple Music song.
-	func configure(using song: KKSong?, at indexPath: IndexPath, rank: Int? = nil, fromShowSong: Bool = false, resolvedSong: MKSong? = nil) {
+	func configure(using song: KKSong?, rank: Int? = nil, fromShowSong: Bool = false, resolvedSong: MKSong? = nil) {
 		if !fromShowSong {
-			self.configure(using: nil, at: indexPath, rank: rank, showEpisodes: false, showShow: false)
+			self.configure(using: nil, rank: rank, showEpisodes: false, showShow: false)
 		}
 
 		guard let song = song else {
@@ -170,7 +163,6 @@ class MusicLockupCollectionViewCell: KCollectionViewCell {
 			self.showSkeleton()
 			return
 		}
-		self.indexPath = indexPath
 
 		self.hideSkeleton()
 
@@ -246,21 +238,16 @@ class MusicLockupCollectionViewCell: KCollectionViewCell {
 
 	// MARK: - IBActions
 	@IBAction func playButtonPressed(_ sender: UIButton) {
-		guard let indexPath = self.indexPath else { return }
-		self.delegate?.musicLockupCollectionViewCell(self, didTapPlayButtonAt: indexPath)
+		self.delegate?.musicLockupCollectionViewCellDidTapPlayButton(self)
 	}
 
 	@IBAction func showButtonPressed(_ sender: UIButton) {
-		guard let indexPath = self.indexPath else { return }
-		self.delegate?.showButtonPressed(sender, indexPath: indexPath)
+		self.delegate?.showButtonPressed(sender, cell: self)
 	}
 }
 
 // MARK: - Measurement
 extension MusicLockupCollectionViewCell {
-	/// The index path a sizing cell is configured with.
-	static let measurementIndexPath = IndexPath(item: 0, section: 0)
-
 	/// Returns the item that measures the given show song.
 	///
 	/// - Parameters:
@@ -272,7 +259,7 @@ extension MusicLockupCollectionViewCell {
 	/// - Returns: The item that measures the show song.
 	static func measurableItem(for showSong: ShowSong, rank: Int? = nil, showEpisodes: Bool = true, showShow: Bool = false) -> CellHeightMeasurer.Item {
 		return CellHeightMeasurer.Item(cellType: MusicLockupCollectionViewCell.self) { cell in
-			cell.configure(using: showSong, at: Self.measurementIndexPath, rank: rank, showEpisodes: showEpisodes, showShow: showShow)
+			cell.configure(using: showSong, rank: rank, showEpisodes: showEpisodes, showShow: showShow)
 		}
 	}
 
@@ -285,7 +272,7 @@ extension MusicLockupCollectionViewCell {
 	/// - Returns: The item that measures the song.
 	static func measurableItem(for song: KKSong, rank: Int? = nil) -> CellHeightMeasurer.Item {
 		return CellHeightMeasurer.Item(cellType: MusicLockupCollectionViewCell.self) { cell in
-			cell.configure(using: song, at: Self.measurementIndexPath, rank: rank)
+			cell.configure(using: song, rank: rank)
 		}
 	}
 }

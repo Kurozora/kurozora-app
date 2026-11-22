@@ -21,19 +21,16 @@ class TitleHeaderTableReusableView: UITableViewHeaderFooterView {
 	// MARK: - Properties
 	static let reuseIdentifier = "TitleHeaderTableReusableView"
 	weak var delegate: TitleHeaderTableReusableViewDelegate?
-	private(set)var section: Int?
 
 	// MARK: - Functions
-	/// Configures the views in the resuable view.
+	/// Configures the views in the reusable view.
 	///
 	/// - Parameters:
 	///  - title: The title of the section.
 	///  - subtitle: The subtitle of the section.
 	///  - buttonTitle: The title of the button.
-	///  - buttonIsHidden: Whether the button is shown.
-	///  - section: The `Int` of the section.
-	func configure(withTitle title: String? = nil, subtitle: String? = nil, buttonTitle: String? = nil, buttonIsHidden: Bool = false, section: Int? = nil) {
-		self.section = section
+	///  - buttonIsHidden: Whether the button is hidden.
+	func configure(withTitle title: String? = nil, subtitle: String? = nil, buttonTitle: String? = nil, buttonIsHidden: Bool = false) {
 		self.isUserInteractionEnabled = true
 
 		// Configure labels

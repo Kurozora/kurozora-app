@@ -69,9 +69,9 @@ extension GameDetailsCollectionViewController {
 		case .gamesListSegue:
 			// Segue to games list
 			guard let gamesListCollectionViewController = destination as? GamesListCollectionViewController else { return }
-			guard let indexPath = sender as? IndexPath else { return }
+			guard let gameDetailSection = sender as? SectionLayoutKind else { return }
 
-			if self.snapshot.sectionIdentifiers[indexPath.section] == .moreByStudio {
+			if gameDetailSection == .moreByStudio {
 				gamesListCollectionViewController.title = "\(L10n.moreBy) \(self.game.attributes.studio ?? L10n.studio)"
 				gamesListCollectionViewController.gameIdentity = self.gameIdentity
 				gamesListCollectionViewController.gamesListFetchType = .moreByStudio

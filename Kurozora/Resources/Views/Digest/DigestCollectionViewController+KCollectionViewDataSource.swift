@@ -54,7 +54,7 @@ extension DigestCollectionViewController {
 			let section = self.snapshot.sectionIdentifiers[indexPath.section]
 			let titleHeaderCollectionReusableView = collectionView.dequeueReusableSupplementaryView(ofKind: kind, withClass: TitleHeaderCollectionReusableView.self, for: indexPath)
 
-			titleHeaderCollectionReusableView.configure(withTitle: self.title(for: section), self.subtitle(for: section), segueID: nil, separatorIsHidden: true)
+			titleHeaderCollectionReusableView.configure(withTitle: self.title(for: section), self.subtitle(for: section), separatorIsHidden: true)
 
 			return titleHeaderCollectionReusableView
 		}

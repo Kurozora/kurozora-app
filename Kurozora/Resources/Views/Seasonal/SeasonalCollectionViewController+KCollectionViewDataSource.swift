@@ -40,7 +40,7 @@ extension SeasonalCollectionViewController {
 			switch sectionLayoutKind {
 			case .browseSeason(let browseSeason):
 				let count = self.itemCount(in: browseSeason)
-				exploreSectionTitleCell.configure(withTitle: "\(browseSeason.attributes.type.name) (\(count))", segueID: nil, separatorIsHidden: true)
+				exploreSectionTitleCell.configure(withTitle: "\(browseSeason.attributes.type.name) (\(count))", separatorIsHidden: true)
 			}
 
 			return exploreSectionTitleCell

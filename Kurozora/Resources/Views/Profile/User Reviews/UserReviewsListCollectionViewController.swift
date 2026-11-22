@@ -692,7 +692,9 @@ extension UserReviewsListCollectionViewController {
 
 // MARK: - MusicReviewLockupCollectionViewCellDelegate
 extension UserReviewsListCollectionViewController: MusicReviewLockupCollectionViewCellDelegate {
-	func musicReviewLockupCollectionViewCell(_ cell: MusicReviewLockupCollectionViewCell, didTapPlayButtonAt indexPath: IndexPath) {
+	func musicReviewLockupCollectionViewCellDidTapPlayButton(_ cell: MusicReviewLockupCollectionViewCell) {
+		guard let indexPath = self.collectionView.indexPath(for: cell) else { return }
+
 		let kkSongs: [KKSong?] = self.itemKinds(inSection: indexPath.section).map { itemKind in
 			self.cache[itemKind] as? Song
 		}

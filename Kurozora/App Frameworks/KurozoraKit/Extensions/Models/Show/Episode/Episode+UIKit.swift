@@ -67,7 +67,7 @@ import WidgetKit
 
 			let watchAction = UIAction(title: updateWatchStatusTitle, image: updateWatchStatusImage, attributes: attributes) { _ in
 				Task {
-					await self.updateWatchStatus(userInfo: userInfo)
+					await self.updateWatchStatus()
 				}
 			}
 			menuElements.append(watchAction)
@@ -100,15 +100,13 @@ import WidgetKit
 	}
 
 	/// Updates the watch status of the episode.
-	///
-	/// - Parameter userInfo: A dictionary that contains information related to the notification.
 	@MainActor
-	func updateWatchStatus(userInfo: [AnyHashable: Any]?) async {
+	func updateWatchStatus() async {
 		guard let slug = User.current?.attributes.slug else { return }
 
 		await LibraryOutbox.shared.enqueueEpisodeWatchToggle(episodeID: self.id.rawValue, userSlug: slug)
 
-		NotificationCenter.default.post(name: .KEpisodeWatchStatusDidUpdate, object: nil, userInfo: userInfo)
+		NotificationCenter.default.post(name: .KEpisodeWatchStatusDidUpdate, object: nil, userInfo: ["episodeID": self.id.rawValue])
 		WidgetCenter.shared.reloadTimelines(ofKind: "app.kurozora.tracker.upNextWidget")
 	}
 

@@ -17,8 +17,6 @@ class EpisodeDetailHeaderCollectionViewCell: BaseDetailHeaderCollectionViewCell 
 	// MARK: - Properties
 	private var episode: Episode?
 
-	var indexPath: IndexPath = IndexPath()
-
 	// MARK: - Functions
 	/// Configures the cell with the given details.
 	///

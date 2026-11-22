@@ -69,9 +69,9 @@ extension LiteratureDetailsCollectionViewController {
 		case .literaturesListSegue:
 			// Segue to literatures list
 			guard let literaturesListCollectionViewController = destination as? LiteraturesListCollectionViewController else { return }
-			guard let indexPath = sender as? IndexPath else { return }
+			guard let literatureDetailSection = sender as? SectionLayoutKind else { return }
 
-			if self.snapshot.sectionIdentifiers[indexPath.section] == .moreByStudio {
+			if literatureDetailSection == .moreByStudio {
 				literaturesListCollectionViewController.title = "\(L10n.moreBy) \(self.literature.attributes.studio ?? L10n.studio)"
 				literaturesListCollectionViewController.literatureIdentity = self.literatureIdentity
 				literaturesListCollectionViewController.literaturesListFetchType = .moreByStudio
