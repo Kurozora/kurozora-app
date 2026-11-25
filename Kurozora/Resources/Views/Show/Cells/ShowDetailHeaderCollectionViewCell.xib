@@ -93,7 +93,7 @@
                                                 </subviews>
                                                 <constraints>
                                                     <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="dcY-Or-L6P" secondAttribute="bottom" id="7lK-WQ-Mqs"/>
-                                                    <constraint firstItem="dcY-Or-L6P" firstAttribute="leading" secondItem="j5m-tJ-Gjw" secondAttribute="leadingMargin" id="FXy-UZ-IIE"/>
+                                                    <constraint firstItem="dcY-Or-L6P" firstAttribute="leading" secondItem="j5m-tJ-Gjw" secondAttribute="leading" constant="8" id="FXy-UZ-IIE"/>
                                                     <constraint firstAttribute="trailing" secondItem="dcY-Or-L6P" secondAttribute="trailing" id="Unu-ry-Q7a"/>
                                                     <constraint firstItem="dcY-Or-L6P" firstAttribute="top" secondItem="j5m-tJ-Gjw" secondAttribute="top" id="Zyu-jw-OqG"/>
                                                 </constraints>
@@ -217,12 +217,12 @@
                                                     <constraint firstItem="fc4-vO-Blo" firstAttribute="top" secondItem="Z8s-ai-9zh" secondAttribute="top" id="fsX-j3-kNe"/>
                                                     <constraint firstItem="zVI-4A-Q4H" firstAttribute="top" relation="greaterThanOrEqual" secondItem="RZc-6L-kDC" secondAttribute="bottom" constant="8" symbolic="YES" id="gcA-Gj-LpU"/>
                                                     <constraint firstItem="Lpk-6n-Erg" firstAttribute="leading" secondItem="fc4-vO-Blo" secondAttribute="leading" id="hpB-tA-OfR"/>
-                                                    <constraint firstAttribute="trailingMargin" secondItem="RZc-6L-kDC" secondAttribute="trailing" id="iJo-S8-4TZ"/>
-                                                    <constraint firstAttribute="trailingMargin" secondItem="Lpk-6n-Erg" secondAttribute="trailing" id="quW-hf-LTJ"/>
+                                                    <constraint firstAttribute="trailing" secondItem="RZc-6L-kDC" secondAttribute="trailing" constant="8" id="iJo-S8-4TZ"/>
+                                                    <constraint firstAttribute="trailing" secondItem="Lpk-6n-Erg" secondAttribute="trailing" constant="8" id="quW-hf-LTJ"/>
                                                     <constraint firstItem="fc4-vO-Blo" firstAttribute="leading" secondItem="Z8s-ai-9zh" secondAttribute="leading" id="u1F-9k-2Vp"/>
                                                     <constraint firstItem="RZc-6L-kDC" firstAttribute="top" secondItem="Lpk-6n-Erg" secondAttribute="bottom" constant="8" symbolic="YES" id="udT-98-93y"/>
-                                                    <constraint firstAttribute="trailingMargin" secondItem="G0Z-aE-DeJ" secondAttribute="trailing" id="xvd-Cd-bkZ"/>
-                                                    <constraint firstAttribute="trailingMargin" secondItem="fc4-vO-Blo" secondAttribute="trailing" id="ze3-iv-gKL"/>
+                                                    <constraint firstAttribute="trailing" secondItem="G0Z-aE-DeJ" secondAttribute="trailing" constant="8" id="xvd-Cd-bkZ"/>
+                                                    <constraint firstAttribute="trailing" secondItem="fc4-vO-Blo" secondAttribute="trailing" constant="8" id="ze3-iv-gKL"/>
                                                 </constraints>
                                             </view>
                                         </subviews>

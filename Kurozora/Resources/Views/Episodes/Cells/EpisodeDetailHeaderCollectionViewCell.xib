@@ -87,7 +87,7 @@
                                                     <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="QTx-ia-zjI" secondAttribute="bottom" id="B30-EO-Cqv"/>
                                                     <constraint firstAttribute="trailing" secondItem="QTx-ia-zjI" secondAttribute="trailing" id="I87-Ls-Ja4"/>
                                                     <constraint firstItem="QTx-ia-zjI" firstAttribute="top" secondItem="5xO-Gl-1kX" secondAttribute="top" id="o8e-Gm-1W4"/>
-                                                    <constraint firstItem="QTx-ia-zjI" firstAttribute="leading" secondItem="5xO-Gl-1kX" secondAttribute="leadingMargin" id="pWI-ez-ZoE"/>
+                                                    <constraint firstItem="QTx-ia-zjI" firstAttribute="leading" secondItem="5xO-Gl-1kX" secondAttribute="leading" constant="8" id="pWI-ez-ZoE"/>
                                                 </constraints>
                                             </view>
                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="oXb-WF-yTG">
@@ -125,10 +125,10 @@
                                                 <constraints>
                                                     <constraint firstItem="gmL-c8-GAk" firstAttribute="leading" secondItem="oXb-WF-yTG" secondAttribute="leading" id="8xy-Hj-Ef5"/>
                                                     <constraint firstItem="LQA-co-KEt" firstAttribute="top" secondItem="ApV-JX-pgc" secondAttribute="bottom" id="9XP-x4-dPQ"/>
-                                                    <constraint firstAttribute="trailingMargin" secondItem="LQA-co-KEt" secondAttribute="trailing" id="DMj-Ht-AZV"/>
+                                                    <constraint firstAttribute="trailing" secondItem="LQA-co-KEt" secondAttribute="trailing" constant="8" id="DMj-Ht-AZV"/>
                                                     <constraint firstItem="LQA-co-KEt" firstAttribute="leading" secondItem="ApV-JX-pgc" secondAttribute="leading" id="GEY-np-IMx"/>
                                                     <constraint firstItem="ApV-JX-pgc" firstAttribute="top" secondItem="oXb-WF-yTG" secondAttribute="top" id="LoZ-VD-WbP"/>
-                                                    <constraint firstAttribute="trailingMargin" secondItem="ApV-JX-pgc" secondAttribute="trailing" id="QMH-iV-Zm2"/>
+                                                    <constraint firstAttribute="trailing" secondItem="ApV-JX-pgc" secondAttribute="trailing" constant="8" id="QMH-iV-Zm2"/>
                                                     <constraint firstItem="ApV-JX-pgc" firstAttribute="leading" secondItem="oXb-WF-yTG" secondAttribute="leading" id="SjK-DB-xGS"/>
                                                     <constraint firstAttribute="bottom" secondItem="gmL-c8-GAk" secondAttribute="bottom" id="VZM-nb-MxR"/>
                                                     <constraint firstItem="gmL-c8-GAk" firstAttribute="top" relation="greaterThanOrEqual" secondItem="LQA-co-KEt" secondAttribute="bottom" constant="8" symbolic="YES" id="jis-Yk-4VH"/>

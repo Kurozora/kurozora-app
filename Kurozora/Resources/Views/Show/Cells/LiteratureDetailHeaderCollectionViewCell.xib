@@ -94,7 +94,7 @@
                                                 <constraints>
                                                     <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="KXb-kQ-Cx1" secondAttribute="bottom" id="0yE-kg-Rfu"/>
                                                     <constraint firstAttribute="trailing" secondItem="KXb-kQ-Cx1" secondAttribute="trailing" id="5jJ-rD-hzK"/>
-                                                    <constraint firstItem="KXb-kQ-Cx1" firstAttribute="leading" secondItem="VKp-i4-2kD" secondAttribute="leadingMargin" id="LVM-FH-7bL"/>
+                                                    <constraint firstItem="KXb-kQ-Cx1" firstAttribute="leading" secondItem="VKp-i4-2kD" secondAttribute="leading" constant="8" id="LVM-FH-7bL"/>
                                                     <constraint firstItem="KXb-kQ-Cx1" firstAttribute="top" secondItem="VKp-i4-2kD" secondAttribute="top" id="Qt2-D1-eBv"/>
                                                 </constraints>
                                             </view>
@@ -215,12 +215,12 @@
                                                     <constraint firstItem="l0C-BE-eMC" firstAttribute="bottom" secondItem="zKx-AL-Wax" secondAttribute="bottom" id="UIK-Zn-MuS"/>
                                                     <constraint firstItem="OYW-mG-XdN" firstAttribute="top" secondItem="gx7-on-tvL" secondAttribute="top" id="c6r-fY-kIz"/>
                                                     <constraint firstAttribute="bottom" secondItem="AiY-jy-tlc" secondAttribute="bottom" id="ezt-aW-LYc"/>
-                                                    <constraint firstAttribute="trailingMargin" secondItem="HfU-UM-775" secondAttribute="trailing" id="hfD-LD-GI4"/>
+                                                    <constraint firstAttribute="trailing" secondItem="HfU-UM-775" secondAttribute="trailing" constant="8" id="hfD-LD-GI4"/>
                                                     <constraint firstItem="OYW-mG-XdN" firstAttribute="leading" secondItem="gx7-on-tvL" secondAttribute="leading" id="mEn-4a-bi2"/>
-                                                    <constraint firstAttribute="trailingMargin" secondItem="zKx-AL-Wax" secondAttribute="trailing" id="n5R-eY-Ge4"/>
+                                                    <constraint firstAttribute="trailing" secondItem="zKx-AL-Wax" secondAttribute="trailing" constant="8" id="n5R-eY-Ge4"/>
                                                     <constraint firstItem="ZVi-Nt-RmX" firstAttribute="leading" secondItem="OYW-mG-XdN" secondAttribute="leading" id="tbo-iX-Yzj"/>
-                                                    <constraint firstAttribute="trailingMargin" secondItem="OYW-mG-XdN" secondAttribute="trailing" id="tyR-tF-plQ"/>
-                                                    <constraint firstAttribute="trailingMargin" secondItem="ZVi-Nt-RmX" secondAttribute="trailing" id="uy8-hL-Gti"/>
+                                                    <constraint firstAttribute="trailing" secondItem="OYW-mG-XdN" secondAttribute="trailing" constant="8" id="tyR-tF-plQ"/>
+                                                    <constraint firstAttribute="trailing" secondItem="ZVi-Nt-RmX" secondAttribute="trailing" constant="8" id="uy8-hL-Gti"/>
                                                     <constraint firstItem="l0C-BE-eMC" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="AiY-jy-tlc" secondAttribute="trailing" constant="8" symbolic="YES" id="wtd-cG-MDc"/>
                                                     <constraint firstItem="l0C-BE-eMC" firstAttribute="bottom" secondItem="AiY-jy-tlc" secondAttribute="bottom" id="yHP-FG-MRl"/>
                                                 </constraints>
