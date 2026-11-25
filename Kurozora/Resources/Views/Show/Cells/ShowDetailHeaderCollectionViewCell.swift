@@ -139,7 +139,7 @@ extension ShowDetailHeaderCollectionViewCell {
 			self.posterImageView.theme_backgroundColor = KThemePicker.tableViewCellBackgroundColor.rawValue
 		}
 
-		self.posterImageView.setLibraryImage(with: configuration.posterURLString, placeholder: .Placeholders.showPoster)
+		self.posterImageView.setLibraryImage(with: configuration.posterURLString, media: configuration.poster, in: .poster, placeholder: .Placeholders.showPoster)
 		self.posterImageView.layer.borderWidth = 0
 
 		switch configuration.libraryKind {
@@ -170,7 +170,11 @@ extension ShowDetailHeaderCollectionViewCell {
 			self.bannerImageView.theme_backgroundColor = KThemePicker.tableViewCellBackgroundColor.rawValue
 		}
 
-		self.bannerImageView.setLibraryImage(with: configuration.bannerURLString, placeholder: .Placeholders.showBanner)
+		if let banner = configuration.banner {
+			self.bannerImageView.setLibraryImage(with: configuration.bannerURLString, media: banner, in: .banner, placeholder: .Placeholders.showBanner)
+		} else {
+			self.bannerImageView.setLibraryImage(with: configuration.bannerURLString, media: configuration.poster, in: .poster, placeholder: .Placeholders.showBanner)
+		}
 	}
 
 	/// Starts the trailer the configuration carries.

@@ -109,7 +109,7 @@ class MuseumPosterCollectionViewCell: UICollectionViewCell {
 			self.posterImageView.theme_backgroundColor = KThemePicker.tableViewCellBackgroundColor.rawValue
 		}
 
-		self.posterImageView.setImage(with: museumEntry.attributes.poster?.url ?? "", placeholder: .Placeholders.showPoster)
+		self.posterImageView.setImage(with: museumEntry.attributes.poster, in: .poster, placeholder: .Placeholders.showPoster)
 		self.isAccessibilityElement = true
 		self.accessibilityLabel = museumEntry.attributes.title
 	}

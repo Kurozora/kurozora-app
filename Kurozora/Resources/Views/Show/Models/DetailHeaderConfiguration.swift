@@ -33,6 +33,12 @@ struct DetailHeaderConfiguration {
 	/// The source URL of the item's poster.
 	let posterURLString: String
 
+	/// The item's poster.
+	let poster: Media?
+
+	/// The item's banner.
+	let banner: Media?
+
 	/// The color behind the item's poster.
 	let posterBackgroundColorHex: String?
 
@@ -60,6 +66,8 @@ struct DetailHeaderConfiguration {
 		self.statusColorHex = show.attributes.status.color
 		self.rank = show.attributes.stats?.rankTotal ?? 0
 		self.posterURLString = show.attributes.poster?.url ?? ""
+		self.poster = show.attributes.poster
+		self.banner = show.attributes.banner
 		self.posterBackgroundColorHex = show.attributes.poster?.backgroundColor
 		self.bannerURLString = show.attributes.banner?.url ?? show.attributes.poster?.url ?? ""
 		self.bannerBackgroundColorHex = show.attributes.banner?.backgroundColor
@@ -78,6 +86,8 @@ struct DetailHeaderConfiguration {
 		self.statusColorHex = literature.attributes.status.color
 		self.rank = literature.attributes.stats?.rankTotal ?? 0
 		self.posterURLString = literature.attributes.poster?.url ?? ""
+		self.poster = literature.attributes.poster
+		self.banner = literature.attributes.banner
 		self.posterBackgroundColorHex = literature.attributes.poster?.backgroundColor
 		self.bannerURLString = literature.attributes.banner?.url ?? literature.attributes.poster?.url ?? ""
 		self.bannerBackgroundColorHex = literature.attributes.banner?.backgroundColor
@@ -96,6 +106,8 @@ struct DetailHeaderConfiguration {
 		self.statusColorHex = game.attributes.status.color
 		self.rank = game.attributes.stats?.rankTotal ?? 0
 		self.posterURLString = game.attributes.poster?.url ?? ""
+		self.poster = game.attributes.poster
+		self.banner = game.attributes.banner
 		self.posterBackgroundColorHex = game.attributes.poster?.backgroundColor
 		self.bannerURLString = game.attributes.banner?.url ?? game.attributes.poster?.url ?? ""
 		self.bannerBackgroundColorHex = game.attributes.banner?.backgroundColor
@@ -116,6 +128,8 @@ struct DetailHeaderConfiguration {
 		self.statusColorHex = AiringStatusStore.shared.colorHex(forStatusName: trackable?.statusName)
 		self.rank = trackable?.popularityRank?.intValue ?? 0
 		self.posterURLString = trackable?.posterURL ?? ""
+		self.poster = nil
+		self.banner = nil
 		self.posterBackgroundColorHex = trackable?.posterBackgroundColor
 		self.bannerURLString = trackable?.bannerURL ?? trackable?.posterURL ?? ""
 		self.bannerBackgroundColorHex = trackable?.bannerBackgroundColor ?? trackable?.posterBackgroundColor

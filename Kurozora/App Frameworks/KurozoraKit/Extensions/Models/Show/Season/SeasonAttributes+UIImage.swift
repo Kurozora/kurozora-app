@@ -16,6 +16,6 @@ extension Season.Attributes {
 	///
 	/// - Parameter imageView: The image view on which to set the banner image.
 	func posterImage(imageView: UIImageView) {
-		imageView.setImage(with: self.poster?.url ?? "", placeholder: .Placeholders.showPoster)
+		imageView.setImage(with: self.poster, in: .poster, placeholder: .Placeholders.showPoster)
 	}
 }

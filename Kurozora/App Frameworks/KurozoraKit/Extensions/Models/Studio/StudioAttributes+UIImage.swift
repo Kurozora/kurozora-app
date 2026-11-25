@@ -57,8 +57,11 @@ extension Studio.Attributes {
 			imageView.theme_backgroundColor = KThemePicker.tableViewCellBackgroundColor.rawValue
 		}
 
-		let imageURL = self.banner?.url ?? self.profile?.url ?? self.logo?.url ?? ""
-		imageView.setImage(with: imageURL, placeholder: self.bannerPlaceholderImage)
+		if let banner = self.banner {
+			imageView.setImage(with: banner, in: .banner, placeholder: self.bannerPlaceholderImage)
+		} else {
+			imageView.setImage(with: self.profile?.url ?? self.logo?.url ?? "", placeholder: self.bannerPlaceholderImage)
+		}
 	}
 
 	/// Set the studio's banner image.

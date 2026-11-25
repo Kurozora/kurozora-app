@@ -99,7 +99,7 @@ import UIKit
 			imageView.theme_backgroundColor = KThemePicker.tableViewCellBackgroundColor.rawValue
 		}
 
-		imageView.setImage(with: self.poster?.url ?? "", placeholder: .Placeholders.showPoster)
+		imageView.setImage(with: self.poster, in: .poster, placeholder: .Placeholders.showPoster)
 	}
 
 	/// Set the banner.
@@ -116,7 +116,11 @@ import UIKit
 			imageView.theme_backgroundColor = KThemePicker.tableViewCellBackgroundColor.rawValue
 		}
 
-		imageView.setImage(with: self.banner?.url ?? self.poster?.url ?? "", placeholder: .Placeholders.showBanner)
+		if let banner = self.banner {
+			imageView.setImage(with: banner, in: .banner, placeholder: .Placeholders.showBanner)
+		} else {
+			imageView.setImage(with: self.poster, in: .poster, placeholder: .Placeholders.showBanner)
+		}
 	}
 
 	/// The line naming the title's genres and when it lands.
