@@ -140,7 +140,7 @@ actor AiringNotificationScheduler {
 					episodeID: episode.episodeID,
 					episodeNumber: Int(episode.number),
 					episodeNumberTotal: Int(episode.numberTotal),
-					artURLStrings: [episode.bannerURL, trackable.bannerURL, trackable.posterURL].compactMap(\.self),
+					artURLStrings: [episode.banner?.url, trackable.banner?.url, trackable.poster?.url].compactMap(\.self),
 					airingDate: startedAt
 				)
 			}

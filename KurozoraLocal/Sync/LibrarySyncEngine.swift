@@ -201,9 +201,8 @@ actor LibrarySyncEngine {
 			await LibrarySyncProgress.shared.update(appliedCount: appliedCount, expectedCount: expectedCount)
 
 			#if !os(watchOS)
-			var artURLStrings = relationships.trackables.flatMap { [$0.posterURL, $0.bannerURL] }.compactMap(\.self)
-			artURLStrings += relationships.episodes.compactMap(\.bannerURL)
-			await LibraryArtStore.shared.prefetch(artURLStrings)
+			await LibraryArtStore.shared.prefetch(relationships.trackables.compactMap(\.poster), in: .poster)
+			await LibraryArtStore.shared.prefetch(relationships.trackables.compactMap(\.banner) + relationships.episodes.compactMap(\.banner), in: .banner)
 			#endif
 
 			cursors = self.advanced(cursors, with: response)
@@ -245,35 +244,36 @@ actor LibrarySyncEngine {
 	#if !os(watchOS)
 	/// Prunes stored art and queues every cached entry's art for download.
 	private func refreshLibraryArt(forUserSlug userSlug: String) async {
-		var artURLStrings = await MainActor.run {
-			LibraryKind.allCases
-				.flatMap { kind in
-					LibraryStore.shared.entries(forUserSlug: userSlug, kind: kind)
-						.flatMap { [$0.trackable?.posterURL, $0.trackable?.bannerURL] }
-				}
-				.compactMap(\.self)
-		}
+		let (posters, banners) = await MainActor.run {
+			let trackables = LibraryKind.allCases
+				.flatMap { LibraryStore.shared.entries(forUserSlug: userSlug, kind: $0) }
+				.compactMap(\.trackable)
 
-		artURLStrings += await self.episodeArtURLStrings(forUserSlug: userSlug)
+			return (trackables.compactMap { $0.poster?.media }, trackables.compactMap { $0.banner?.media })
+		}
+		let episodeBanners = await self.episodeBanners(forUserSlug: userSlug)
+		let artURLStrings = (posters + banners + episodeBanners).map(\.url)
 
 		await LibraryArtStore.shared.prune(keepingURLStrings: Set(artURLStrings))
-		await LibraryArtStore.shared.prefetch(artURLStrings)
+		await LibraryArtStore.shared.prefetch(posters, in: .poster)
+		await LibraryArtStore.shared.prefetch(banners + episodeBanners, in: .banner)
 	}
 
-	/// The art URLs of the account's stored episodes.
+	/// The banners of the account's stored episodes.
 	///
 	/// - Parameter userSlug: The user's account slug.
 	///
-	/// - Returns: The episode banner URLs.
-	private func episodeArtURLStrings(forUserSlug userSlug: String) async -> [String] {
+	/// - Returns: The episode banners.
+	private func episodeBanners(forUserSlug userSlug: String) async -> [Media] {
 		let context = PersistenceController.shared.container.newBackgroundContext()
 		context.automaticallyMergesChangesFromParent = true
 
 		return await context.perform {
 			let request = LocalEpisodeSnapshot.fetchRequest()
-			request.predicate = NSPredicate(format: "userSlug == %@ AND bannerURL != nil", userSlug)
+			request.predicate = NSPredicate(format: "userSlug == %@", userSlug)
+			request.relationshipKeyPathsForPrefetching = ["media"]
 
-			return ((try? context.fetch(request)) ?? []).compactMap(\.bannerURL)
+			return ((try? context.fetch(request)) ?? []).compactMap { $0.banner?.media }
 		}
 	}
 	#endif
@@ -446,11 +446,32 @@ actor LibrarySyncEngine {
 	///
 	/// - Parameter userSlug: The user's account slug.
 	private func repairCursorsIfNeeded(forUserSlug userSlug: String) async {
-		guard await self.hasEntriesWithoutTrackable(forUserSlug: userSlug) else { return }
-
-		syncLogger.info("REPAIR entries are missing their trackable")
+		if await self.hasEntriesWithoutTrackable(forUserSlug: userSlug) {
+			syncLogger.info("REPAIR entries are missing their trackable")
+		} else if await self.hasTrackablesWithoutMedia() {
+			syncLogger.info("REPAIR trackables are missing their media")
+		} else {
+			return
+		}
 
 		await self.clearCursors(LibrarySyncStream.allCases.filter { $0.kind != nil }, forUserSlug: userSlug)
+	}
+
+	/// Whether the store holds trackables but none of their media.
+	///
+	/// - Returns: `true` when the media table is empty next to a filled catalog.
+	private func hasTrackablesWithoutMedia() async -> Bool {
+		let context = PersistenceController.shared.container.newBackgroundContext()
+
+		return await context.perform {
+			let trackableRequest = LocalTrackable.fetchRequest()
+			trackableRequest.fetchLimit = 1
+			let mediaRequest = LocalMedia.fetchRequest()
+			mediaRequest.predicate = NSPredicate(format: "trackable != nil")
+			mediaRequest.fetchLimit = 1
+
+			return ((try? context.count(for: trackableRequest)) ?? 0) > 0 && ((try? context.count(for: mediaRequest)) ?? 0) == 0
+		}
 	}
 
 	/// Whether an entry points at a trackable the store does not hold.

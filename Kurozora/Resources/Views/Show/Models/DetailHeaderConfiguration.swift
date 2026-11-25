@@ -127,12 +127,12 @@ struct DetailHeaderConfiguration {
 		self.statusName = trackable?.statusName
 		self.statusColorHex = AiringStatusStore.shared.colorHex(forStatusName: trackable?.statusName)
 		self.rank = trackable?.popularityRank?.intValue ?? 0
-		self.posterURLString = trackable?.posterURL ?? ""
-		self.poster = nil
-		self.banner = nil
-		self.posterBackgroundColorHex = trackable?.posterBackgroundColor
-		self.bannerURLString = trackable?.bannerURL ?? trackable?.posterURL ?? ""
-		self.bannerBackgroundColorHex = trackable?.bannerBackgroundColor ?? trackable?.posterBackgroundColor
+		self.posterURLString = trackable?.poster?.url ?? ""
+		self.poster = trackable?.poster?.media
+		self.banner = trackable?.banner?.media
+		self.posterBackgroundColorHex = trackable?.poster?.backgroundColor
+		self.bannerURLString = trackable?.banner?.url ?? trackable?.poster?.url ?? ""
+		self.bannerBackgroundColorHex = trackable?.banner?.backgroundColor ?? trackable?.poster?.backgroundColor
 		self.trailerURLString = nil
 		self.synopsis = nil
 	}

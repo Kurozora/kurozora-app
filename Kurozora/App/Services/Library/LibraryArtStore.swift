@@ -9,6 +9,7 @@
 import CryptoKit
 import Foundation
 import ImageIO
+import KurozoraKit
 import os.log
 import UIKit
 import UniformTypeIdentifiers
@@ -21,8 +22,11 @@ actor LibraryArtStore {
 	/// Returns the singleton `LibraryArtStore` instance.
 	static let shared = LibraryArtStore()
 
-	/// The longest edge stored art is downsampled to, in pixels.
-	private static let maxPixelSize: CGFloat = 800.0
+	/// The longest edge stored art keeps on iPhone, in pixels.
+	private static let phoneMaxPixelSize: CGFloat = 800.0
+
+	/// The longest edge stored art keeps on iPad and Mac, in pixels.
+	private static let largeScreenMaxPixelSize: CGFloat = 1280.0
 
 	/// The lossy compression quality of stored art.
 	private static let compressionQuality: CGFloat = 0.75
@@ -117,16 +121,22 @@ actor LibraryArtStore {
 	}
 
 	// MARK: - Prefetch
-	/// Downloads, downsamples, and stores every missing image among the given URLs.
+	/// Downloads, downsamples, and stores every missing image among the given media.
 	///
-	/// - Parameter urlStrings: The source URLs to prefetch. Already-stored URLs are skipped.
-	func prefetch(_ urlStrings: [String]) async {
+	/// - Parameters:
+	///    - media: The media to prefetch.
+	///    - collection: The collection the media belongs to.
+	func prefetch(_ media: [Media], in collection: MediaCollection) async {
 		guard await Self.isDownloadAllowed() else { return }
 
-		let missingURLStrings = Array(Set(urlStrings)).filter { urlString in
-			guard !urlString.isEmpty, !self.inFlightURLStrings.contains(urlString) else { return false }
-			return Self.storedFileURL(forURLString: urlString) == nil
+		let (pixelSize, maxPixelSize) = await MainActor.run { (Self.pixelSize(for: collection), Self.maxPixelSize) }
+		var downloadURLStrings: [String: String] = [:]
+
+		for item in media where !item.url.isEmpty && !self.inFlightURLStrings.contains(item.url) && Self.storedFileURL(forURLString: item.url) == nil {
+			downloadURLStrings[item.url] = item.urlString(fittingPixelWidth: pixelSize.width, pixelHeight: pixelSize.height, in: collection)
 		}
+
+		let missingURLStrings = Array(downloadURLStrings.keys)
 		guard !missingURLStrings.isEmpty else { return }
 
 		self.inFlightURLStrings.formUnion(missingURLStrings)
@@ -137,14 +147,16 @@ actor LibraryArtStore {
 
 			while nextIndex < min(self.downloadConcurrency, missingURLStrings.count) {
 				let urlString = missingURLStrings[nextIndex]
-				group.addTask { await Self.downloadAndStore(urlString) }
+				let downloadURLString = downloadURLStrings[urlString] ?? urlString
+				group.addTask { await Self.downloadAndStore(from: downloadURLString, as: urlString, maxPixelSize: maxPixelSize) }
 				nextIndex += 1
 			}
 
 			for await _ in group {
 				guard nextIndex < missingURLStrings.count else { continue }
 				let urlString = missingURLStrings[nextIndex]
-				group.addTask { await Self.downloadAndStore(urlString) }
+				let downloadURLString = downloadURLStrings[urlString] ?? urlString
+				group.addTask { await Self.downloadAndStore(from: downloadURLString, as: urlString, maxPixelSize: maxPixelSize) }
 				nextIndex += 1
 			}
 		}
@@ -198,15 +210,48 @@ actor LibraryArtStore {
 		}
 	}
 
-	private static func downloadAndStore(_ urlString: String) async {
-		guard let sourceURL = URL(string: urlString) else { return }
+	/// The longest edge stored art keeps on this device, in pixels.
+	@MainActor
+	private static var maxPixelSize: CGFloat {
+		return UIDevice.current.userInterfaceIdiom == .phone ? Self.phoneMaxPixelSize : Self.largeScreenMaxPixelSize
+	}
+
+	/// Returns the size in pixels the downloaded art of the given collection covers on this device.
+	///
+	/// - Parameter collection: The collection of the art.
+	///
+	/// - Returns: The size in pixels.
+	@MainActor
+	private static func pixelSize(for collection: MediaCollection) -> CGSize {
+		let isPhone = UIDevice.current.userInterfaceIdiom == .phone
+
+		switch collection {
+		case .banner:
+			return isPhone ? CGSize(width: 800.0, height: 450.0) : CGSize(width: 1280.0, height: 720.0)
+		default:
+			return isPhone ? CGSize(width: 300.0, height: 450.0) : CGSize(width: 480.0, height: 720.0)
+		}
+	}
+
+	/// Downloads the art from the given URL and stores it under its source URL.
+	///
+	/// - Parameters:
+	///    - downloadURLString: The URL to download the art from.
+	///    - urlString: The source URL the art is stored under.
+	///    - maxPixelSize: The longest edge the stored art keeps.
+	private static func downloadAndStore(from downloadURLString: String, as urlString: String, maxPixelSize: CGFloat) async {
+		guard let downloadURL = URL(string: downloadURLString) else { return }
 
 		do {
-			let (imageData, response) = try await URLSession.shared.data(from: sourceURL)
+			let (imageData, response) = try await URLSession.shared.data(from: downloadURL)
 			if let statusCode = (response as? HTTPURLResponse)?.statusCode, statusCode >= 400 {
+				if downloadURLString != urlString {
+					await Self.downloadAndStore(from: urlString, as: urlString, maxPixelSize: maxPixelSize)
+				}
+
 				return
 			}
-			guard let storableData = Self.storableArtData(from: imageData) else { return }
+			guard let storableData = Self.storableArtData(from: imageData, maxPixelSize: maxPixelSize) else { return }
 
 			let fileURL = try Self.fileURL(forURLString: urlString, creatingDirectory: true)
 			try storableData.write(to: fileURL, options: .atomic)
@@ -216,7 +261,7 @@ actor LibraryArtStore {
 	}
 
 	/// Returns the image data to store, keeping the original bytes when they're already small and within ``maxPixelSize``.
-	private static func storableArtData(from sourceData: Data) -> Data? {
+	private static func storableArtData(from sourceData: Data, maxPixelSize: CGFloat) -> Data? {
 		let sourceOptions = [kCGImageSourceShouldCache: false] as CFDictionary
 		guard let imageSource = CGImageSourceCreateWithData(sourceData as CFData, sourceOptions) else { return nil }
 
@@ -224,23 +269,23 @@ actor LibraryArtStore {
 			kCGImageSourceCreateThumbnailFromImageAlways: true,
 			kCGImageSourceCreateThumbnailWithTransform: true,
 			kCGImageSourceShouldCacheImmediately: true,
-			kCGImageSourceThumbnailMaxPixelSize: Self.maxPixelSize
+			kCGImageSourceThumbnailMaxPixelSize: maxPixelSize
 		] as CFDictionary
 		guard let downsampledImage = CGImageSourceCreateThumbnailAtIndex(imageSource, 0, thumbnailOptions) else { return nil }
 		guard let encodedData = Self.encodedArtData(from: downsampledImage) else { return nil }
 
-		if Self.isWithinMaxPixelSize(imageSource), sourceData.count < encodedData.count {
+		if Self.isWithinMaxPixelSize(imageSource, maxPixelSize: maxPixelSize), sourceData.count < encodedData.count {
 			return sourceData
 		}
 		return encodedData
 	}
 
 	/// Returns whether the image source's longest edge is already within ``maxPixelSize``.
-	private static func isWithinMaxPixelSize(_ imageSource: CGImageSource) -> Bool {
+	private static func isWithinMaxPixelSize(_ imageSource: CGImageSource, maxPixelSize: CGFloat) -> Bool {
 		guard let properties = CGImageSourceCopyPropertiesAtIndex(imageSource, 0, nil) as? [CFString: Any],
 		      let pixelWidth = properties[kCGImagePropertyPixelWidth] as? CGFloat,
 		      let pixelHeight = properties[kCGImagePropertyPixelHeight] as? CGFloat else { return false }
-		return max(pixelWidth, pixelHeight) <= Self.maxPixelSize
+		return max(pixelWidth, pixelHeight) <= maxPixelSize
 	}
 
 	/// Returns the image encoded as HEIC, falling back to JPEG when HEIC encoding is unavailable.

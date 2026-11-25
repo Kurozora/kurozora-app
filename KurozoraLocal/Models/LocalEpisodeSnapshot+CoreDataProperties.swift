@@ -34,6 +34,6 @@ nonisolated extension LocalEpisodeSnapshot {
 	/// The moment the episode airs.
 	@NSManaged var startedAt: Date?
 
-	/// The URL of the episode's banner.
-	@NSManaged var bannerURL: String?
+	/// The episode's banner.
+	@NSManaged var media: NSSet?
 }

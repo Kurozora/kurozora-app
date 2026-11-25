@@ -11,6 +11,12 @@ import KurozoraKit
 
 @objc(LocalEpisodeSnapshot)
 class LocalEpisodeSnapshot: NSManagedObject {
+	// MARK: - Properties
+	/// The episode's banner.
+	var banner: LocalMedia? {
+		return LocalMedia.first(in: .banner, of: self.media)
+	}
+
 	// MARK: - Functions
 	/// Replaces the account's stored episodes with the given window.
 	///
@@ -35,7 +41,7 @@ class LocalEpisodeSnapshot: NSManagedObject {
 			snapshot.numberTotal = Int64(row.numberTotal)
 			snapshot.seasonNumber = Int64(row.seasonNumber)
 			snapshot.startedAt = row.startedAt.map { Date(timeIntervalSince1970: TimeInterval($0)) }
-			snapshot.bannerURL = row.bannerURL
+			LocalMedia.upsert(row.banner, in: .banner, replacing: snapshot.banner, in: context)?.episode = snapshot
 		}
 	}
 

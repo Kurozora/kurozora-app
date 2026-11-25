@@ -456,10 +456,7 @@ final class LibraryStore {
 		trackable.title = seed.title
 		trackable.sortTitle = seed.sortTitle
 		trackable.tagline = seed.tagline
-		trackable.posterURL = seed.posterURL
-		trackable.posterBackgroundColor = seed.posterBackgroundColor
-		trackable.bannerURL = seed.bannerURL
-		trackable.bannerBackgroundColor = seed.bannerBackgroundColor
+		trackable.updateMedia(poster: seed.poster, banner: seed.banner)
 		trackable.genresLocalized = seed.genresLocalized
 		trackable.statusName = seed.statusName
 		trackable.airingDate = seed.airingDate

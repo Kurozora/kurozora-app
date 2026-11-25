@@ -55,8 +55,8 @@ struct LibraryItem: Hashable, Identifiable, Sendable {
 		self.id = entry.trackableID
 		self.kind = entry.kind
 		self.title = trackable?.title ?? ""
-		self.posterURL = trackable?.posterURL
-		self.posterBackgroundColor = trackable?.posterBackgroundColor
+		self.posterURL = trackable?.poster?.url
+		self.posterBackgroundColor = trackable?.poster?.backgroundColor
 		self.mediaTypeName = trackable?.mediaTypeName
 		self.statusName = trackable?.statusName
 		self.airingDate = entry.nextAiringDate

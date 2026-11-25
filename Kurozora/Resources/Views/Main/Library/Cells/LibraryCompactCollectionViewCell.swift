@@ -32,7 +32,7 @@ class LibraryCompactCollectionViewCell: LibraryBaseCollectionViewCell {
 	func configure(using entry: LocalLibraryEntry, showSelectionIcon: Bool, titleVisibility: LibraryCompactTitleVisibility) {
 		super.configure(using: entry, showSelectionIcon: showSelectionIcon)
 
-		let hasRealPoster = !(entry.trackable?.posterURL?.isEmpty ?? true)
+		let hasRealPoster = !(entry.trackable?.poster?.url.isEmpty ?? true)
 		self.applyTitleVisibility(titleVisibility, hasRealPoster: hasRealPoster, title: entry.trackable?.title)
 	}
 

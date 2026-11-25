@@ -68,7 +68,7 @@ extension LocalLibraryEntry {
 		} else if let title = trackable?.title {
 			attributeSet.keywords = [title]
 		}
-		if let urlString = trackable?.posterURL {
+		if let urlString = trackable?.poster?.url {
 			attributeSet.thumbnailURL = LibraryArtStore.storedFileURL(forURLString: urlString) ?? URL(string: urlString)
 		}
 		if let score = trackable?.publicRating {

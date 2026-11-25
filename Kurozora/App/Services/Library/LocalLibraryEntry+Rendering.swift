@@ -61,13 +61,15 @@ extension LocalLibraryEntry {
 		guard let imageView = imageView else { return }
 		imageView.image = nil
 
-		if let backgroundColor = self.trackable?.posterBackgroundColor {
+		let poster = self.trackable?.poster
+
+		if let backgroundColor = poster?.backgroundColor {
 			imageView.backgroundColor = UIColor(hexString: backgroundColor)
 		} else {
 			imageView.theme_backgroundColor = KThemePicker.tableViewCellBackgroundColor.rawValue
 		}
 
-		imageView.setLibraryImage(with: self.trackable?.posterURL ?? "", placeholder: self.posterPlaceholder)
+		imageView.setLibraryImage(with: poster?.url ?? "", media: poster?.media, in: .poster, placeholder: self.posterPlaceholder)
 	}
 
 	/// Sets the banner image on the given image view, falling back to the poster when no banner exists.
@@ -77,13 +79,20 @@ extension LocalLibraryEntry {
 		guard let imageView = imageView else { return }
 		imageView.image = nil
 
-		if let backgroundColor = self.trackable?.bannerBackgroundColor ?? self.trackable?.posterBackgroundColor {
+		let banner = self.trackable?.banner
+		let poster = self.trackable?.poster
+
+		if let backgroundColor = banner?.backgroundColor ?? poster?.backgroundColor {
 			imageView.backgroundColor = UIColor(hexString: backgroundColor)
 		} else {
 			imageView.theme_backgroundColor = KThemePicker.tableViewCellBackgroundColor.rawValue
 		}
 
-		imageView.setLibraryImage(with: self.trackable?.bannerURL ?? self.trackable?.posterURL ?? "", placeholder: self.bannerPlaceholder)
+		if let banner {
+			imageView.setLibraryImage(with: banner.url, media: banner.media, in: .banner, placeholder: self.bannerPlaceholder)
+		} else {
+			imageView.setLibraryImage(with: poster?.url ?? "", media: poster?.media, in: .poster, placeholder: self.bannerPlaceholder)
+		}
 	}
 
 	// MARK: - Helpers

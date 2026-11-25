@@ -18,9 +18,19 @@ class LocalTrackable: NSManagedObject {
 		set { self.kindRaw = Int64(newValue.rawValue) }
 	}
 
+	/// The trackable's poster.
+	var poster: LocalMedia? {
+		return LocalMedia.first(in: .poster, of: self.media)
+	}
+
+	/// The trackable's banner.
+	var banner: LocalMedia? {
+		return LocalMedia.first(in: .banner, of: self.media)
+	}
+
 	/// The source URLs of the trackable's stored art.
 	var artURLStrings: [String] {
-		return [self.posterURL, self.bannerURL].compactMap(\.self)
+		return [self.poster?.url, self.banner?.url].compactMap(\.self)
 	}
 
 	/// The next airing inferred from the last known airing and the episode count.
@@ -82,10 +92,7 @@ class LocalTrackable: NSManagedObject {
 		trackable.title = row.title
 		trackable.sortTitle = Self.normalizedSortKey(row.sortTitle ?? row.title)
 		trackable.tagline = row.tagline
-		trackable.posterURL = row.posterURL
-		trackable.posterBackgroundColor = row.posterBackgroundColor
-		trackable.bannerURL = row.bannerURL
-		trackable.bannerBackgroundColor = row.bannerBackgroundColor
+		trackable.updateMedia(poster: row.poster, banner: row.banner)
 		trackable.genresLocalized = row.genresLocalized
 		trackable.studioName = row.studioName
 		trackable.mediaTypeID = row.mediaTypeID.map { NSNumber(value: $0) }
@@ -110,6 +117,18 @@ class LocalTrackable: NSManagedObject {
 		trackable.lastAired = row.lastAired.map { Date(timeIntervalSince1970: TimeInterval($0)) }
 
 		return trackable
+	}
+
+	/// Stores the given poster and banner as the trackable's media.
+	///
+	/// - Parameters:
+	///    - poster: The trackable's poster.
+	///    - banner: The trackable's banner.
+	func updateMedia(poster: Media?, banner: Media?) {
+		guard let context = self.managedObjectContext else { return }
+
+		LocalMedia.upsert(poster, in: .poster, replacing: self.poster, in: context)?.trackable = self
+		LocalMedia.upsert(banner, in: .banner, replacing: self.banner, in: context)?.trackable = self
 	}
 
 	/// Returns the trackable matching the given identity.

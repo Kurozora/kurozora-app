@@ -153,12 +153,12 @@ class LocalLibraryEntry: NSManagedObject {
 	///
 	/// - Returns: `true` when a live entry references the URL.
 	private static func isArtReferenced(_ urlString: String, in context: NSManagedObjectContext) -> Bool {
-		let request = LocalTrackable.fetchRequest()
-		request.predicate = NSPredicate(format: "posterURL == %@ OR bannerURL == %@", urlString, urlString)
+		let request = LocalMedia.fetchRequest()
+		request.predicate = NSPredicate(format: "url == %@ AND trackable != nil", urlString)
 		let matches = (try? context.fetch(request)) ?? []
 
-		return matches.contains { trackable in
-			guard !trackable.isDeleted else { return false }
+		return matches.contains { media in
+			guard let trackable = media.trackable, !media.isDeleted, !trackable.isDeleted else { return false }
 			let entries = (trackable.entries as? Set<LocalLibraryEntry>) ?? []
 
 			return entries.contains { !$0.isDeleted }

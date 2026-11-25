@@ -31,18 +31,6 @@ nonisolated extension LocalTrackable {
 	/// The trackable's tagline.
 	@NSManaged var tagline: String?
 
-	/// The source URL of the trackable's poster.
-	@NSManaged var posterURL: String?
-
-	/// The color behind the trackable's poster.
-	@NSManaged var posterBackgroundColor: String?
-
-	/// The source URL of the trackable's banner.
-	@NSManaged var bannerURL: String?
-
-	/// The color behind the trackable's banner.
-	@NSManaged var bannerBackgroundColor: String?
-
 	/// The trackable's genres in the user's language.
 	@NSManaged var genresLocalized: String?
 
@@ -111,4 +99,7 @@ nonisolated extension LocalTrackable {
 
 	/// The library entries pointing at the trackable.
 	@NSManaged var entries: NSSet?
+
+	/// The trackable's poster and banner.
+	@NSManaged var media: NSSet?
 }

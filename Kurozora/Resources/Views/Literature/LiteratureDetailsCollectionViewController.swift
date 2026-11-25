@@ -111,10 +111,10 @@ class LiteratureDetailsCollectionViewController: DetailsCollectionViewController
 		let title = libraryEntry.trackable?.title
 		var items: [MediaItem] = []
 
-		if let posterURL = URL(string: libraryEntry.trackable?.posterURL ?? "") {
+		if let posterURL = URL(string: libraryEntry.trackable?.poster?.url ?? "") {
 			items.append(MediaItem(url: posterURL, type: .image, title: title, description: nil, author: nil, provider: nil, embedHTML: nil, extraInfo: nil))
 		}
-		if let bannerURL = URL(string: libraryEntry.trackable?.bannerURL ?? "") {
+		if let bannerURL = URL(string: libraryEntry.trackable?.banner?.url ?? "") {
 			items.append(MediaItem(url: bannerURL, type: .image, title: title, description: nil, author: nil, provider: nil, embedHTML: nil, extraInfo: nil))
 		}
 

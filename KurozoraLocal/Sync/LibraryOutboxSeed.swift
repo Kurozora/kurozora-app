@@ -14,10 +14,8 @@ nonisolated struct LibraryOutboxSeed: Codable, Sendable {
 	var title: String?
 	var sortTitle: String?
 	var tagline: String?
-	var posterURL: String?
-	var posterBackgroundColor: String?
-	var bannerURL: String?
-	var bannerBackgroundColor: String?
+	var poster: Media?
+	var banner: Media?
 	var genresLocalized: String?
 	var statusName: String?
 	var airingDate: Date?
@@ -38,10 +36,8 @@ extension LibraryOutboxSeed {
 			title: show.attributes.title,
 			sortTitle: LocalLibraryEntry.normalizedSortKey(show.attributes.title),
 			tagline: show.attributes.tagline,
-			posterURL: show.attributes.poster?.url,
-			posterBackgroundColor: show.attributes.poster?.backgroundColor,
-			bannerURL: show.attributes.banner?.url,
-			bannerBackgroundColor: show.attributes.banner?.backgroundColor,
+			poster: show.attributes.poster,
+			banner: show.attributes.banner,
 			genresLocalized: show.attributes.genres?.joined(separator: ", "),
 			statusName: show.attributes.status.name,
 			airingDate: show.attributes.nextBroadcastAt,
@@ -64,10 +60,8 @@ extension LibraryOutboxSeed {
 			title: literature.attributes.title,
 			sortTitle: LocalLibraryEntry.normalizedSortKey(literature.attributes.title),
 			tagline: literature.attributes.tagline,
-			posterURL: literature.attributes.poster?.url,
-			posterBackgroundColor: literature.attributes.poster?.backgroundColor,
-			bannerURL: literature.attributes.banner?.url,
-			bannerBackgroundColor: literature.attributes.banner?.backgroundColor,
+			poster: literature.attributes.poster,
+			banner: literature.attributes.banner,
 			genresLocalized: literature.attributes.genres?.joined(separator: ", "),
 			statusName: literature.attributes.status.name,
 			airingDate: literature.attributes.nextPublicationAt,
