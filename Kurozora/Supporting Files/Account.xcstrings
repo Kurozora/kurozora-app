@@ -30224,6 +30224,30 @@
         }
       }
     },
+    "onboarding.siwaEmailChoiceMessage" : {
+      "comment" : "The message asking which email address to keep when linking Sign in with Apple.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Your Apple Account shares a different email address than your Kurozora account. Which one do you want to keep?"
+          }
+        }
+      }
+    },
+    "onboarding.siwaEmailChoiceTitle" : {
+      "comment" : "The title asking which email address to keep when linking Sign in with Apple.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Choose an Email Address"
+          }
+        }
+      }
+    },
     "onboarding.siwaHeadline" : {
       "comment" : "The headline string for Sign in with Apple.",
       "extractionState" : "extracted_with_value",

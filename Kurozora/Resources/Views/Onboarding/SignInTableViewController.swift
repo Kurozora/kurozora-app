@@ -15,6 +15,9 @@ class SignInTableViewController: AccountOnboardingTableViewController {
 	var onSignIn: (() -> Void)?
 	var onDismiss: (() -> Void)?
 
+	/// A Boolean value indicating whether a Sign in with Apple request is in progress.
+	private var isSigningInWithApple = false
+
 	// MARK: - View
 	override func viewDidLoad() {
 		super.viewDidLoad()
@@ -147,6 +150,8 @@ extension SignInTableViewController: ASAuthorizationControllerDelegate {
 	func authorizationController(controller: ASAuthorizationController, didCompleteWithAuthorization authorization: ASAuthorization) {
 		switch authorization.credential {
 		case let appleIDCredential as ASAuthorizationAppleIDCredential:
+			guard !self.isSigningInWithApple else { return }
+
 			print("----------- Started authorizationController() -----------")
 			print("User ID - \(appleIDCredential.user)")
 			print("User Name - \(appleIDCredential.fullName?.description ?? "N/A")")
@@ -162,7 +167,11 @@ extension SignInTableViewController: ASAuthorizationControllerDelegate {
 			guard let identityTokenString = String(data: identityTokenData, encoding: .utf8) else { return }
 			print("Identity Token \(identityTokenString)")
 
+			self.isSigningInWithApple = true
+
 			Task {
+				defer { self.isSigningInWithApple = false }
+
 				do {
 					let oAuthResponse = try await KService.signIn(withAppleIDToken: identityTokenString).response()
 

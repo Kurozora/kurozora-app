@@ -220,6 +220,38 @@ extension L10n {
 			}
 		}
 
+		/// The title asking which email address to keep when linking Sign in with Apple.
+		///
+		/// - Tag: L10n-siwaEmailChoiceTitle
+		static var siwaEmailChoiceTitle: String {
+			L10n.resolve {
+				String(
+					localized: "onboarding.siwaEmailChoiceTitle",
+					defaultValue: "Choose an Email Address",
+					table: "Account",
+					bundle: LanguageManager.shared.bundle,
+					locale: LanguageManager.shared.locale,
+					comment: "The title asking which email address to keep when linking Sign in with Apple."
+				)
+			}
+		}
+
+		/// The message asking which email address to keep when linking Sign in with Apple.
+		///
+		/// - Tag: L10n-siwaEmailChoiceMessage
+		static var siwaEmailChoiceMessage: String {
+			L10n.resolve {
+				String(
+					localized: "onboarding.siwaEmailChoiceMessage",
+					defaultValue: "Your Apple Account shares a different email address than your Kurozora account. Which one do you want to keep?",
+					table: "Account",
+					bundle: LanguageManager.shared.bundle,
+					locale: LanguageManager.shared.locale,
+					comment: "The message asking which email address to keep when linking Sign in with Apple."
+				)
+			}
+		}
+
 		/// The headline string for resetting password.
 		///
 		/// - Tag: L10n-forgotPasswordHeadline
