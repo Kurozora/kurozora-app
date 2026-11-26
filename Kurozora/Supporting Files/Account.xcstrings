@@ -12536,6 +12536,12 @@
         }
       }
     },
+    "Are you sure you want to delete your account? Once your account is deleted, all of its resources and data will be permanently deleted. Sign in with Apple to confirm." : {
+      "comment" : "The confirmation message shown before permanently deleting an account that confirms with Apple."
+    },
+    "Are you sure you want to delete your account? Once your account is deleted, all of its resources and data will be permanently deleted. Use your passkey to confirm." : {
+      "comment" : "The confirmation message shown before permanently deleting an account with a passkey."
+    },
     "Authentication could not continue because the user has been locked out of biometric authentication, due to failing authentication too many times." : {
       "comment" : "The error shown when the user is locked out of biometric authentication.",
       "localizations" : {
@@ -33848,6 +33854,12 @@
         }
       }
     },
+    "Once your library is deleted, all of its resources and data will be permanently deleted. This includes ratings, favorites, reminders, and watched episodes. Sign in with Apple to confirm." : {
+      "comment" : "The confirmation message shown before deleting a library of an account that confirms with Apple."
+    },
+    "Once your library is deleted, all of its resources and data will be permanently deleted. This includes ratings, favorites, reminders, and watched episodes. Use your passkey to confirm." : {
+      "comment" : "The confirmation message shown before deleting a library with a passkey."
+    },
     "Open in Settings app" : {
       "comment" : "The string for the phrase 'Open in Settings app'.",
       "localizations" : {
@@ -41593,6 +41605,12 @@
         }
       }
     },
+    "Sign in with Apple to sign out all of your other sessions across all of your devices." : {
+      "comment" : "The message asking to confirm with Apple before signing out every other session."
+    },
+    "Sign in with Apple to sign out the selected sessions." : {
+      "comment" : "The message asking to confirm with Apple before signing out the selected sessions."
+    },
     "Sign Out All Other Sessions" : {
       "comment" : "The title of the action that signs out every other session.",
       "localizations" : {
@@ -47884,6 +47902,12 @@
         }
       }
     },
+    "Use Passkey" : {
+      "comment" : "The title of the action that confirms with a passkey."
+    },
+    "Use Password" : {
+      "comment" : "The title of the action that confirms with a password."
+    },
     "Use the button above to unlock Kurozora or if you're snooping around someone else's device then exit the app 😤" : {
       "comment" : "The subtext on the unlock screen on iOS.",
       "localizations" : {
@@ -48349,6 +48373,12 @@
           }
         }
       }
+    },
+    "Use your passkey to sign out all of your other sessions across all of your devices." : {
+      "comment" : "The message asking to confirm with a passkey before signing out every other session."
+    },
+    "Use your passkey to sign out the selected sessions." : {
+      "comment" : "The message asking to confirm with a passkey before signing out the selected sessions."
     },
     "Username" : {
       "comment" : "The section label above the username field on the edit profile screen.",
@@ -50686,6 +50716,9 @@
           }
         }
       }
+    },
+    "Your passkey can't be used right now. Choose another way to confirm it's you." : {
+      "comment" : "The error shown when the passkey options can't be used."
     },
     "Your super secret password 👀" : {
       "comment" : "The password field placeholder during sign-in.",

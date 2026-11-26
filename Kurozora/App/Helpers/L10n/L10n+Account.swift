@@ -1842,6 +1842,62 @@ extension L10n {
 			)
 		}
 	}
+	/// The message asking to confirm with Apple before signing out the selected sessions.
+	///
+	/// - Tag: L10n-signOutSessionsAppleConfirmation
+	static var signOutSessionsAppleConfirmation: String {
+		L10n.resolve {
+			String(
+				localized: "Sign in with Apple to sign out the selected sessions.",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The message asking to confirm with Apple before signing out the selected sessions."
+			)
+		}
+	}
+	/// The message asking to confirm with Apple before signing out every other session.
+	///
+	/// - Tag: L10n-signOutAllOtherSessionsAppleConfirmation
+	static var signOutAllOtherSessionsAppleConfirmation: String {
+		L10n.resolve {
+			String(
+				localized: "Sign in with Apple to sign out all of your other sessions across all of your devices.",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The message asking to confirm with Apple before signing out every other session."
+			)
+		}
+	}
+	/// The message asking to confirm with a passkey before signing out the selected sessions.
+	///
+	/// - Tag: L10n-signOutSessionsPasskeyConfirmation
+	static var signOutSessionsPasskeyConfirmation: String {
+		L10n.resolve {
+			String(
+				localized: "Use your passkey to sign out the selected sessions.",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The message asking to confirm with a passkey before signing out the selected sessions."
+			)
+		}
+	}
+	/// The message asking to confirm with a passkey before signing out every other session.
+	///
+	/// - Tag: L10n-signOutAllOtherSessionsPasskeyConfirmation
+	static var signOutAllOtherSessionsPasskeyConfirmation: String {
+		L10n.resolve {
+			String(
+				localized: "Use your passkey to sign out all of your other sessions across all of your devices.",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The message asking to confirm with a passkey before signing out every other session."
+			)
+		}
+	}
 	/// The error title shown when sessions can't be signed out.
 	///
 	/// - Tag: L10n-couldNotSignOutSessions
@@ -2701,6 +2757,104 @@ extension L10n {
 				bundle: LanguageManager.shared.bundle,
 				locale: LanguageManager.shared.locale,
 				comment: "The confirmation message shown before permanently deleting an account."
+			)
+		}
+	}
+	/// The confirmation message shown before permanently deleting an account that confirms with Apple.
+	///
+	/// - Tag: L10n-deleteAccountAppleConfirmation
+	static var deleteAccountAppleConfirmation: String {
+		L10n.resolve {
+			String(
+				localized: "Are you sure you want to delete your account? Once your account is deleted, all of its resources and data will be permanently deleted. Sign in with Apple to confirm.",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The confirmation message shown before permanently deleting an account that confirms with Apple."
+			)
+		}
+	}
+	/// The confirmation message shown before deleting a library of an account that confirms with Apple.
+	///
+	/// - Tag: L10n-libraryDeleteAppleConfirmation
+	static var libraryDeleteAppleConfirmation: String {
+		L10n.resolve {
+			String(
+				localized: "Once your library is deleted, all of its resources and data will be permanently deleted. This includes ratings, favorites, reminders, and watched episodes. Sign in with Apple to confirm.",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The confirmation message shown before deleting a library of an account that confirms with Apple."
+			)
+		}
+	}
+	/// The confirmation message shown before permanently deleting an account with a passkey.
+	///
+	/// - Tag: L10n-deleteAccountPasskeyConfirmation
+	static var deleteAccountPasskeyConfirmation: String {
+		L10n.resolve {
+			String(
+				localized: "Are you sure you want to delete your account? Once your account is deleted, all of its resources and data will be permanently deleted. Use your passkey to confirm.",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The confirmation message shown before permanently deleting an account with a passkey."
+			)
+		}
+	}
+	/// The confirmation message shown before deleting a library with a passkey.
+	///
+	/// - Tag: L10n-libraryDeletePasskeyConfirmation
+	static var libraryDeletePasskeyConfirmation: String {
+		L10n.resolve {
+			String(
+				localized: "Once your library is deleted, all of its resources and data will be permanently deleted. This includes ratings, favorites, reminders, and watched episodes. Use your passkey to confirm.",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The confirmation message shown before deleting a library with a passkey."
+			)
+		}
+	}
+	/// The title of the action that confirms with a passkey.
+	///
+	/// - Tag: L10n-usePasskey
+	static var usePasskey: String {
+		L10n.resolve {
+			String(
+				localized: "Use Passkey",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title of the action that confirms with a passkey."
+			)
+		}
+	}
+	/// The title of the action that confirms with a password.
+	///
+	/// - Tag: L10n-usePassword
+	static var usePassword: String {
+		L10n.resolve {
+			String(
+				localized: "Use Password",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title of the action that confirms with a password."
+			)
+		}
+	}
+	/// The error shown when the passkey options can't be used.
+	///
+	/// - Tag: L10n-passkeyUnavailable
+	static var passkeyUnavailable: String {
+		L10n.resolve {
+			String(
+				localized: "Your passkey can't be used right now. Choose another way to confirm it's you.",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The error shown when the passkey options can't be used."
 			)
 		}
 	}

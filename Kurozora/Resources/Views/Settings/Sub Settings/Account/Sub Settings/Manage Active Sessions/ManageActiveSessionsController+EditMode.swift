@@ -207,54 +207,48 @@ extension ManageActiveSessionsController {
 		}
 	}
 
-	/// Asks for the password before signing out the selected sessions.
+	/// Asks the user to confirm it's them before signing out the selected sessions.
 	///
 	/// - Parameter selectedSessions: The sessions currently selected.
 	private func confirmBatchSignOut(selectedSessions: [ItemKind]) {
 		guard !selectedSessions.isEmpty else { return }
 
-		self.presentPasswordAlert(title: L10n.signOut, message: L10n.signOutSessionsConfirmation) { [weak self] password in
-			self?.performBatchSignOut(selectedSessions: selectedSessions, password: password)
+		Task { [weak self] in
+			guard let self = self else { return }
+			guard let identityConfirmation = await self.confirmIdentity(
+				title: L10n.signOut,
+				message: L10n.signOutSessionsConfirmation,
+				appleMessage: L10n.signOutSessionsAppleConfirmation,
+				passkeyMessage: L10n.signOutSessionsPasskeyConfirmation,
+				actionTitle: L10n.signOut
+			) else { return }
+
+			self.performBatchSignOut(selectedSessions: selectedSessions, identityConfirmation: identityConfirmation)
 		}
 	}
 
-	/// Asks for the password before signing out every other session.
+	/// Asks the user to confirm it's them before signing out every other session.
 	func confirmSignOutAllOtherSessions() {
-		self.presentPasswordAlert(title: L10n.signOutAllOtherSessions, message: L10n.signOutAllOtherSessionsConfirmation) { [weak self] password in
-			self?.performSignOutAllOtherSessions(password: password)
+		Task { [weak self] in
+			guard let self = self else { return }
+			guard let identityConfirmation = await self.confirmIdentity(
+				title: L10n.signOutAllOtherSessions,
+				message: L10n.signOutAllOtherSessionsConfirmation,
+				appleMessage: L10n.signOutAllOtherSessionsAppleConfirmation,
+				passkeyMessage: L10n.signOutAllOtherSessionsPasskeyConfirmation,
+				actionTitle: L10n.signOut
+			) else { return }
+
+			self.performSignOutAllOtherSessions(identityConfirmation: identityConfirmation)
 		}
-	}
-
-	/// Presents an alert that collects the account password before a destructive sign-out.
-	///
-	/// - Parameters:
-	///    - title: The alert's title.
-	///    - message: The alert's message.
-	///    - handler: A closure called with the entered password when the user confirms.
-	private func presentPasswordAlert(title: String, message: String, handler: @escaping (String) -> Void) {
-		let alertController = UIAlertController(title: title, message: message, preferredStyle: .alert)
-
-		alertController.addTextField { textField in
-			textField.placeholder = L10n.password
-			textField.isSecureTextEntry = true
-			textField.textContentType = .password
-		}
-
-		let confirmAction = UIAlertAction(title: L10n.signOut, style: .destructive) { _ in
-			handler(alertController.textFields?.first?.text ?? "")
-		}
-		alertController.addAction(confirmAction)
-		alertController.addAction(UIAlertAction(title: L10n.cancel, style: .cancel))
-
-		self.present(alertController, animated: true)
 	}
 
 	/// Signs out the selected sessions and exits edit mode on success.
 	///
 	/// - Parameters:
 	///    - selectedSessions: The sessions currently selected.
-	///    - password: The account password confirming the action.
-	private func performBatchSignOut(selectedSessions: [ItemKind], password: String) {
+	///    - identityConfirmation: The credential confirming the action.
+	private func performBatchSignOut(selectedSessions: [ItemKind], identityConfirmation: IdentityConfirmation) {
 		var accessTokens: [AccessToken] = []
 		var sessionIdentities: [SessionIdentity] = []
 
@@ -272,13 +266,23 @@ extension ManageActiveSessionsController {
 
 			do {
 				if !accessTokens.isEmpty {
-					_ = try await KService.deleteAccessTokens(accessTokens, password: password).response()
+					let request = switch identityConfirmation {
+					case .password(let password): KService.deleteAccessTokens(accessTokens, password: password)
+					case .appleIDToken(let appleIDToken): KService.deleteAccessTokens(accessTokens, withAppleIDToken: appleIDToken)
+					case .passkey(let passkey): KService.deleteAccessTokens(accessTokens, withPasskey: passkey)
+					}
+					_ = try await request.response()
 					let signedOutIDs = Set(accessTokens.map { $0.id })
 					self.appSessions.removeAll { signedOutIDs.contains($0.id) }
 				}
 
 				if !sessionIdentities.isEmpty {
-					_ = try await KService.deleteSessions(sessionIdentities, password: password).response()
+					let request = switch identityConfirmation {
+					case .password(let password): KService.deleteSessions(sessionIdentities, password: password)
+					case .appleIDToken(let appleIDToken): KService.deleteSessions(sessionIdentities, withAppleIDToken: appleIDToken)
+					case .passkey(let passkey): KService.deleteSessions(sessionIdentities, withPasskey: passkey)
+					}
+					_ = try await request.response()
 					let signedOutIDs = Set(sessionIdentities.map { $0.id })
 					self.webSessions.removeAll { signedOutIDs.contains($0.id) }
 				}
@@ -296,14 +300,23 @@ extension ManageActiveSessionsController {
 
 	/// Signs out every session except the current device.
 	///
-	/// - Parameter password: The account password confirming the action.
-	private func performSignOutAllOtherSessions(password: String) {
+	/// - Parameter identityConfirmation: The credential confirming the action.
+	private func performSignOutAllOtherSessions(identityConfirmation: IdentityConfirmation) {
 		Task { [weak self] in
 			guard let self = self else { return }
 
 			do {
-				_ = try await KService.deleteAllAccessTokens(password: password).response()
-				_ = try await KService.deleteAllSessions(password: password).response()
+				switch identityConfirmation {
+				case .password(let password):
+					_ = try await KService.deleteAllAccessTokens(password: password).response()
+					_ = try await KService.deleteAllSessions(password: password).response()
+				case .appleIDToken(let appleIDToken):
+					_ = try await KService.deleteAllAccessTokens(withAppleIDToken: appleIDToken).response()
+					_ = try await KService.deleteAllSessions(withAppleIDToken: appleIDToken).response()
+				case .passkey(let passkey):
+					_ = try await KService.deleteAllAccessTokens(withPasskey: passkey).response()
+					_ = try await KService.deleteAllSessions(withPasskey: passkey).response()
+				}
 
 				let currentAccessTokenID = self.currentAccessToken?.id
 				self.appSessions.removeAll { $0.id != currentAccessTokenID }

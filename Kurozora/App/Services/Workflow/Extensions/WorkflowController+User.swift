@@ -240,15 +240,20 @@ extension WorkflowController {
 	/// Deletes the user's account.
 	///
 	/// - Parameters:
-	///    - password: The password of the user.
+	///    - identityConfirmation: The credential confirming the deletion.
 	///
 	/// - Returns: a boolean indicating whether the deletion is successful.
-	func deleteUser(password: String) async -> Bool {
+	func deleteUser(identityConfirmation: IdentityConfirmation) async -> Bool {
 		guard User.isSignedIn else { return false }
 		let slug = User.current?.attributes.slug ?? UserSettings.selectedAccount
 
 		do {
-			_ = try await KService.deleteAccount(password: password).response()
+			let request = switch identityConfirmation {
+			case .password(let password): KService.deleteAccount(password: password)
+			case .appleIDToken(let appleIDToken): KService.deleteAccount(withAppleIDToken: appleIDToken)
+			case .passkey(let passkey): KService.deleteAccount(withPasskey: passkey)
+			}
+			_ = try await request.response()
 			AccountManager.shared.remove(slug: slug)
 			UserProfileCache.remove(forSlug: slug)
 			LibraryStore.shared.clear(forUserSlug: slug)

@@ -67,36 +67,33 @@ class LibraryDeleteTableViewController: ServiceTableViewController {
 	@IBAction func rightNavigationBarButtonPressed(sender: AnyObject) {
 		guard let selectedLibraryKind = self.selectedLibraryKind else { return }
 
-		let alertController = self.presentAlertController(
-			title: L10n.libraryDeleteHeadline,
-			message: L10n.libraryDeleteFooter,
-			defaultActionButtonTitle: L10n.cancel
-		)
-
-		alertController.addTextField { textField in
-			textField.textType = .password
-			textField.placeholder = L10n.password
-		}
-
-		alertController.addAction(UIAlertAction(title: L10n.deletePermanently, style: .destructive) { [weak self] _ in
+		Task { [weak self] in
 			guard let self = self else { return }
-			guard let passwordTextField = alertController.textFields?.first else { return }
-			guard let password = passwordTextField.text else { return }
+			guard let identityConfirmation = await self.confirmIdentity(
+				title: L10n.libraryDeleteHeadline,
+				message: L10n.libraryDeleteFooter,
+				appleMessage: L10n.libraryDeleteAppleConfirmation,
+				passkeyMessage: L10n.libraryDeletePasskeyConfirmation,
+				actionTitle: L10n.deletePermanently
+			) else { return }
 
 			self.rightNavigationBarButton.isEnabled = false
 
-			Task {
-				do {
-					_ = try await KService.clearLibrary(selectedLibraryKind, password: password).response()
-				} catch let error as APIError {
-					self.presentAlertController(title: L10n.cantDeleteLibrary, message: error.message)
-					self.rightNavigationBarButton.isEnabled = false
-					print("----- Library delete failed", error.message)
-				} catch {
-					print("----- Library delete failed", error.localizedDescription)
+			do {
+				let request = switch identityConfirmation {
+				case .password(let password): KService.clearLibrary(selectedLibraryKind, password: password)
+				case .appleIDToken(let appleIDToken): KService.clearLibrary(selectedLibraryKind, withAppleIDToken: appleIDToken)
+				case .passkey(let passkey): KService.clearLibrary(selectedLibraryKind, withPasskey: passkey)
 				}
+				_ = try await request.response()
+			} catch let error as APIError {
+				self.presentAlertController(title: L10n.cantDeleteLibrary, message: error.message)
+				self.rightNavigationBarButton.isEnabled = true
+				print("----- Library delete failed", error.message)
+			} catch {
+				print("----- Library delete failed", error.localizedDescription)
 			}
-		})
+		}
 	}
 }
 

@@ -415,22 +415,20 @@ extension AccountTableViewController {
 				}
 			})
 		case .deleteAccount:
-			let alertController = self.presentAlertController(title: L10n.deleteAccount, message: L10n.deleteAccountConfirmation, defaultActionButtonTitle: L10n.cancel)
-			alertController.addTextField { textField in
-				textField.textType = .password
-				textField.placeholder = L10n.password
-			}
-			alertController.addAction(UIAlertAction(title: L10n.deletePermanently, style: .destructive) { [weak self] _ in
+			Task { [weak self] in
 				guard let self = self else { return }
-				guard let passwordTextField = alertController.textFields?.first else { return }
-				guard let password = passwordTextField.text else { return }
+				guard let identityConfirmation = await self.confirmIdentity(
+					title: L10n.deleteAccount,
+					message: L10n.deleteAccountConfirmation,
+					appleMessage: L10n.deleteAccountAppleConfirmation,
+					passkeyMessage: L10n.deleteAccountPasskeyConfirmation,
+					actionTitle: L10n.deletePermanently
+				) else { return }
 
-				Task {
-					if await WorkflowController.shared.deleteUser(password: password) {
-						self.dismiss(animated: true, completion: nil)
-					}
+				if await WorkflowController.shared.deleteUser(identityConfirmation: identityConfirmation) {
+					self.dismiss(animated: true, completion: nil)
 				}
-			})
+			}
 		}
 	}
 }

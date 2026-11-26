@@ -87,6 +87,11 @@ extension UserSettings {
 		guard let ratingStyle = RatingStyle(rawValue: self.shared.integer(forKey: #function)) else { return .standard }
 		return ratingStyle
 	}
+
+	/// Returns the raw value of the method the user last confirmed it's them with.
+	static var identityConfirmationMethod: String? {
+		return self.shared.string(forKey: #function)
+	}
 }
 
 // MARK: - API

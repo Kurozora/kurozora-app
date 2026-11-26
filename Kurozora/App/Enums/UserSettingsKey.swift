@@ -17,6 +17,8 @@ enum UserSettingsKey: String, CaseIterable {
 	case accountStorageMigrationCompleted
 	/// The key to the style used to rate and review media.
 	case ratingStyle
+	/// The key to the method the user last confirmed it's them with.
+	case identityConfirmationMethod
 
 	// API keys
 	/// The key to the selected API endpoint.
