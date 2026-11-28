@@ -530,7 +530,7 @@ extension SettingsTableViewController {
 			case .switchAccount:
                 return .Icons.personArrow2Circlepath
 			case .keychain:
-                return .Icons.key
+                return .Icons.keyShield
 			case .syncScenarios:
 				return .Icons.wrenchAndScrewdriverFill
 			case .themeLab:

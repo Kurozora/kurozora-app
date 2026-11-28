@@ -19,7 +19,7 @@ class DebugSettingsTableViewController: SubSettingsViewController {
 	// MARK: - Initializers
 	init() {
 		super.init(style: .insetGrouped)
-		self.headerImage = .Icons.key
+		self.headerImage = .Icons.keyShield
 		self.headerTitle = L10n.keysManager
 		self.headerDescription = L10n.keysManagerHeaderDescription
 	}

@@ -44,6 +44,7 @@ class SignUpTableViewController: AccountOnboardingTableViewController {
 		// Configure properties
 		self.originalProfileImage = self.placeholderImage()
 		self.accountOnboardingType = self.isSIWA ? .siwa : .signUp
+		self.updateJoinButton()
 	}
 
 	override func viewDidLayoutSubviews() {
@@ -83,7 +84,58 @@ class SignUpTableViewController: AccountOnboardingTableViewController {
 		self.disableUserInteraction(false)
 	}
 
+	/// Creates an account with a new passkey.
+	///
+	/// - Parameters:
+	///    - username: The username of the new account.
+	///    - emailAddress: The email address of the new account.
+	///    - profileImage: The profile image of the new account.
+	func signUpWithPasskey(username: String, emailAddress: String, profileImage: UIImage?) async {
+		do {
+			let options = try await KService.passkeySignUpOptions(username: username, emailAddress: emailAddress).response().data.first?.attributes
+
+			if let registration = try await PasskeyRegistrationRequester().registration(with: options, presentingFrom: self) {
+				_ = try await KService.signUp(withPasskey: registration, named: L10n.passkeyName, profileImage: profileImage).response()
+
+				self.presentAlertController(title: L10n.Onboarding.signUpAlertHeadline, message: L10n.Onboarding.signUpAlertSubheadline, defaultActionButtonTitle: L10n.done) { [weak self] _ in
+					guard let self = self else { return }
+					self.dismiss(animated: true) {
+						self.onSignUp?()
+					}
+				}
+			}
+		} catch let error as APIError {
+			self.presentAlertController(title: L10n.Onboarding.signUpErrorAlertHeadline, message: error.message)
+		} catch {
+			self.presentAlertController(title: L10n.Onboarding.signUpErrorAlertHeadline, message: error.localizedDescription)
+		}
+
+		self.disableUserInteraction(false)
+	}
+
+	/// Whether joining without a password creates a passkey.
+	private var joinsWithPasskey: Bool {
+		guard self.accountOnboardingType == .signUp, #available(iOS 16.0, macCatalyst 16.0, *) else { return false }
+		return self.textFieldArray.last??.text?.isEmpty ?? true
+	}
+
+	/// Updates the title and state of the join button.
+	private func updateJoinButton() {
+		guard self.accountOnboardingType == .signUp, #available(iOS 16.0, macCatalyst 16.0, *) else { return }
+
+		let username = self.textFieldArray.first??.text ?? ""
+		let emailAddress = self.textFieldArray[safe: 1]??.text ?? ""
+
+		self.rightNavigationBarButton.title = self.joinsWithPasskey ? L10n.joinWithPasskey : self.accountOnboardingType.navigationBarButtonTitleValue
+		self.rightNavigationBarButton.isEnabled = !username.isEmpty && !emailAddress.isEmpty
+	}
+
 	// MARK: - Actions
+	override func editingChanged(_ textField: UITextField) {
+		super.editingChanged(textField)
+		self.updateJoinButton()
+	}
+
 	override func rightNavigationBarButtonPressed(sender: AnyObject) {
 		super.rightNavigationBarButtonPressed(sender: sender)
 
@@ -93,6 +145,16 @@ class SignUpTableViewController: AccountOnboardingTableViewController {
 			guard let emailAddress = textFieldArray[1]?.text?.trimmingCharacters(in: .whitespacesAndNewlines) else { return }
 			guard let password = textFieldArray.last??.text else { return }
 			let profileImage = !self.originalProfileImage.isEqual(to: self.editedProfileImage) ? self.editedProfileImage : nil
+
+			if self.joinsWithPasskey {
+				self.disableUserInteraction(true)
+
+				Task { [weak self] in
+					guard let self = self else { return }
+					await self.signUpWithPasskey(username: username, emailAddress: emailAddress, profileImage: profileImage)
+				}
+				return
+			}
 
 			// Disable user interaction.
 			self.disableUserInteraction(true)

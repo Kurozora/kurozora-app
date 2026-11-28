@@ -50,6 +50,12 @@ class AccountTableViewController: SubSettingsViewController {
 		return KNetworkManager.isConnected
 	}
 
+	/// The task that loads the passkeys shown in the passkeys settings.
+	private var passkeysTask: Task<[Passkey], Error>?
+
+	/// Whether the passkeys settings are about to open.
+	private var isOpeningPasskeys = false
+
 	// MARK: - View
 	override func viewWillReload() {
 		super.viewWillReload()
@@ -92,9 +98,40 @@ class AccountTableViewController: SubSettingsViewController {
 		super.viewWillAppear(animated)
 
 		self.configureUserDetails()
+		self.loadPasskeys()
 	}
 
 	// MARK: - Functions
+	/// Starts loading the passkeys shown in the passkeys settings.
+	private func loadPasskeys() {
+		guard #available(iOS 16.0, macCatalyst 16.0, *), User.current != nil else { return }
+
+		self.passkeysTask = Task {
+			try await KService.passkeys().response().data
+		}
+	}
+
+	/// Opens the passkeys settings once the passkeys have loaded.
+	private func openPasskeys() async {
+		guard !self.isOpeningPasskeys else { return }
+		self.isOpeningPasskeys = true
+		defer { self.isOpeningPasskeys = false }
+
+		if self.passkeysTask == nil {
+			self.loadPasskeys()
+		}
+
+		do {
+			let passkeys = try await self.passkeysTask?.value ?? []
+			self.show(PasskeysSettingsViewController(passkeys: passkeys), sender: nil)
+		} catch let error as APIError {
+			self.passkeysTask = nil
+			self.presentAlertController(title: L10n.error, message: error.message)
+		} catch {
+			self.passkeysTask = nil
+			self.presentAlertController(title: L10n.error, message: error.localizedDescription)
+		}
+	}
 	/// Configures the view with the user's details.
 	func configureUserDetails() {
 		guard let user = User.current else { return }
@@ -226,8 +263,16 @@ class AccountTableViewController: SubSettingsViewController {
 			return [.language, .tvRating, .timezone, .ratingStyle]
 		case .library:
 			return [.importLibrary, .deleteLibrary]
-		case .signInWithApple:
-			return User.current?.attributes.siwaIsEnabled ?? false ? [] : [.signInWithApple]
+		case .security:
+			var securityRows: [Rows] = [.password]
+			if #available(iOS 16.0, macCatalyst 16.0, *) {
+				securityRows.append(.passkeys)
+			}
+			securityRows.append(.twoFactorAuthentication)
+			if !(User.current?.attributes.siwaIsEnabled ?? false) {
+				securityRows.append(.signInWithApple)
+			}
+			return securityRows
 		case .session:
 			return [.activeSessions]
 		case .danger:
@@ -276,6 +321,25 @@ class AccountTableViewController: SubSettingsViewController {
 				cell,
 				title: L10n.deleteLibrary,
 				icon: .Icons.libraryTrash
+			)
+		case .password:
+			self.configureSettingsCell(
+				cell,
+				title: L10n.password,
+				icon: .Icons.keyShield
+			)
+		case .passkeys:
+			self.configureSettingsCell(
+				cell,
+				title: L10n.passkeys,
+				icon: .Icons.personBadgeKeyFill
+			)
+		case .twoFactorAuthentication:
+			self.configureSettingsCell(
+				cell,
+				title: L10n.twoFactorAuthentication,
+				detail: User.current?.attributes.twoFactorIsEnabled ?? false ? L10n.on : L10n.off,
+				icon: .Icons.lock
 			)
 		case .signInWithApple:
 			self.configureSettingsCell(
@@ -398,6 +462,17 @@ extension AccountTableViewController {
 		case .deleteLibrary:
 			let viewController = LibraryDeleteTableViewController()
 			self.show(viewController, sender: nil)
+		case .password:
+			let viewController = PasswordSettingsViewController()
+			self.show(viewController, sender: nil)
+		case .passkeys:
+			Task { [weak self] in
+				guard let self = self else { return }
+				await self.openPasskeys()
+			}
+		case .twoFactorAuthentication:
+			let viewController = TwoFactorSettingsViewController()
+			self.show(viewController, sender: nil)
 		case .signInWithApple:
 			let viewController = SignInWithAppleTableViewController()
 			self.show(viewController, sender: nil)
@@ -476,8 +551,8 @@ extension AccountTableViewController {
 		/// The section for library settings.
 		case library
 
-		/// The section for Sign in with Apple.
-		case signInWithApple
+		/// The section for sign-in and security settings.
+		case security
 
 		/// The section for the session view.
 		case session
@@ -499,6 +574,12 @@ extension AccountTableViewController {
 		case importLibrary
 		/// The row for the delete library settings.
 		case deleteLibrary
+		/// The row for the password settings.
+		case password
+		/// The row for the passkeys settings.
+		case passkeys
+		/// The row for the two-factor authentication settings.
+		case twoFactorAuthentication
 		/// The row for the Sign in with Apple settings.
 		case signInWithApple
 		/// The row for the active sessions settings.

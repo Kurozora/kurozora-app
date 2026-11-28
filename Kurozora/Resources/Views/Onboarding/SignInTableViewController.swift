@@ -18,6 +18,9 @@ class SignInTableViewController: AccountOnboardingTableViewController {
 	/// A Boolean value indicating whether a Sign in with Apple request is in progress.
 	private var isSigningInWithApple = false
 
+	/// The controller offering the credentials saved on the device.
+	private var existingAccountAuthorizationController: ASAuthorizationController?
+
 	// MARK: - View
 	override func viewDidLoad() {
 		super.viewDidLoad()
@@ -37,15 +40,43 @@ class SignInTableViewController: AccountOnboardingTableViewController {
 	// MARK: - Functions
 	/// Prompts the user if an existing Keychain credential or Apple ID credential is found.
 	func performExistingAccountSetupFlows() {
-		// Prepare requests for both Apple ID and password providers.
-		let requests = [ASAuthorizationAppleIDProvider().createRequest(),
-		                ASAuthorizationPasswordProvider().createRequest()]
+		let requests: [ASAuthorizationRequest] = [
+			ASAuthorizationAppleIDProvider().createRequest(),
+			ASAuthorizationPasswordProvider().createRequest()
+		]
 
-		// Create an authorization controller with the given requests.
-		let authorizationController = ASAuthorizationController(authorizationRequests: requests)
-		authorizationController.delegate = self
-		authorizationController.presentationContextProvider = self
-		authorizationController.performRequests()
+		guard #available(iOS 16.0, macCatalyst 16.0, *) else {
+			let authorizationController = ASAuthorizationController(authorizationRequests: requests)
+			authorizationController.delegate = self
+			authorizationController.presentationContextProvider = self
+			self.existingAccountAuthorizationController = authorizationController
+			authorizationController.performRequests()
+			return
+		}
+
+		Task { [weak self] in
+			guard let self = self else { return }
+
+			let passkeyRequests: [ASAuthorizationRequest] = await self.passkeySignInRequest().map { [$0] } ?? []
+			let authorizationController = ASAuthorizationController(authorizationRequests: requests + passkeyRequests)
+			authorizationController.delegate = self
+			authorizationController.presentationContextProvider = self
+			self.existingAccountAuthorizationController = authorizationController
+			authorizationController.performRequests(options: .preferImmediatelyAvailableCredentials)
+		}
+	}
+
+	/// Returns the request that signs in with a passkey saved on the device.
+	///
+	/// - Returns: The passkey request, or `nil` when the options can't be fetched.
+	private func passkeySignInRequest() async -> ASAuthorizationPlatformPublicKeyCredentialAssertionRequest? {
+		guard
+			let options = try? await KService.passkeySignInOptions().response().data.first?.attributes,
+			let challenge = Data(base64URLEncoded: options.challenge)
+		else { return nil }
+
+		let provider = ASAuthorizationPlatformPublicKeyCredentialProvider(relyingPartyIdentifier: options.relyingPartyID)
+		return provider.createCredentialAssertionRequest(challenge: challenge)
 	}
 
 	/// Signs in a user using their email address and password.
@@ -64,9 +95,7 @@ class SignInTableViewController: AccountOnboardingTableViewController {
 			case .signedIn(let signInResponse):
 				self.completeSignIn(authToken: signInResponse.authenticationToken)
 			case .requiresTwoFactor(let challengeToken):
-				self.disableUserInteraction(false)
-				let twoFactorViewController = TwoFactorChallengeViewController(challengeToken: challengeToken, delegate: self)
-				self.show(twoFactorViewController, sender: nil)
+				self.showTwoFactorChallenge(challengeToken: challengeToken)
 			}
 		} catch let error as APIError {
 			// Re-enable user interaction.
@@ -77,6 +106,37 @@ class SignInTableViewController: AccountOnboardingTableViewController {
 			self.disableUserInteraction(false)
 			self.presentAlertController(title: L10n.Onboarding.signInErrorTitle, message: L10n.Onboarding.genericSignInErrorMessage)
 		}
+	}
+
+	/// Signs in with the given passkey assertion.
+	///
+	/// - Parameter assertion: The passkey assertion encoded as WebAuthn JSON.
+	func signIn(withPasskeyAssertion assertion: String) async {
+		self.disableUserInteraction(true)
+
+		do {
+			switch try await KService.signIn(withPasskey: assertion).response() {
+			case .signedIn(let signInResponse):
+				self.completeSignIn(authToken: signInResponse.authenticationToken)
+			case .requiresTwoFactor(let challengeToken):
+				self.showTwoFactorChallenge(challengeToken: challengeToken)
+			}
+		} catch let error as APIError {
+			self.disableUserInteraction(false)
+			self.presentAlertController(title: L10n.Onboarding.signInErrorTitle, message: error.message)
+		} catch {
+			self.disableUserInteraction(false)
+			self.presentAlertController(title: L10n.Onboarding.signInErrorTitle, message: error.localizedDescription)
+		}
+	}
+
+	/// Shows the two-factor authentication challenge.
+	///
+	/// - Parameter challengeToken: The token of the challenge to resolve.
+	private func showTwoFactorChallenge(challengeToken: String) {
+		self.disableUserInteraction(false)
+		let twoFactorViewController = TwoFactorChallengeViewController(challengeToken: challengeToken, delegate: self)
+		self.show(twoFactorViewController, sender: nil)
 	}
 
 	/// Finishes a successful sign-in.
@@ -143,6 +203,22 @@ extension SignInTableViewController: OnboardingOptionsTableViewCellDelegate {
 		signUpTableViewController.onSignUp = self.onSignIn
 		self.show(signUpTableViewController, sender: nil)
 	}
+
+	func handlePasskeyButtonPress() {
+		Task { [weak self] in
+			guard let self = self else { return }
+
+			do {
+				let options = try await KService.passkeySignInOptions().response().data.first?.attributes
+				guard let assertion = try await PasskeyAssertionRequester().assertion(with: options, presentingFrom: self) else { return }
+				await self.signIn(withPasskeyAssertion: assertion)
+			} catch let error as APIError {
+				self.presentAlertController(title: L10n.Onboarding.signInErrorTitle, message: error.message)
+			} catch {
+				self.presentAlertController(title: L10n.Onboarding.signInErrorTitle, message: error.localizedDescription)
+			}
+		}
+	}
 }
 
 // MARK: - ASAuthorizationControllerDelegate
@@ -207,11 +283,22 @@ extension SignInTableViewController: ASAuthorizationControllerDelegate {
 			Task {
 				await self.signInWithKurozora(email: email, password: password)
 			}
+		case let passkeyAssertion as ASAuthorizationPlatformPublicKeyCredentialAssertion:
+			Task {
+				do {
+					guard let assertion = try PasskeyAssertionRequester.encode(passkeyAssertion) else { return }
+					await self.signIn(withPasskeyAssertion: assertion)
+				} catch {
+					self.presentAlertController(title: L10n.Onboarding.signInErrorTitle, message: error.localizedDescription)
+				}
+			}
 		default: break
 		}
 	}
 
 	func authorizationController(controller: ASAuthorizationController, didCompleteWithError error: Error) {
+		guard controller !== self.existingAccountAuthorizationController else { return }
+
 		var message = ""
 		if let error = error as? ASAuthorizationError {
 			switch error.code {

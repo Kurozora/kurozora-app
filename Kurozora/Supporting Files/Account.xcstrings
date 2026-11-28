@@ -11604,6 +11604,18 @@
         }
       }
     },
+    "Add additional security to your account using two-factor authentication." : {
+      "comment" : "The description of the two-factor authentication settings."
+    },
+    "Add Passkey" : {
+      "comment" : "The title of the action that adds a passkey."
+    },
+    "Add the setup key to your authenticator app, or scan the QR code with another device, then enter the code it shows." : {
+      "comment" : "The footer shown while setting up two-factor authentication."
+    },
+    "Added %@" : {
+      "comment" : "The date a passkey was added."
+    },
     "All purchases have been restored.\nPlease remember that only previously bought non-consumable products and auto-renewable subscriptions can be restored." : {
       "comment" : "The message string for restoring IAP has succeeded.",
       "localizations" : {
@@ -16294,6 +16306,12 @@
         }
       }
     },
+    "Change" : {
+      "comment" : "The title of the button that changes the password."
+    },
+    "Change Password" : {
+      "comment" : "The title of the action that changes the password."
+    },
     "Change Your Identity" : {
       "comment" : "The 'change your identity' product feature title.",
       "localizations" : {
@@ -16760,6 +16778,9 @@
         }
       }
     },
+    "Confirm New Password" : {
+      "comment" : "The placeholder of the field that repeats the new password."
+    },
     "Continue your purchase?" : {
       "comment" : "The alert title prompting the user to resume a promoted purchase.",
       "localizations" : {
@@ -16992,6 +17013,9 @@
           }
         }
       }
+    },
+    "Copy Recovery Codes" : {
+      "comment" : "The title of the action that copies the recovery codes."
     },
     "Could Not Sign Out Sessions" : {
       "comment" : "The error title shown when sessions can't be signed out.",
@@ -18856,6 +18880,15 @@
           }
         }
       }
+    },
+    "Ensure your account is using a long, random password to stay secure." : {
+      "comment" : "The description of the password settings."
+    },
+    "Enter Verification Code" : {
+      "comment" : "The title of the action that finishes turning on two-factor authentication."
+    },
+    "Enter your password to continue." : {
+      "comment" : "The message asking for the password before a sign-in change."
     },
     "Enter your password to sign out all of your other sessions across all of your devices." : {
       "comment" : "The message asking for the password before signing out every other session.",
@@ -22119,6 +22152,9 @@
         }
       }
     },
+    "Join with Passkey" : {
+      "comment" : "The title of the button that joins with a passkey."
+    },
     "Kurozora & Privacy" : {
       "comment" : "The string for the phrase 'Kurozora & Privacy'.",
       "localizations" : {
@@ -23051,6 +23087,9 @@
         }
       }
     },
+    "Last used %@" : {
+      "comment" : "The date a passkey was last used."
+    },
     "Make your home screen stand out with premium and limited time app icons." : {
       "comment" : "The 'stylish app icons' product feature description.",
       "localizations" : {
@@ -23516,6 +23555,9 @@
           }
         }
       }
+    },
+    "New Password" : {
+      "comment" : "The placeholder of the new password field."
     },
     "Not interactive" : {
       "comment" : "The error shown when authentication is not interactive.",
@@ -35025,6 +35067,15 @@
         }
       }
     },
+    "Passkey" : {
+      "comment" : "The name given to a new passkey."
+    },
+    "Passkeys" : {
+      "comment" : "The title of the passkeys settings."
+    },
+    "Password Changed" : {
+      "comment" : "The title shown after the password changes."
+    },
     "Password: make it super secret 🙊" : {
       "comment" : "The password field placeholder during sign-up.",
       "localizations" : {
@@ -38061,6 +38112,9 @@
         }
       }
     },
+    "Recovery Codes" : {
+      "comment" : "The header of the recovery codes."
+    },
     "Redeem 🚀" : {
       "comment" : "The redeem bar button on the redeem screen.",
       "localizations" : {
@@ -40200,6 +40254,12 @@
         }
       }
     },
+    "Regenerate Recovery Codes" : {
+      "comment" : "The title of the action that replaces the recovery codes."
+    },
+    "Remove Passkey" : {
+      "comment" : "The title of the action that removes a passkey."
+    },
     "requestRefund.header.description" : {
       "comment" : "The description string for the Request Refund view.",
       "extractionState" : "extracted_with_value",
@@ -41372,6 +41432,18 @@
         }
       }
     },
+    "Set Up in Passwords" : {
+      "comment" : "The title of the action that adds the setup key to the Passwords app."
+    },
+    "Setup Key" : {
+      "comment" : "The title of the row that shows the two-factor setup key."
+    },
+    "Show Recovery Codes" : {
+      "comment" : "The title of the action that shows the recovery codes."
+    },
+    "Sign in and confirm it’s you with Face ID, Touch ID, or your device’s passcode instead of a password." : {
+      "comment" : "The description of the passkeys settings."
+    },
     "Sign in with Apple is the fast, easy way for you to sign in to Kurozora using the Apple ID you already have." : {
       "comment" : "The subheadline string for the Sign in with Apple view.",
       "localizations" : {
@@ -41605,11 +41677,17 @@
         }
       }
     },
+    "Sign in with Apple to continue." : {
+      "comment" : "The message asking for Sign in with Apple before a sign-in change."
+    },
     "Sign in with Apple to sign out all of your other sessions across all of your devices." : {
       "comment" : "The message asking to confirm with Apple before signing out every other session."
     },
     "Sign in with Apple to sign out the selected sessions." : {
       "comment" : "The message asking to confirm with Apple before signing out the selected sessions."
+    },
+    "Sign in with Passkey" : {
+      "comment" : "The title of the button that signs in with a passkey."
     },
     "Sign Out All Other Sessions" : {
       "comment" : "The title of the action that signs out every other session.",
@@ -42775,6 +42853,9 @@
           }
         }
       }
+    },
+    "Store these recovery codes in a secure password manager. They can be used to recover access to your account if your two-factor authentication device is lost." : {
+      "comment" : "The footer below the recovery codes."
     },
     "Stylish App Icons" : {
       "comment" : "The 'stylish app icons' product feature title.",
@@ -46271,6 +46352,18 @@
         }
       }
     },
+    "Turn Off Two-Factor Authentication" : {
+      "comment" : "The title of the action that turns off two-factor authentication."
+    },
+    "Turn On Two-Factor Authentication" : {
+      "comment" : "The title of the action that turns on two-factor authentication."
+    },
+    "Two-Factor Authentication" : {
+      "comment" : "The title of the two-factor authentication settings."
+    },
+    "Two-factor authentication is on. Keep your recovery codes somewhere safe in case you lose your authenticator app." : {
+      "comment" : "The footer shown while two-factor authentication is on."
+    },
     "Unavailable" : {
       "comment" : "The alert title shown when the image source is unavailable on the device.",
       "localizations" : {
@@ -48374,6 +48467,12 @@
         }
       }
     },
+    "Use your new password the next time you sign in." : {
+      "comment" : "The message shown after the password changes."
+    },
+    "Use your passkey to continue." : {
+      "comment" : "The message asking for a passkey before a sign-in change."
+    },
     "Use your passkey to sign out all of your other sessions across all of your devices." : {
       "comment" : "The message asking to confirm with a passkey before signing out every other session."
     },
@@ -49086,6 +49185,9 @@
         }
       }
     },
+    "When two-factor authentication is on, you’ll enter a code from your authenticator app each time you sign in." : {
+      "comment" : "The footer shown while two-factor authentication is off."
+    },
     "You are not authorized to make payments. In-App Purchases may be restricted on your device." : {
       "comment" : "The message string for IAP is disabled.",
       "localizations" : {
@@ -49318,6 +49420,9 @@
           }
         }
       }
+    },
+    "You haven’t added any passkeys yet." : {
+      "comment" : "The text shown when the user has no passkeys."
     },
     "You've denied photo library access. You can change this in Settings." : {
       "comment" : "The empty-state detail shown when photo access has been denied.",

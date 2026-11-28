@@ -2872,6 +2872,494 @@ extension L10n {
 		)
 	}
 
+	// MARK: - Sign-In & Security
+	/// The message asking for the password before a sign-in change.
+	///
+	/// - Tag: L10n-confirmItsYouPasswordMessage
+	static var confirmItsYouPasswordMessage: String {
+		L10n.resolve {
+			String(
+				localized: "Enter your password to continue.",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The message asking for the password before a sign-in change."
+			)
+		}
+	}
+	/// The message asking for Sign in with Apple before a sign-in change.
+	///
+	/// - Tag: L10n-confirmItsYouAppleMessage
+	static var confirmItsYouAppleMessage: String {
+		L10n.resolve {
+			String(
+				localized: "Sign in with Apple to continue.",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The message asking for Sign in with Apple before a sign-in change."
+			)
+		}
+	}
+	/// The message asking for a passkey before a sign-in change.
+	///
+	/// - Tag: L10n-confirmItsYouPasskeyMessage
+	static var confirmItsYouPasskeyMessage: String {
+		L10n.resolve {
+			String(
+				localized: "Use your passkey to continue.",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The message asking for a passkey before a sign-in change."
+			)
+		}
+	}
+	/// The title of the passkeys settings.
+	///
+	/// - Tag: L10n-passkeys
+	static var passkeys: String {
+		L10n.resolve {
+			String(
+				localized: "Passkeys",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title of the passkeys settings."
+			)
+		}
+	}
+	/// The title of the two-factor authentication settings.
+	///
+	/// - Tag: L10n-twoFactorAuthentication
+	static var twoFactorAuthentication: String {
+		L10n.resolve {
+			String(
+				localized: "Two-Factor Authentication",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title of the two-factor authentication settings."
+			)
+		}
+	}
+	/// The description of the password settings.
+	///
+	/// - Tag: L10n-passwordHeaderDescription
+	static var passwordHeaderDescription: String {
+		L10n.resolve {
+			String(
+				localized: "Ensure your account is using a long, random password to stay secure.",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The description of the password settings."
+			)
+		}
+	}
+	/// The title of the action that changes the password.
+	///
+	/// - Tag: L10n-changePassword
+	static var changePassword: String {
+		L10n.resolve {
+			String(
+				localized: "Change Password",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title of the action that changes the password."
+			)
+		}
+	}
+	/// The title of the button that changes the password.
+	///
+	/// - Tag: L10n-changeButton
+	static var changeButton: String {
+		L10n.resolve {
+			String(
+				localized: "Change",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title of the button that changes the password."
+			)
+		}
+	}
+	/// The placeholder of the new password field.
+	///
+	/// - Tag: L10n-newPassword
+	static var newPassword: String {
+		L10n.resolve {
+			String(
+				localized: "New Password",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The placeholder of the new password field."
+			)
+		}
+	}
+	/// The placeholder of the field that repeats the new password.
+	///
+	/// - Tag: L10n-confirmNewPassword
+	static var confirmNewPassword: String {
+		L10n.resolve {
+			String(
+				localized: "Confirm New Password",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The placeholder of the field that repeats the new password."
+			)
+		}
+	}
+	/// The title shown after the password changes.
+	///
+	/// - Tag: L10n-passwordChangedTitle
+	static var passwordChangedTitle: String {
+		L10n.resolve {
+			String(
+				localized: "Password Changed",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title shown after the password changes."
+			)
+		}
+	}
+	/// The message shown after the password changes.
+	///
+	/// - Tag: L10n-passwordChangedMessage
+	static var passwordChangedMessage: String {
+		L10n.resolve {
+			String(
+				localized: "Use your new password the next time you sign in.",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The message shown after the password changes."
+			)
+		}
+	}
+	/// The description of the passkeys settings.
+	///
+	/// - Tag: L10n-passkeysHeaderDescription
+	static var passkeysHeaderDescription: String {
+		L10n.resolve {
+			String(
+				localized: "Sign in and confirm it’s you with Face ID, Touch ID, or your device’s passcode instead of a password.",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The description of the passkeys settings."
+			)
+		}
+	}
+	/// The title of the action that adds a passkey.
+	///
+	/// - Tag: L10n-addPasskey
+	static var addPasskey: String {
+		L10n.resolve {
+			String(
+				localized: "Add Passkey",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title of the action that adds a passkey."
+			)
+		}
+	}
+	/// The text shown when the user has no passkeys.
+	///
+	/// - Tag: L10n-noPasskeys
+	static var noPasskeys: String {
+		L10n.resolve {
+			String(
+				localized: "You haven’t added any passkeys yet.",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The text shown when the user has no passkeys."
+			)
+		}
+	}
+	/// The name given to a new passkey.
+	///
+	/// - Tag: L10n-passkeyName
+	static var passkeyName: String {
+		L10n.resolve {
+			String(
+				localized: "Passkey",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The name given to a new passkey."
+			)
+		}
+	}
+	/// The date a passkey was added.
+	///
+	/// - Tag: L10n-passkeyAdded
+	static func passkeyAdded(_ date: String) -> String {
+		return String(
+			localized: "Added \(date)",
+			table: "Account",
+			bundle: LanguageManager.shared.bundle,
+			locale: LanguageManager.shared.locale,
+			comment: "The date a passkey was added."
+		)
+	}
+	/// The date a passkey was last used.
+	///
+	/// - Tag: L10n-passkeyLastUsed
+	static func passkeyLastUsed(_ date: String) -> String {
+		return String(
+			localized: "Last used \(date)",
+			table: "Account",
+			bundle: LanguageManager.shared.bundle,
+			locale: LanguageManager.shared.locale,
+			comment: "The date a passkey was last used."
+		)
+	}
+	/// The title of the action that removes a passkey.
+	///
+	/// - Tag: L10n-removePasskey
+	static var removePasskey: String {
+		L10n.resolve {
+			String(
+				localized: "Remove Passkey",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title of the action that removes a passkey."
+			)
+		}
+	}
+	/// The description of the two-factor authentication settings.
+	///
+	/// - Tag: L10n-twoFactorHeaderDescription
+	static var twoFactorHeaderDescription: String {
+		L10n.resolve {
+			String(
+				localized: "Add additional security to your account using two-factor authentication.",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The description of the two-factor authentication settings."
+			)
+		}
+	}
+	/// The footer shown while two-factor authentication is off.
+	///
+	/// - Tag: L10n-twoFactorOffFooter
+	static var twoFactorOffFooter: String {
+		L10n.resolve {
+			String(
+				localized: "When two-factor authentication is on, you’ll enter a code from your authenticator app each time you sign in.",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The footer shown while two-factor authentication is off."
+			)
+		}
+	}
+	/// The footer shown while two-factor authentication is on.
+	///
+	/// - Tag: L10n-twoFactorOnFooter
+	static var twoFactorOnFooter: String {
+		L10n.resolve {
+			String(
+				localized: "Two-factor authentication is on. Keep your recovery codes somewhere safe in case you lose your authenticator app.",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The footer shown while two-factor authentication is on."
+			)
+		}
+	}
+	/// The title of the action that turns on two-factor authentication.
+	///
+	/// - Tag: L10n-turnOnTwoFactor
+	static var turnOnTwoFactor: String {
+		L10n.resolve {
+			String(
+				localized: "Turn On Two-Factor Authentication",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title of the action that turns on two-factor authentication."
+			)
+		}
+	}
+	/// The title of the action that turns off two-factor authentication.
+	///
+	/// - Tag: L10n-turnOffTwoFactor
+	static var turnOffTwoFactor: String {
+		L10n.resolve {
+			String(
+				localized: "Turn Off Two-Factor Authentication",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title of the action that turns off two-factor authentication."
+			)
+		}
+	}
+	/// The title of the action that adds the setup key to the Passwords app.
+	///
+	/// - Tag: L10n-setUpInPasswords
+	static var setUpInPasswords: String {
+		L10n.resolve {
+			String(
+				localized: "Set Up in Passwords",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title of the action that adds the setup key to the Passwords app."
+			)
+		}
+	}
+	/// The title of the row that shows the two-factor setup key.
+	///
+	/// - Tag: L10n-setupKey
+	static var setupKey: String {
+		L10n.resolve {
+			String(
+				localized: "Setup Key",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title of the row that shows the two-factor setup key."
+			)
+		}
+	}
+	/// The title of the action that finishes turning on two-factor authentication.
+	///
+	/// - Tag: L10n-enterVerificationCode
+	static var enterVerificationCode: String {
+		L10n.resolve {
+			String(
+				localized: "Enter Verification Code",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title of the action that finishes turning on two-factor authentication."
+			)
+		}
+	}
+	/// The footer shown while setting up two-factor authentication.
+	///
+	/// - Tag: L10n-twoFactorSetupFooter
+	static var twoFactorSetupFooter: String {
+		L10n.resolve {
+			String(
+				localized: "Add the setup key to your authenticator app, or scan the QR code with another device, then enter the code it shows.",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The footer shown while setting up two-factor authentication."
+			)
+		}
+	}
+	/// The title of the action that shows the recovery codes.
+	///
+	/// - Tag: L10n-showRecoveryCodes
+	static var showRecoveryCodes: String {
+		L10n.resolve {
+			String(
+				localized: "Show Recovery Codes",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title of the action that shows the recovery codes."
+			)
+		}
+	}
+	/// The title of the action that replaces the recovery codes.
+	///
+	/// - Tag: L10n-regenerateRecoveryCodes
+	static var regenerateRecoveryCodes: String {
+		L10n.resolve {
+			String(
+				localized: "Regenerate Recovery Codes",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title of the action that replaces the recovery codes."
+			)
+		}
+	}
+	/// The header of the recovery codes.
+	///
+	/// - Tag: L10n-recoveryCodes
+	static var recoveryCodes: String {
+		L10n.resolve {
+			String(
+				localized: "Recovery Codes",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The header of the recovery codes."
+			)
+		}
+	}
+	/// The footer below the recovery codes.
+	///
+	/// - Tag: L10n-recoveryCodesFooter
+	static var recoveryCodesFooter: String {
+		L10n.resolve {
+			String(
+				localized: "Store these recovery codes in a secure password manager. They can be used to recover access to your account if your two-factor authentication device is lost.",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The footer below the recovery codes."
+			)
+		}
+	}
+	/// The title of the action that copies the recovery codes.
+	///
+	/// - Tag: L10n-copyRecoveryCodes
+	static var copyRecoveryCodes: String {
+		L10n.resolve {
+			String(
+				localized: "Copy Recovery Codes",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title of the action that copies the recovery codes."
+			)
+		}
+	}
+	/// The title of the button that signs in with a passkey.
+	///
+	/// - Tag: L10n-signInWithPasskey
+	static var signInWithPasskey: String {
+		L10n.resolve {
+			String(
+				localized: "Sign in with Passkey",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title of the button that signs in with a passkey."
+			)
+		}
+	}
+	/// The title of the button that joins with a passkey.
+	///
+	/// - Tag: L10n-joinWithPasskey
+	static var joinWithPasskey: String {
+		L10n.resolve {
+			String(
+				localized: "Join with Passkey",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title of the button that joins with a passkey."
+			)
+		}
+	}
+
 	// MARK: - Onboarding Placeholders
 	/// The username field placeholder during sign-up.
 	///

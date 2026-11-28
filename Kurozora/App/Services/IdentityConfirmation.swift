@@ -182,7 +182,17 @@ final class PasskeyAssertionRequester: NSObject {
 	/// - Returns: The encoded assertion, or `nil` when the user cancels.
 	func assertion(presentingFrom viewController: UIViewController) async throws -> String? {
 		let options = try await KService.passkeyConfirmationOptions().response().data.first?.attributes
+		return try await self.assertion(with: options, presentingFrom: viewController)
+	}
 
+	/// Returns a passkey assertion for the given options encoded as WebAuthn JSON.
+	///
+	/// - Parameters:
+	///    - options: The options the passkey answers.
+	///    - viewController: The view controller presenting the passkey sheet.
+	///
+	/// - Returns: The encoded assertion, or `nil` when the user cancels.
+	func assertion(with options: PasskeyOptions.Attributes?, presentingFrom viewController: UIViewController) async throws -> String? {
 		guard
 			let options,
 			let challenge = Data(base64URLEncoded: options.challenge)
@@ -210,6 +220,30 @@ final class PasskeyAssertionRequester: NSObject {
 		}
 	}
 
+	/// Returns the given passkey assertion encoded as WebAuthn JSON.
+	///
+	/// - Parameter assertion: The assertion the passkey signed.
+	///
+	/// - Returns: The encoded assertion.
+	static func encode(_ assertion: ASAuthorizationPlatformPublicKeyCredentialAssertion) throws -> String? {
+		let credentialID = assertion.credentialID.base64URLEncodedString()
+		let publicKeyCredential = PublicKeyCredentialAssertion(
+			id: credentialID,
+			rawId: credentialID,
+			type: "public-key",
+			response: PublicKeyCredentialAssertion.Response(
+				clientDataJSON: assertion.rawClientDataJSON.base64URLEncodedString(),
+				authenticatorData: assertion.rawAuthenticatorData.base64URLEncodedString(),
+				signature: assertion.signature.base64URLEncodedString(),
+				userHandle: assertion.userID.base64URLEncodedString()
+			),
+			clientExtensionResults: [:]
+		)
+
+		let encodedCredential = try JSONEncoder().encode(publicKeyCredential)
+		return String(data: encodedCredential, encoding: .utf8)
+	}
+
 	/// Resumes the caller with the given result.
 	///
 	/// - Parameter result: The encoded assertion or the error that ended the request.
@@ -228,23 +262,8 @@ extension PasskeyAssertionRequester: ASAuthorizationControllerDelegate {
 			return
 		}
 
-		let credentialID = assertion.credentialID.base64URLEncodedString()
-		let publicKeyCredential = PublicKeyCredentialAssertion(
-			id: credentialID,
-			rawId: credentialID,
-			type: "public-key",
-			response: PublicKeyCredentialAssertion.Response(
-				clientDataJSON: assertion.rawClientDataJSON.base64URLEncodedString(),
-				authenticatorData: assertion.rawAuthenticatorData.base64URLEncodedString(),
-				signature: assertion.signature.base64URLEncodedString(),
-				userHandle: assertion.userID.base64URLEncodedString()
-			),
-			clientExtensionResults: [:]
-		)
-
 		do {
-			let encodedCredential = try JSONEncoder().encode(publicKeyCredential)
-			self.finish(with: .success(String(data: encodedCredential, encoding: .utf8)))
+			self.finish(with: .success(try Self.encode(assertion)))
 		} catch {
 			self.finish(with: .failure(error))
 		}
@@ -301,7 +320,7 @@ private struct PublicKeyCredentialAssertion: Encodable {
 }
 
 // MARK: - Data
-private extension Data {
+extension Data {
 	/// Creates data from the given Base64URL-encoded string.
 	///
 	/// - Parameter base64URLEncoded: The Base64URL-encoded string.
@@ -324,6 +343,25 @@ private extension Data {
 
 // MARK: - UIViewController
 extension UIViewController {
+	/// Asks the signed-in user to confirm it's them before changing how they sign in.
+	///
+	/// - Parameters:
+	///    - title: The alert's title.
+	///    - actionTitle: The title of the action that confirms.
+	///    - actionStyle: The style of the action that confirms.
+	///
+	/// - Returns: The credential the user confirmed with, or `nil` when they cancel.
+	func confirmIdentity(title: String, actionTitle: String, actionStyle: UIAlertAction.Style = .default) async -> IdentityConfirmation? {
+		return await self.confirmIdentity(
+			title: title,
+			message: L10n.confirmItsYouPasswordMessage,
+			appleMessage: L10n.confirmItsYouAppleMessage,
+			passkeyMessage: L10n.confirmItsYouPasskeyMessage,
+			actionTitle: actionTitle,
+			actionStyle: actionStyle
+		)
+	}
+
 	/// Asks the signed-in user to confirm it's them before a destructive action.
 	///
 	/// - Parameters:
@@ -332,9 +370,10 @@ extension UIViewController {
 	///    - appleMessage: The alert's message when confirming with Apple.
 	///    - passkeyMessage: The alert's message when confirming with a passkey.
 	///    - actionTitle: The title of the action that confirms.
+	///    - actionStyle: The style of the action that confirms.
 	///
 	/// - Returns: The credential the user confirmed with, or `nil` when they cancel.
-	func confirmIdentity(title: String, message: String, appleMessage: String, passkeyMessage: String, actionTitle: String) async -> IdentityConfirmation? {
+	func confirmIdentity(title: String, message: String, appleMessage: String, passkeyMessage: String, actionTitle: String, actionStyle: UIAlertAction.Style = .destructive) async -> IdentityConfirmation? {
 		let methods = IdentityConfirmationMethod.available
 		let lastMethod = UserSettings.identityConfirmationMethod.flatMap { IdentityConfirmationMethod(rawValue: $0) }
 		var method = lastMethod.flatMap { methods.contains($0) ? $0 : nil } ?? methods[0]
@@ -350,7 +389,8 @@ extension UIViewController {
 				message: methodMessage,
 				method: method,
 				otherMethods: methods.filter { $0 != method },
-				actionTitle: actionTitle
+				actionTitle: actionTitle,
+				actionStyle: actionStyle
 			)
 
 			switch choice {
@@ -400,9 +440,10 @@ extension UIViewController {
 	///    - method: The method the alert confirms with.
 	///    - otherMethods: The methods the user can switch to.
 	///    - actionTitle: The title of the action that confirms.
+	///    - actionStyle: The style of the action that confirms.
 	///
 	/// - Returns: The choice the user made.
-	private func presentIdentityConfirmationAlert(title: String, message: String, method: IdentityConfirmationMethod, otherMethods: [IdentityConfirmationMethod], actionTitle: String) async -> IdentityConfirmationChoice {
+	private func presentIdentityConfirmationAlert(title: String, message: String, method: IdentityConfirmationMethod, otherMethods: [IdentityConfirmationMethod], actionTitle: String, actionStyle: UIAlertAction.Style) async -> IdentityConfirmationChoice {
 		await withCheckedContinuation { continuation in
 			let alertController = UIAlertController(title: title, message: message, preferredStyle: .alert)
 
@@ -414,7 +455,7 @@ extension UIViewController {
 				}
 			}
 
-			alertController.addAction(UIAlertAction(title: actionTitle, style: .destructive) { [weak alertController] _ in
+			alertController.addAction(UIAlertAction(title: actionTitle, style: actionStyle) { [weak alertController] _ in
 				continuation.resume(returning: .confirm(password: alertController?.textFields?.first?.text ?? ""))
 			})
 
