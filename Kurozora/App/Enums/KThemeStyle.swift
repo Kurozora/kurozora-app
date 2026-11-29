@@ -210,18 +210,21 @@ extension KThemeStyle {
 
 		UserSettings.set(style.stringValue, forKey: .currentThemeName)
 		UserSettings.set(style.stringValue, forKey: .currentTheme)
-		ThemeManager.setTheme(plistName: style.plistValue, path: .mainBundle)
 
-		switch style {
-		case .default, .night:
-			UIApplication.sharedKeyWindow?.overrideUserInterfaceStyle = .dark
-		case .day, .grass, .sky, .sakura:
-			UIApplication.sharedKeyWindow?.overrideUserInterfaceStyle = .light
-		case .other:
-			UIApplication.sharedKeyWindow?.overrideUserInterfaceStyle = .unspecified
+		self.crossFade {
+			ThemeManager.setTheme(plistName: style.plistValue, path: .mainBundle)
+
+			switch style {
+			case .default, .night:
+				UIApplication.sharedKeyWindow?.overrideUserInterfaceStyle = .dark
+			case .day, .grass, .sky, .sakura:
+				UIApplication.sharedKeyWindow?.overrideUserInterfaceStyle = .light
+			case .other:
+				UIApplication.sharedKeyWindow?.overrideUserInterfaceStyle = .unspecified
+			}
+
+			NotificationCenter.default.post(name: .KSAppAppearanceDidChange, object: nil)
 		}
-
-		NotificationCenter.default.post(name: .KSAppAppearanceDidChange, object: nil)
 	}
 
 	/// Switch theme based on the passed theme name.
@@ -233,18 +236,21 @@ extension KThemeStyle {
 
 		UserSettings.set(themeName, forKey: .currentThemeName)
 		UserSettings.set(themeName, forKey: .currentTheme)
-		ThemeManager.setTheme(plistName: themeName, path: .mainBundle)
 
-		switch self.current {
-		case .day, .grass, .sky, .sakura:
-			UIApplication.sharedKeyWindow?.overrideUserInterfaceStyle = .light
-		case .night, .default:
-			UIApplication.sharedKeyWindow?.overrideUserInterfaceStyle = .dark
-		default:
-			UIApplication.sharedKeyWindow?.overrideUserInterfaceStyle = .unspecified
+		self.crossFade {
+			ThemeManager.setTheme(plistName: themeName, path: .mainBundle)
+
+			switch self.current {
+			case .day, .grass, .sky, .sakura:
+				UIApplication.sharedKeyWindow?.overrideUserInterfaceStyle = .light
+			case .night, .default:
+				UIApplication.sharedKeyWindow?.overrideUserInterfaceStyle = .dark
+			default:
+				UIApplication.sharedKeyWindow?.overrideUserInterfaceStyle = .unspecified
+			}
+
+			NotificationCenter.default.post(name: .KSAppAppearanceDidChange, object: nil)
 		}
-
-		NotificationCenter.default.post(name: .KSAppAppearanceDidChange, object: nil)
 	}
 
 	/// Switch theme based on the passed `AppTheme` object.
@@ -274,9 +280,36 @@ extension KThemeStyle {
 	fileprivate static func setTheme(themeID: KurozoraItemID) {
 		UserSettings.set("\(themeID)", forKey: .currentTheme)
 		guard let themesDirectoryURL = self.themesDirectoryURL else { return }
-		ThemeManager.setTheme(plistName: "theme-\(themeID)", path: .sandbox(themesDirectoryURL))
-		UIApplication.sharedKeyWindow?.overrideUserInterfaceStyle = KThemePicker.statusBarStyle.userInterfaceStyleValue
-		NotificationCenter.default.post(name: .KSAppAppearanceDidChange, object: nil)
+
+		self.crossFade {
+			ThemeManager.setTheme(plistName: "theme-\(themeID)", path: .sandbox(themesDirectoryURL))
+			UIApplication.sharedKeyWindow?.overrideUserInterfaceStyle = KThemePicker.statusBarStyle.userInterfaceStyleValue
+			NotificationCenter.default.post(name: .KSAppAppearanceDidChange, object: nil)
+		}
+	}
+
+	/// Applies a theme change with a cross-fade on the key window.
+	///
+	/// - Parameter changes: The closure that applies the theme.
+	fileprivate static func crossFade(_ changes: () -> Void) {
+		guard
+			let window = UIApplication.sharedKeyWindow,
+			!window.isHidden,
+			let snapshot = window.snapshotView(afterScreenUpdates: false)
+		else {
+			changes()
+			return
+		}
+
+		snapshot.isUserInteractionEnabled = false
+		window.addSubview(snapshot)
+		changes()
+
+		UIView.animate(withDuration: 0.4, delay: 0, options: [.curveEaseInOut, .allowUserInteraction]) {
+			snapshot.alpha = 0
+		} completion: { _ in
+			snapshot.removeFromSuperview()
+		}
 	}
 }
 
