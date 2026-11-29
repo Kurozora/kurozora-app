@@ -55,9 +55,6 @@ class ManageActiveSessionsController: KTableViewController, SectionFetchable {
 		User.current?.relationships?.accessTokens?.data.first
 	}
 
-	// Map & Location
-	let locationManager = CLLocationManager()
-
 	// Batch edit
 	/// The bar button item that hosts the select and sign-out-all actions.
 	var moreBarButtonItem = UIBarButtonItem()
@@ -126,9 +123,7 @@ class ManageActiveSessionsController: KTableViewController, SectionFetchable {
 			await self.fetchSessions()
 		}
 
-		// Configure map view
 		self.mapView.delegate = self
-		self.mapView.showsUserLocation = true
 		self.mapView.pointOfInterestFilter = .excludingAll
 	}
 
@@ -303,10 +298,6 @@ class ManageActiveSessionsController: KTableViewController, SectionFetchable {
 		if !annotations.isEmpty {
 			self.mapView.showAnnotations(annotations, animated: true)
 		}
-
-		self.locationManager.desiredAccuracy = kCLLocationAccuracyBest
-		self.locationManager.requestWhenInUseAuthorization()
-		self.locationManager.startUpdatingLocation()
 	}
 
 	/// Creates a map annotation for a session's platform and location.
@@ -375,10 +366,6 @@ class ManageActiveSessionsController: KTableViewController, SectionFetchable {
 // MARK: - MKMapViewDelegate
 extension ManageActiveSessionsController: MKMapViewDelegate {
 	func mapView(_ mapView: MKMapView, viewFor annotation: MKAnnotation) -> MKAnnotationView? {
-		if annotation is MKUserLocation {
-			return nil
-		}
-
 		if let cluster = annotation as? MKClusterAnnotation {
 			let identifier = "clusterAnnotation"
 			let clusterView = mapView.dequeueReusableAnnotationView(withIdentifier: identifier) as? MKMarkerAnnotationView
@@ -406,25 +393,6 @@ extension ManageActiveSessionsController: MKMapViewDelegate {
 		annotationView.canShowCallout = true
 
 		return annotationView
-	}
-}
-
-// MARK: - CLLocationManagerDelegate
-extension ManageActiveSessionsController: CLLocationManagerDelegate {
-	func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
-		print("Unable to access current location", error.localizedDescription)
-	}
-
-	func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
-		switch manager.authorizationStatus {
-		case .restricted, .denied, .notDetermined:
-			self.locationManager.requestWhenInUseAuthorization()
-		default: break
-		}
-
-		self.locationManager.desiredAccuracy = kCLLocationAccuracyHundredMeters
-		self.locationManager.delegate = self
-		self.locationManager.startUpdatingLocation()
 	}
 }
 
