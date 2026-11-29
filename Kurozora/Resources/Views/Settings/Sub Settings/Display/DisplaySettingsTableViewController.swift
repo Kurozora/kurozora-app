@@ -66,19 +66,20 @@ class DisplaySettingsTableViewController: SubSettingsViewController, TypedSegueH
 	}
 
 	private func automaticDarkThemeOptionsValueText() -> String {
-		if UserSettings.darkThemeOption == DarkThemeOption.automatic.rawValue, KThemeStyle.isSolarNighttime {
-			return L10n.darkUntilSunrise
-		} else if UserSettings.darkThemeOption == DarkThemeOption.automatic.rawValue, !KThemeStyle.isSolarNighttime {
-			return L10n.lightUntilSunset
-		} else if UserSettings.darkThemeOption == DarkThemeOption.custom.rawValue, KThemeStyle.isCustomNighttime {
-			let startDate = UserSettings.darkThemeOptionStart.convertToAMPM()
-			return L10n.darkUntil(startDate)
-		} else if UserSettings.darkThemeOption == DarkThemeOption.custom.rawValue, !KThemeStyle.isCustomNighttime {
+		switch DarkThemeOption.current {
+		case .system:
+			return DarkThemeOption.system.titleValue
+		case .automatic:
+			return KThemeStyle.isSolarNighttime ? L10n.darkUntilSunrise : L10n.lightUntilSunset
+		case .custom:
+			if KThemeStyle.isCustomNighttime {
+				let startDate = UserSettings.darkThemeOptionStart.convertToAMPM()
+				return L10n.darkUntil(startDate)
+			}
+
 			let endDate = UserSettings.darkThemeOptionEnd.convertToAMPM()
 			return L10n.lightUntil(endDate)
 		}
-
-		return ""
 	}
 
 	private func switchAppearanceIfNeeded(using option: AppAppearanceOption) {

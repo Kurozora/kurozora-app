@@ -12,8 +12,7 @@ class AppearanceOptionsViewController: SubSettingsViewController {
 	// MARK: - Properties
 	var datePickerIndexPath: IndexPath?
 	var inputDates: [Date] = [UserSettings.darkThemeOptionStart, UserSettings.darkThemeOptionEnd]
-	let customScheduleOptions: [String] = ["Light Appearance", "Dark Appearance"]
-	let automaticOptions: [String] = ["Sunset to Sunrise", "Custom Schedule"]
+	let customScheduleOptions: [String] = [L10n.lightAppearance, L10n.darkAppearance]
 
 	// MARK: - Initializers
 	init() {
@@ -28,6 +27,8 @@ class AppearanceOptionsViewController: SubSettingsViewController {
 	// MARK: - View
 	override func viewDidLoad() {
 		super.viewDidLoad()
+
+		NotificationCenter.default.addObserver(self, selector: #selector(self.handleAutomaticDarkThemeDidChange), name: .KSAutomaticDarkThemeDidChange, object: nil)
 
 		self.title = L10n.appearanceSchedule
 		self.configureView()
@@ -45,14 +46,19 @@ class AppearanceOptionsViewController: SubSettingsViewController {
 			return IndexPath(row: indexPath.row + 1, section: indexPath.section)
 		}
 	}
+
+	// MARK: - Observers
+	@objc private func handleAutomaticDarkThemeDidChange() {
+		guard DarkThemeOption.current == .automatic else { return }
+		self.tableView.reloadData()
+	}
 }
 
 // MARK: - UITableViewDataSource
 extension AppearanceOptionsViewController {
 	override func numberOfSections(in tableView: UITableView) -> Int {
-		guard let darkThemeOption = DarkThemeOption(rawValue: UserSettings.darkThemeOption) else { return 2 }
-		switch darkThemeOption {
-		case .automatic:
+		switch DarkThemeOption.current {
+		case .system, .automatic:
 			return 2
 		case .custom:
 			return 3
@@ -63,12 +69,11 @@ extension AppearanceOptionsViewController {
 		if section == 0 {
 			return 0
 		} else if section == 1 {
-			return 2
+			return DarkThemeOption.displayOrder.count
 		}
 
-		guard let darkThemeOption = DarkThemeOption(rawValue: UserSettings.darkThemeOption) else { return 0 }
-		switch darkThemeOption {
-		case .automatic:
+		switch DarkThemeOption.current {
+		case .system, .automatic:
 			return 0
 		case .custom:
 			// If datePicker is already present, we add one extra cell for that.
@@ -87,9 +92,9 @@ extension AppearanceOptionsViewController {
 			guard let iconTableViewCell = tableView.dequeueReusableCell(withIdentifier: IconTableViewCell.self, for: indexPath) else {
 				fatalError("Cannot dequeue reusable cell with identifier \(IconTableViewCell.reuseID)")
 			}
-			if let darkThemeOption = DarkThemeOption(rawValue: indexPath.item) {
-				iconTableViewCell.configure(title: self.automaticOptions[indexPath.row])
-				iconTableViewCell.setSelected(darkThemeOption.rawValue == UserSettings.darkThemeOption)
+			if let darkThemeOption = DarkThemeOption.displayOrder[safe: indexPath.row] {
+				iconTableViewCell.configure(title: darkThemeOption.titleValue)
+				iconTableViewCell.setSelected(darkThemeOption == DarkThemeOption.current)
 			}
 			return iconTableViewCell
 		} else if self.datePickerIndexPath == indexPath {
@@ -114,6 +119,8 @@ extension AppearanceOptionsViewController {
 	override func tableView(_ tableView: UITableView, titleForFooterInSection section: Int) -> String? {
 		if section == 0 {
 			return L10n.appearanceScheduleFooter
+		} else if section == 1, DarkThemeOption.current == .automatic, !SolarLocationManager.shared.isAuthorized {
+			return L10n.sunsetToSunriseApproximateFooter
 		}
 		return nil
 	}
@@ -123,8 +130,14 @@ extension AppearanceOptionsViewController {
 extension AppearanceOptionsViewController {
 	override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
 		if indexPath.section == 1 {
-			UserSettings.set(indexPath.item, forKey: .darkThemeOption)
+			guard let darkThemeOption = DarkThemeOption.displayOrder[safe: indexPath.row] else { return }
+			UserSettings.set(darkThemeOption.rawValue, forKey: .darkThemeOption)
 			self.datePickerIndexPath = nil
+
+			if darkThemeOption == .automatic {
+				SolarLocationManager.shared.requestAuthorization()
+			}
+
 			DispatchQueue.main.async {
 				NotificationCenter.default.post(name: .KSAutomaticDarkThemeDidChange, object: nil)
 			}

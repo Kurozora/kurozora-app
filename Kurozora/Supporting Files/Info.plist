@@ -125,6 +125,12 @@
 	<string>$(PRODUCT_NAME) uses Face ID or your device’s passcode so only you can access the app.</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>Copyright © 2018-present Kurozora Kurozora. All rights reserved.</string>
+	<key>NSLocationDefaultAccuracyReduced</key>
+	<true/>
+	<key>NSLocationUsageDescription</key>
+	<string>$(PRODUCT_NAME) uses your approximate location only to switch themes at sunset and sunrise. Without location access, sunrise and sunset are estimated from your time zone and may be off by an hour or more.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>$(PRODUCT_NAME) uses your approximate location only to switch themes at sunset and sunrise. Without location access, sunrise and sunset are estimated from your time zone and may be off by an hour or more.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>$(PRODUCT_NAME) requires access to your photo library to save images.</string>
 	<key>NSPhotoLibraryUsageDescription</key>

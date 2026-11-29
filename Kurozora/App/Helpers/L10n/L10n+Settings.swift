@@ -1919,6 +1919,66 @@ extension L10n {
 			)
 		}
 	}
+	/// The appearance schedule option that follows sunset and sunrise.
+	static var sunsetToSunrise: String {
+		L10n.resolve {
+			String(
+				localized: "Sunset to Sunrise",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The appearance schedule option that switches to the dark appearance at sunset and back at sunrise."
+			)
+		}
+	}
+	/// The appearance schedule option with times the user picks.
+	static var customSchedule: String {
+		L10n.resolve {
+			String(
+				localized: "Custom Schedule",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The appearance schedule option that switches appearance at times the user picks."
+			)
+		}
+	}
+	/// The custom schedule row for the time the light appearance starts.
+	static var lightAppearance: String {
+		L10n.resolve {
+			String(
+				localized: "Light Appearance",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The custom schedule row whose value is the time the light appearance starts."
+			)
+		}
+	}
+	/// The custom schedule row for the time the dark appearance starts.
+	static var darkAppearance: String {
+		L10n.resolve {
+			String(
+				localized: "Dark Appearance",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The custom schedule row whose value is the time the dark appearance starts."
+			)
+		}
+	}
+	/// The footer for the sunset to sunrise option without location access.
+	static var sunsetToSunriseApproximateFooter: String {
+		L10n.resolve {
+			String(
+				localized: "Without location access, sunrise and sunset are estimated from your time zone and may be off by an hour or more.",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The footer under the appearance schedule options when Sunset to Sunrise is selected and location access isn't allowed."
+			)
+		}
+	}
 	/// The appearance schedule value for dark until a specific time.
 	static func darkUntil(_ date: String) -> String {
 		L10n.resolve {

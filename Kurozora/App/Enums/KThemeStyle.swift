@@ -426,32 +426,44 @@ extension KThemeStyle {
 
 	/// Whether it's currently night time.
 	static var isSolarNighttime: Bool {
-		guard let currentUserSession = User.current?.relationships?.accessTokens?.data.first else { return false }
-		guard let userSessionLocation = currentUserSession.relationships.location.data.first else { return false }
-		guard let latitude = userSessionLocation.attributes.latitude else { return false }
-		guard let longitude = userSessionLocation.attributes.longitude else { return false }
-		guard let solar = Solar(coordinate: CLLocationCoordinate2D(latitude: latitude, longitude: longitude)) else { return false }
+		guard let coordinate = SolarLocationManager.shared.coordinate else { return false }
+		guard let solar = Solar(coordinate: coordinate) else { return false }
 		return solar.isNighttime
 	}
 
-	/// Switch between Light and Dark theme according to `sunrise` and `sunset` or custom `start` and `end` time.
+	/// Whether the device currently uses the dark appearance.
+	static var isSystemNighttime: Bool {
+		return UIApplication.sharedKeyWindow?.windowScene?.traitCollection.userInterfaceStyle == .dark
+	}
+
+	/// Switch between Light and Dark theme according to the selected schedule.
 	static func checkAutomaticSchedule() {
-		if UserSettings.automaticDarkTheme, let darkThemeOption = DarkThemeOption(rawValue: UserSettings.darkThemeOption) {
-			if self.isSolarNighttime && darkThemeOption == .automatic && self.current != .night || self.isCustomNighttime && darkThemeOption == .custom && self.current != .night {
-				self.before = self.current
+		guard UserSettings.automaticDarkTheme else { return }
 
-				KThemeStyle.switchTo(style: .night)
-				self.current = .night
-				UserSettings.set(1, forKey: .appearanceOption)
-				NotificationCenter.default.post(name: .KSAppAppearanceDidChange, object: nil, userInfo: ["option": 1])
-			} else if !self.isSolarNighttime && darkThemeOption == .automatic && self.current != .day || !self.isCustomNighttime && darkThemeOption == .custom && self.current != .day {
-				self.before = self.current
+		let isNighttime: Bool
+		switch DarkThemeOption.current {
+		case .system:
+			isNighttime = self.isSystemNighttime
+		case .automatic:
+			isNighttime = self.isSolarNighttime
+		case .custom:
+			isNighttime = self.isCustomNighttime
+		}
 
-				KThemeStyle.switchTo(style: .day)
-				self.current = .day
-				NotificationCenter.default.post(name: .KSAppAppearanceDidChange, object: nil, userInfo: ["option": 0])
-				UserSettings.set(0, forKey: .appearanceOption)
-			}
+		if isNighttime, self.current != .night {
+			self.before = self.current
+
+			KThemeStyle.switchTo(style: .night)
+			self.current = .night
+			UserSettings.set(1, forKey: .appearanceOption)
+			NotificationCenter.default.post(name: .KSAppAppearanceDidChange, object: nil, userInfo: ["option": 1])
+		} else if !isNighttime, self.current != .day {
+			self.before = self.current
+
+			KThemeStyle.switchTo(style: .day)
+			self.current = .day
+			NotificationCenter.default.post(name: .KSAppAppearanceDidChange, object: nil, userInfo: ["option": 0])
+			UserSettings.set(0, forKey: .appearanceOption)
 		}
 	}
 }
