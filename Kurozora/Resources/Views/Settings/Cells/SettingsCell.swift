@@ -8,6 +8,7 @@
 
 import Kingfisher
 import KurozoraKit
+import SwiftTheme
 import UIKit
 
 class SettingsCell: KTableViewCell {
@@ -34,6 +35,30 @@ class SettingsCell: KTableViewCell {
 		return false
 	}
 
+	/// Whether the cell can be selected.
+	private var isEnabled = true
+
+	/// Whether the title shows the tint color like a button.
+	var isTitleTinted = false {
+		didSet {
+			self.primaryLabel?.theme_textColor = self.titleTextColor
+		}
+	}
+
+	/// The color of the title while the cell isn't highlighted.
+	var titleTextColor: ThemeColorPicker {
+		if !self.isEnabled {
+			return KThemePicker.subTextColor.rawValue
+		}
+
+		return self.isTitleTinted ? KThemePicker.tintColor.rawValue : KThemePicker.tableViewCellTitleTextColor.rawValue
+	}
+
+	/// The color of the title while the cell is highlighted.
+	var highlightedTitleTextColor: ThemeColorPicker {
+		return self.isTitleTinted ? KThemePicker.tintColor.rawValue : KThemePicker.tableViewCellSelectedTitleTextColor.rawValue
+	}
+
 	// MARK: - Functions
 	/// Configure the cell with the given title.
 	func configure(title: String?, subtitle: String? = nil, detail: String? = nil, icon: UIImage? = nil, isEnabled: Bool = true) {
@@ -48,7 +73,8 @@ class SettingsCell: KTableViewCell {
 		self.iconImageView?.image = icon
 		self.iconImageViewContainer?.isHidden = icon == nil
 
-		self.primaryLabel?.theme_textColor = isEnabled ? KThemePicker.tableViewCellTitleTextColor.rawValue : KThemePicker.subTextColor.rawValue
+		self.isEnabled = isEnabled
+		self.isTitleTinted = false
 		self.contentView.alpha = isEnabled ? 1.0 : 0.5
 		self.selectionStyle = isEnabled ? .default : .none
 	}

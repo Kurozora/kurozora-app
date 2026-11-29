@@ -263,7 +263,7 @@ extension LibrarySettingsViewController {
 			let isSyncing = LibrarySyncProgress.shared.isSyncing
 			let isEnabled = !isSyncing && KNetworkManager.isConnected
 			cell.configure(title: L10n.syncNow, detail: isSyncing ? L10n.syncingNow : nil)
-			cell.primaryLabel?.theme_textColor = KThemePicker.tintColor.rawValue
+			cell.isTitleTinted = true
 			cell.chevronImageView?.isHidden = true
 			cell.contentView.alpha = isEnabled ? 1.0 : 0.5
 			return cell

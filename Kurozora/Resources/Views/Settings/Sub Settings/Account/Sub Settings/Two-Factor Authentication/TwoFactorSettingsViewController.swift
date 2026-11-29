@@ -259,10 +259,7 @@ extension TwoFactorSettingsViewController {
 			}
 			cell.configure(title: row.title, detail: row.detail, isEnabled: KNetworkManager.isConnected)
 
-			if row.isAction {
-				cell.primaryLabel?.theme_textColor = KThemePicker.tintColor.rawValue
-			}
-
+			cell.isTitleTinted = row.isAction
 			cell.primaryLabel?.font = row.usesMonospacedFont ? .monospacedSystemFont(ofSize: UIFont.labelFontSize, weight: .regular) : .preferredFont(forTextStyle: .body)
 			cell.chevronImageView?.isHidden = true
 			return cell
