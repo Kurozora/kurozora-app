@@ -1,0 +1,2438 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "anime" : {
+      "shouldTranslate" : false
+    },
+    "CFBundleDisplayName" : {
+      "comment" : "Bundle display name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Kurozora"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "CFBundleName" : {
+      "comment" : "Bundle name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Kurozora"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "Kurozora" : {
+      "shouldTranslate" : false
+    },
+    "Library Export" : {
+      "comment" : "The document type name of a Kurozora library export file.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تصدير المكتبة"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "লাইব্রেরি এক্সপোর্ট"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export knihovny"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bibliotekseksport"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mediathek-Export"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Εξαγωγή βιβλιοθήκης"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportación de biblioteca"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportación de biblioteca"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خروجی کتابخانه"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirjaston vienti"
+          }
+        },
+        "fil" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Library Export"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportation de bibliothèque"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ייצוא ספרייה"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लाइब्रेरी एक्सपोर्ट"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Könyvtárexport"
+          }
+        },
+        "hy" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Գրադարանի արտահանում"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ekspor Pustaka"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esportazione libreria"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ライブラリのエクスポート"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보관함 내보내기"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eksport Pustaka"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bibliotekeksport"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bibliotheekexport"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eksport biblioteki"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportação da biblioteca"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportação da biblioteca"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export de bibliotecă"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Экспорт библиотеки"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biblioteksexport"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "தொகுப்பு ஏற்றுமதி"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "లైబ్రరీ ఎక్స్‌పోర్ట్"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ไฟล์ส่งออกคลัง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kitaplık Dışa Aktarımı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Експорт медіатеки"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لائبریری ایکسپورٹ"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bản xuất thư viện"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "资料库导出"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "收藏庫匯出"
+          }
+        }
+      }
+    },
+    "NSAppleMusicUsageDescription" : {
+      "comment" : "Privacy - Media Library Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يحتاج Kurozora إلى الوصول إلى مكتبة Apple Music لديك لتتمكن من إضافة أغاني الأنمي مباشرةً من داخل التطبيق. ويمكنك أيضًا الاستماع إلى النسخة الكاملة من الأغاني بدلًا من المقطع التجريبي."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora-কে আপনার Apple Music লাইব্রেরিতে অ্যাক্সেস দিতে হবে, যাতে আপনি অ্যাপের ভেতর থেকেই সরাসরি অ্যানিমে গান যোগ করতে পারেন। প্রিভিউয়ের বদলে গানগুলোর পূর্ণ সংস্করণও শুনতে পারবেন।"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora potřebuje přístup k vaší knihovně Apple Music, abyste mohli přidávat anime písně přímo z aplikace. Písně si také můžete poslechnout celé místo ukázky."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora skal have adgang til dit Apple Music-bibliotek, så du kan tilføje animesange direkte fra appen. Du kan også lytte til hele sangene i stedet for et uddrag."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora benötigt Zugriff auf deine Apple Music-Mediathek, damit du Anime-Songs direkt in der App hinzufügen kannst. Außerdem kannst du die Songs in voller Länge statt nur als Vorschau hören."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το Kurozora χρειάζεται πρόσβαση στη βιβλιοθήκη σας στο Apple Music, για να προσθέτετε τραγούδια anime απευθείας μέσα από την εφαρμογή. Μπορείτε επίσης να ακούτε ολόκληρα τα τραγούδια αντί για το απόσπασμα."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Kurozora requires access to your Apple Music library so you can add anime songs directly from within the app. You can also listen to the full version of the songs instead of the preview version."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora necesita acceder a tu biblioteca de Apple Music para que puedas añadir canciones de anime directamente desde la app. También podrás escuchar las canciones completas en lugar del avance."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora necesita acceder a tu biblioteca de Apple Music para que puedas agregar canciones de anime directamente desde la app. También podrás escuchar las canciones completas en lugar del avance."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora برای افزودن آهنگ‌های انیمه مستقیماً از داخل برنامه به دسترسی به کتابخانهٔ Apple Music شما نیاز دارد. همچنین می‌توانید نسخهٔ کامل آهنگ‌ها را به‌جای پیش‌نمایش گوش دهید."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora tarvitsee pääsyn Apple Music ‑kirjastoosi, jotta voit lisätä animekappaleita suoraan apista. Voit myös kuunnella kappaleet kokonaan esikatselun sijaan."
+          }
+        },
+        "fil" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kailangan ng Kurozora ng access sa iyong Apple Music library para makapagdagdag ka ng mga anime song direkta mula sa app. Mapapakinggan mo rin ang buong bersyon ng mga kanta sa halip na preview lang."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora a besoin d’accéder à ta bibliothèque Apple Music pour que tu puisses ajouter des chansons d’anime directement depuis l’app. Tu peux aussi écouter les chansons en entier plutôt qu’un extrait."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora צריכה גישה לספריית Apple Music שלך כדי שתוכלו להוסיף שירי אנימה ישירות מתוך האפליקציה. אפשר גם להאזין לשירים המלאים במקום לקטע הטעימה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora को आपकी Apple Music लाइब्रेरी का एक्सेस चाहिए, ताकि आप ऐप के अंदर से ही सीधे एनीमे गाने जोड़ सकें। आप प्रीव्यू की जगह गानों का पूरा वर्ज़न भी सुन सकते हैं।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Kurozorának hozzáférésre van szüksége az Apple Music-könyvtáradhoz, hogy közvetlenül az appból adhass hozzá animedalokat. A dalokat előzetes helyett teljes hosszukban is meghallgathatod."
+          }
+        },
+        "hy" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora-ին անհրաժեշտ է մուտք ձեր Apple Music գրադարան, որպեսզի կարողանաք անիմե երգեր ավելացնել անմիջապես հավելվածից։ Կարող եք նաև լսել երգերի ամբողջական տարբերակը՝ նախադիտման փոխարեն։"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora memerlukan akses ke pustaka Apple Music Anda agar Anda bisa menambahkan lagu anime langsung dari dalam app. Anda juga bisa mendengarkan versi lengkap lagu, bukan hanya pratinjau."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora ha bisogno di accedere alla tua libreria di Apple Music per permetterti di aggiungere canzoni anime direttamente dall'app. Puoi anche ascoltare le canzoni complete invece dell'anteprima."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozoraがアプリ内からアニメソングを直接追加できるよう、Apple Musicライブラリへのアクセスが必要です。プレビューではなく、曲をフルで聴くこともできます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앱에서 바로 애니메이션 노래를 추가할 수 있도록 Kurozora가 Apple Music 보관함에 접근해야 합니다. 미리 듣기 대신 노래 전체를 들을 수도 있습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora memerlukan akses kepada pustaka Apple Music anda supaya anda boleh menambah lagu anime terus dari dalam app. Anda juga boleh mendengar versi penuh lagu dan bukan sekadar pratonton."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora trenger tilgang til Apple Music-biblioteket ditt slik at du kan legge til animesanger rett fra appen. Du kan også høre hele sangene i stedet for et utdrag."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora heeft toegang tot je Apple Music-bibliotheek nodig zodat je animenummers direct vanuit de app kunt toevoegen. Je kunt de nummers ook volledig beluisteren in plaats van alleen een voorvertoning."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora potrzebuje dostępu do Twojej biblioteki Apple Music, aby można było dodawać piosenki z anime bezpośrednio w aplikacji. Możesz też słuchać pełnych wersji utworów zamiast fragmentów."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Kurozora precisa acessar sua biblioteca do Apple Music para que você possa adicionar músicas de anime direto do app. Você também pode ouvir as músicas completas em vez da prévia."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Kurozora precisa de aceder à tua biblioteca do Apple Music para poderes adicionar músicas de anime diretamente na app. Também podes ouvir as músicas completas em vez da pré-visualização."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora are nevoie de acces la biblioteca ta Apple Music ca să poți adăuga melodii anime direct din aplicație. Poți asculta și versiunea completă a melodiilor în loc de previzualizare."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora нужен доступ к вашей медиатеке Apple Music, чтобы вы могли добавлять песни из аниме прямо в приложении. Вы также сможете слушать песни целиком, а не только отрывок."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora behöver åtkomst till ditt Apple Music-bibliotek så att du kan lägga till animelåtar direkt från appen. Du kan också lyssna på hela låtarna i stället för en förhandsvisning."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ஆப்பிலிருந்தே நேரடியாக அனிமே பாடல்களைச் சேர்க்க, Kurozora-வுக்கு உங்கள் Apple Music தொகுப்புக்கான அணுகல் தேவை. முன்னோட்டத்திற்குப் பதிலாக பாடல்களின் முழுப் பதிப்பையும் கேட்கலாம்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "యాప్ నుండే నేరుగా అనిమే పాటలను జోడించడానికి Kurozoraకి మీ Apple Music లైబ్రరీ యాక్సెస్ అవసరం. ప్రివ్యూకి బదులుగా పాటల పూర్తి వెర్షన్‌ను కూడా వినవచ్చు."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora ต้องเข้าถึงคลัง Apple Music ของคุณเพื่อให้คุณเพิ่มเพลงอนิเมะได้โดยตรงจากในแอป และยังฟังเพลงเต็มแทนตัวอย่างได้ด้วย"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora'nın, uygulamanın içinden doğrudan anime şarkıları ekleyebilmeniz için Apple Music arşivinize erişmesi gerekir. Şarkıların önizleme yerine tam sürümünü de dinleyebilirsiniz."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora потрібен доступ до вашої медіатеки Apple Music, щоб ви могли додавати пісні з аніме прямо в застосунку. Ви також зможете слухати пісні повністю, а не лише уривок."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora کو آپ کی Apple Music لائبریری تک رسائی درکار ہے تاکہ آپ ایپ کے اندر سے ہی اینیمے گانے شامل کر سکیں۔ آپ پیش نظارہ کے بجائے گانوں کا مکمل ورژن بھی سن سکتے ہیں۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora cần truy cập thư viện Apple Music của bạn để bạn có thể thêm bài hát anime ngay trong ứng dụng. Bạn cũng có thể nghe toàn bộ bài hát thay vì bản nghe thử."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora 需要访问你的 Apple Music 资料库，以便你直接在 App 内添加动画歌曲。你还可以收听完整歌曲，而不只是试听片段。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora 需要取用你的 Apple Music 資料庫，讓你直接在 App 內加入動畫歌曲。你也能收聽完整歌曲，而不只是試聽片段。"
+          }
+        }
+      }
+    },
+    "NSCalendarsUsageDescription" : {
+      "comment" : "Privacy - Calendars Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يحتاج Kurozora إلى الوصول إلى تقويمك لإنشاء أحداث عند الاشتراك في التذكيرات داخل التطبيق."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "অ্যাপে রিমাইন্ডারে সাবস্ক্রাইব করলে ইভেন্ট তৈরি করতে Kurozora-কে আপনার ক্যালেন্ডারে অ্যাক্সেস দিতে হবে।"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora potřebuje přístup k vašemu kalendáři, aby mohla vytvářet události, když v aplikaci odebíráte připomínky."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora skal have adgang til din kalender for at kunne oprette begivenheder, når du abonnerer på påmindelser i appen."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora benötigt Zugriff auf deinen Kalender, um Termine zu erstellen, wenn du in der App Erinnerungen abonnierst."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το Kurozora χρειάζεται πρόσβαση στο ημερολόγιό σας για να δημιουργεί συμβάντα όταν εγγράφεστε σε υπενθυμίσεις στην εφαρμογή."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Kurozora requires access to your calendar so it can create events when subscribing to reminders in the app."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora necesita acceder a tu calendario para crear eventos cuando te suscribes a recordatorios en la app."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora necesita acceder a tu calendario para crear eventos cuando te suscribes a recordatorios en la app."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora برای ایجاد رویداد هنگام اشتراک در یادآورهای برنامه به دسترسی به تقویم شما نیاز دارد."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora tarvitsee pääsyn kalenteriisi, jotta se voi luoda tapahtumia, kun tilaat muistutuksia apissa."
+          }
+        },
+        "fil" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kailangan ng Kurozora ng access sa iyong kalendaryo para makagawa ng mga event kapag nag-subscribe ka sa mga paalala sa app."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora a besoin d’accéder à ton calendrier pour créer des événements quand tu t’abonnes à des rappels dans l’app."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora צריכה גישה ללוח השנה שלך כדי ליצור אירועים כשנרשמים לתזכורות באפליקציה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ऐप में रिमाइंडर सब्सक्राइब करने पर इवेंट बनाने के लिए Kurozora को आपके कैलेंडर का एक्सेस चाहिए।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Kurozorának hozzáférésre van szüksége a naptáradhoz, hogy eseményeket hozzon létre, amikor emlékeztetőkre iratkozol fel az appban."
+          }
+        },
+        "hy" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora-ին անհրաժեշտ է մուտք ձեր օրացույց, որպեսզի իրադարձություններ ստեղծի, երբ բաժանորդագրվում եք հավելվածի հիշեցումներին։"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora memerlukan akses ke kalender Anda untuk membuat acara saat Anda berlangganan pengingat di app."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora ha bisogno di accedere al tuo calendario per creare eventi quando ti iscrivi ai promemoria nell'app."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アプリでリマインダーを登録したときにイベントを作成するため、Kurozoraはカレンダーへのアクセスを必要とします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앱에서 리마인더를 구독할 때 이벤트를 만들 수 있도록 Kurozora가 캘린더에 접근해야 합니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora memerlukan akses kepada kalendar anda untuk mencipta acara apabila anda melanggan peringatan dalam app."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora trenger tilgang til kalenderen din for å lage hendelser når du abonnerer på påminnelser i appen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora heeft toegang tot je agenda nodig om afspraken aan te maken wanneer je je in de app abonneert op herinneringen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora potrzebuje dostępu do Twojego kalendarza, aby tworzyć wydarzenia, gdy subskrybujesz przypomnienia w aplikacji."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Kurozora precisa acessar seu calendário para criar eventos quando você assina lembretes no app."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Kurozora precisa de aceder ao teu calendário para criar eventos quando subscreves lembretes na app."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora are nevoie de acces la calendarul tău pentru a crea evenimente când te abonezi la mementouri în aplicație."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora нужен доступ к вашему календарю, чтобы создавать события, когда вы подписываетесь на напоминания в приложении."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora behöver åtkomst till din kalender för att skapa händelser när du prenumererar på påminnelser i appen."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ஆப்பில் நினைவூட்டல்களுக்குக் குழுசேரும்போது நிகழ்வுகளை உருவாக்க, Kurozora-வுக்கு உங்கள் காலெண்டருக்கான அணுகல் தேவை."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "యాప్‌లో రిమైండర్‌లకు సబ్‌స్క్రైబ్ చేసినప్పుడు ఈవెంట్‌లను సృష్టించడానికి Kurozoraకి మీ క్యాలెండర్ యాక్సెస్ అవసరం."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora ต้องเข้าถึงปฏิทินของคุณเพื่อสร้างกิจกรรมเมื่อคุณติดตามการเตือนในแอป"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora'nın, uygulamada hatırlatıcılara abone olduğunuzda etkinlik oluşturabilmesi için takviminize erişmesi gerekir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora потрібен доступ до вашого календаря, щоб створювати події, коли ви підписуєтеся на нагадування в застосунку."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ایپ میں یاد دہانیوں کو سبسکرائب کرنے پر ایونٹس بنانے کے لیے Kurozora کو آپ کے کیلنڈر تک رسائی درکار ہے۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora cần truy cập lịch của bạn để tạo sự kiện khi bạn đăng ký lời nhắc trong ứng dụng."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora 需要访问你的日历，以便在你于 App 中订阅提醒时创建日程。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora 需要取用你的行事曆，以便在你於 App 中訂閱提醒時建立行程。"
+          }
+        }
+      }
+    },
+    "NSCameraUsageDescription" : {
+      "comment" : "Privacy - Camera Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يحتاج Kurozora إلى الوصول إلى كاميرا هاتفك لتتمكن من التقاط صور تستخدمها صورةً لملفك الشخصي أو تشاركها في التطبيق."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "প্রোফাইল ছবি হিসেবে ব্যবহার করতে বা অ্যাপে শেয়ার করতে ছবি তোলার জন্য Kurozora-কে আপনার ফোনের ক্যামেরায় অ্যাক্সেস দিতে হবে।"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora potřebuje přístup k fotoaparátu vašeho telefonu, abyste mohli pořizovat fotky pro profilový obrázek nebo ke sdílení v aplikaci."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora skal have adgang til din telefons kamera, så du kan tage billeder til dit profilbillede eller dele dem i appen."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora benötigt Zugriff auf die Kamera deines Telefons, damit du Fotos für dein Profilbild aufnehmen oder in der App teilen kannst."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το Kurozora χρειάζεται πρόσβαση στην κάμερα του τηλεφώνου σας, για να τραβάτε φωτογραφίες για την εικόνα προφίλ σας ή για κοινοποίηση στην εφαρμογή."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Kurozora requires access to your phone’s camera so you can take pictures to use as your profile image or share in the app."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora necesita acceder a la cámara de tu teléfono para que puedas hacer fotos y usarlas como imagen de perfil o compartirlas en la app."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora necesita acceder a la cámara de tu teléfono para que puedas tomar fotos y usarlas como imagen de perfil o compartirlas en la app."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora به دسترسی به دوربین گوشی شما نیاز دارد تا بتوانید عکس بگیرید و از آن به‌عنوان تصویر نمایه استفاده کنید یا در برنامه به اشتراک بگذارید."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora tarvitsee pääsyn puhelimesi kameraan, jotta voit ottaa kuvia profiilikuvaksi tai jaettavaksi apissa."
+          }
+        },
+        "fil" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kailangan ng Kurozora ng access sa camera ng iyong phone para makakuha ka ng mga larawan na gagamitin bilang profile image o ibabahagi sa app."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora a besoin d’accéder à l’appareil photo de ton téléphone pour que tu puisses prendre des photos à utiliser comme image de profil ou à partager dans l’app."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora צריכה גישה למצלמה של הטלפון שלך כדי שתוכלו לצלם תמונות לשימוש כתמונת פרופיל או לשיתוף באפליקציה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्रोफ़ाइल इमेज के लिए या ऐप में शेयर करने के लिए फ़ोटो लेने के लिए Kurozora को आपके फ़ोन के कैमरे का एक्सेस चाहिए।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Kurozorának hozzáférésre van szüksége a telefonod kamerájához, hogy fotókat készíthess profilképnek vagy megosztásra az appban."
+          }
+        },
+        "hy" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora-ին անհրաժեշտ է մուտք ձեր հեռախոսի տեսախցիկ, որպեսզի կարողանաք լուսանկարներ անել՝ որպես պրոֆիլի նկար օգտագործելու կամ հավելվածում կիսվելու համար։"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora memerlukan akses ke kamera ponsel Anda agar Anda bisa mengambil foto untuk dijadikan gambar profil atau dibagikan di app."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora ha bisogno di accedere alla fotocamera del tuo telefono per permetterti di scattare foto da usare come immagine del profilo o da condividere nell'app."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プロフィール画像にしたりアプリで共有したりする写真を撮れるよう、Kurozoraは電話のカメラへのアクセスを必要とします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "프로필 이미지로 사용하거나 앱에서 공유할 사진을 찍을 수 있도록 Kurozora가 휴대폰 카메라에 접근해야 합니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora memerlukan akses kepada kamera telefon anda supaya anda boleh mengambil gambar untuk dijadikan imej profil atau dikongsi dalam app."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora trenger tilgang til telefonens kamera slik at du kan ta bilder til profilbildet ditt eller dele dem i appen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora heeft toegang tot de camera van je telefoon nodig zodat je foto's kunt maken voor je profielfoto of om te delen in de app."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora potrzebuje dostępu do aparatu w telefonie, aby można było robić zdjęcia do obrazka profilowego lub udostępniać je w aplikacji."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Kurozora precisa acessar a câmera do seu celular para que você possa tirar fotos e usá-las como imagem de perfil ou compartilhar no app."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Kurozora precisa de aceder à câmara do teu telemóvel para poderes tirar fotografias para a imagem de perfil ou partilhar na app."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora are nevoie de acces la camera telefonului tău ca să poți face fotografii pe care să le folosești ca imagine de profil sau să le distribui în aplicație."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora нужен доступ к камере вашего телефона, чтобы вы могли делать фото для изображения профиля или делиться ими в приложении."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora behöver åtkomst till telefonens kamera så att du kan ta bilder att använda som profilbild eller dela i appen."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "சுயவிவரப் படமாகப் பயன்படுத்த அல்லது ஆப்பில் பகிர புகைப்படங்கள் எடுக்க, Kurozora-வுக்கு உங்கள் ஃபோன் கேமராவுக்கான அணுகல் தேவை."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ప్రొఫైల్ చిత్రంగా ఉపయోగించడానికి లేదా యాప్‌లో షేర్ చేయడానికి ఫోటోలు తీయడానికి Kurozoraకి మీ ఫోన్ కెమెరా యాక్సెస్ అవసరం."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora ต้องเข้าถึงกล้องในโทรศัพท์ของคุณเพื่อให้คุณถ่ายภาพไว้ใช้เป็นรูปโปรไฟล์หรือแชร์ในแอปได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora'nın, profil resmi olarak kullanmak veya uygulamada paylaşmak üzere fotoğraf çekebilmeniz için telefonunuzun kamerasına erişmesi gerekir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora потрібен доступ до камери вашого телефона, щоб ви могли фотографувати для зображення профілю або ділитися фото в застосунку."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پروفائل تصویر کے طور پر استعمال کرنے یا ایپ میں شیئر کرنے کے لیے تصاویر لینے کی غرض سے Kurozora کو آپ کے فون کے کیمرے تک رسائی درکار ہے۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora cần truy cập camera điện thoại của bạn để bạn có thể chụp ảnh làm ảnh hồ sơ hoặc chia sẻ trong ứng dụng."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora 需要访问你手机的相机，以便你拍摄照片用作个人资料图片或在 App 中分享。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora 需要取用你手機的相機，讓你拍攝照片作為個人檔案圖片或在 App 中分享。"
+          }
+        }
+      }
+    },
+    "NSFaceIDUsageDescription" : {
+      "comment" : "Privacy - Face ID Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يستخدم Kurozora بصمة الوجه أو رمز دخول جهازك حتى لا يتمكن أحد غيرك من الوصول إلى التطبيق."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "শুধু আপনিই যেন অ্যাপটি খুলতে পারেন, সে জন্য Kurozora Face ID বা আপনার ডিভাইসের পাসকোড ব্যবহার করে।"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora používá Face ID nebo kód vašeho zařízení, aby k aplikaci měli přístup jen vy."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora bruger Face ID eller din enheds adgangskode, så kun du kan åbne appen."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora verwendet Face ID oder den Code deines Geräts, damit nur du auf die App zugreifen kannst."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το Kurozora χρησιμοποιεί το Face ID ή τον κωδικό της συσκευής σας, ώστε μόνο εσείς να έχετε πρόσβαση στην εφαρμογή."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Kurozora uses Face ID or your device’s passcode so only you can access the app."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora usa Face ID o el código de tu dispositivo para que solo tú puedas acceder a la app."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora usa Face ID o el código de tu dispositivo para que solo tú puedas acceder a la app."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora از Face ID یا رمز دستگاه شما استفاده می‌کند تا فقط خودتان بتوانید به برنامه دسترسی داشته باشید."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora käyttää Face ID:tä tai laitteesi pääsykoodia, jotta vain sinä pääset appiin."
+          }
+        },
+        "fil" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ginagamit ng Kurozora ang Face ID o ang passcode ng iyong device para ikaw lang ang makapasok sa app."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora utilise Face ID ou le code de ton appareil pour que personne d’autre que toi ne puisse accéder à l’app."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora משתמשת ב-Face ID או בקוד הגישה של המכשיר כדי שרק לך תהיה גישה לאפליקציה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora Face ID या आपके डिवाइस के पासकोड का इस्तेमाल करता है, ताकि सिर्फ़ आप ही ऐप खोल सकें।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Kurozora a Face ID-t vagy az eszközöd jelkódját használja, hogy csak te férhess hozzá az apphoz."
+          }
+        },
+        "hy" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora-ն օգտագործում է Face ID կամ ձեր սարքի գաղտնաբառը, որպեսզի միայն դուք կարողանաք մուտք գործել հավելված։"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora menggunakan Face ID atau kode sandi perangkat Anda agar hanya Anda yang bisa mengakses app."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora usa Face ID o il codice del tuo dispositivo per far sì che solo tu possa accedere all'app."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozoraは、あなただけがアプリにアクセスできるよう、Face IDまたはデバイスのパスコードを使用します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora는 본인만 앱에 접근할 수 있도록 Face ID 또는 기기 암호를 사용합니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora menggunakan Face ID atau kod laluan peranti anda supaya hanya anda yang boleh mengakses app."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora bruker Face ID eller enhetens kode slik at bare du får tilgang til appen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora gebruikt Face ID of de toegangscode van je apparaat zodat alleen jij toegang hebt tot de app."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora używa Face ID lub kodu urządzenia, aby dostęp do aplikacji był tylko dla Ciebie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Kurozora usa o Face ID ou o código do seu dispositivo para que só você possa acessar o app."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Kurozora usa o Face ID ou o código do teu dispositivo para que só tu possas aceder à app."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora folosește Face ID sau codul dispozitivului tău ca doar tu să poți accesa aplicația."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora использует Face ID или код-пароль вашего устройства, чтобы только вы могли открыть приложение."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora använder Face ID eller enhetens lösenkod så att bara du kan öppna appen."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "நீங்கள் மட்டுமே ஆப்பை அணுக, Kurozora Face ID அல்லது உங்கள் சாதனத்தின் கடவுக்குறியீட்டைப் பயன்படுத்துகிறது."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "మీరు మాత్రమే యాప్‌ను యాక్సెస్ చేయగలిగేలా Kurozora Face ID లేదా మీ పరికర పాస్‌కోడ్‌ను ఉపయోగిస్తుంది."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora ใช้ Face ID หรือรหัสของอุปกรณ์เพื่อให้มีแค่คุณที่เข้าถึงแอปได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora, uygulamaya yalnızca sizin erişebilmeniz için Face ID'yi veya aygıtınızın parolasını kullanır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora використовує Face ID або код-пароль вашого пристрою, щоб лише ви мали доступ до застосунку."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora آپ کے آلے کا Face ID یا پاس کوڈ استعمال کرتا ہے تاکہ صرف آپ ہی ایپ تک رسائی حاصل کر سکیں۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora dùng Face ID hoặc mật mã thiết bị để chỉ bạn mới truy cập được ứng dụng."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora 使用面容 ID 或设备密码，确保只有你能访问 App。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora 使用 Face ID 或裝置密碼，確保只有你能取用 App。"
+          }
+        }
+      }
+    },
+    "NSHumanReadableCopyright" : {
+      "comment" : "Copyright (human-readable)",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حقوق النشر © 2018-الآن Kurozora. جميع الحقوق محفوظة."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "কপিরাইট © 2018-বর্তমান Kurozora। সর্বস্বত্ব সংরক্ষিত।"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copyright © 2018-současnost Kurozora. Všechna práva vyhrazena."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copyright © 2018-nu Kurozora. Alle rettigheder forbeholdes."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copyright © 2018-heute Kurozora. Alle Rechte vorbehalten."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Πνευματικά δικαιώματα © 2018-σήμερα Kurozora. Με την επιφύλαξη παντός δικαιώματος."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Copyright © 2018-present Kurozora. All rights reserved."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copyright © 2018-actualidad Kurozora. Todos los derechos reservados."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copyright © 2018-actualidad Kurozora. Todos los derechos reservados."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حق نشر © 2018-اکنون Kurozora. تمامی حقوق محفوظ است."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copyright © 2018-nykyhetki Kurozora. Kaikki oikeudet pidätetään."
+          }
+        },
+        "fil" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copyright © 2018-kasalukuyan Kurozora. Nakalaan ang lahat ng karapatan."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copyright © 2018-aujourd’hui Kurozora. Tous droits réservés."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "זכויות יוצרים © 2018-היום Kurozora. כל הזכויות שמורות."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कॉपीराइट © 2018-वर्तमान Kurozora. सर्वाधिकार सुरक्षित।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copyright © 2018-napjainkig Kurozora. Minden jog fenntartva."
+          }
+        },
+        "hy" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Հեղինակային իրավունք © 2018-այժմ Kurozora։ Բոլոր իրավունքները պաշտպանված են։"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hak Cipta © 2018-sekarang Kurozora. Semua hak dilindungi undang-undang."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copyright © 2018-oggi Kurozora. Tutti i diritti riservati."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copyright © 2018-現在 Kurozora. 無断転載を禁じます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copyright © 2018-현재 Kurozora. 모든 권리 보유."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hak Cipta © 2018-kini Kurozora. Hak cipta terpelihara."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copyright © 2018-nå Kurozora. Med enerett."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copyright © 2018-heden Kurozora. Alle rechten voorbehouden."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copyright © 2018-obecnie Kurozora. Wszelkie prawa zastrzeżone."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copyright © 2018-presente Kurozora. Todos os direitos reservados."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copyright © 2018-presente Kurozora. Todos os direitos reservados."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copyright © 2018-prezent Kurozora. Toate drepturile rezervate."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2018-настоящее время Kurozora. Все права защищены."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copyright © 2018-nu Kurozora. Alla rättigheter förbehållna."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "பதிப்புரிமை © 2018-தற்போது Kurozora. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "కాపీరైట్ © 2018-ప్రస్తుతం Kurozora. సర్వహక్కులు ప్రత్యేకించబడినవి."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ลิขสิทธิ์ © 2018-ปัจจุบัน Kurozora สงวนลิขสิทธิ์"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Telif Hakkı © 2018-günümüz Kurozora. Tüm hakları saklıdır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2018-сьогодні Kurozora. Усі права захищено."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کاپی رائٹ © 2018-تاحال Kurozora۔ جملہ حقوق محفوظ ہیں۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bản quyền © 2018-nay Kurozora. Bảo lưu mọi quyền."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "版权所有 © 2018-至今 Kurozora。保留所有权利。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "版權所有 © 2018-至今 Kurozora。保留一切權利。"
+          }
+        }
+      }
+    },
+    "NSLocationUsageDescription" : {
+      "comment" : "Privacy - Location Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يستخدم Kurozora موقعك التقريبي فقط لتبديل السمات عند الغروب والشروق. بدون الوصول إلى الموقع، يُقدَّر وقتا الشروق والغروب من منطقتك الزمنية وقد يختلفان بساعة أو أكثر."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora শুধু সূর্যাস্ত ও সূর্যোদয়ে থিম বদলাতে আপনার আনুমানিক লোকেশন ব্যবহার করে। লোকেশন অ্যাক্সেস ছাড়া সূর্যোদয় ও সূর্যাস্তের সময় আপনার টাইম জোন থেকে অনুমান করা হয় এবং এক ঘণ্টা বা তার বেশি এদিক-ওদিক হতে পারে।"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora používá vaši přibližnou polohu jen k přepínání motivů při západu a východu slunce. Bez přístupu k poloze se východ a západ slunce odhadují podle vašeho časového pásma a mohou se lišit o hodinu i více."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora bruger kun din omtrentlige lokalitet til at skifte tema ved solnedgang og solopgang. Uden adgang til lokalitet anslås solopgang og solnedgang ud fra din tidszone og kan afvige med en time eller mere."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora verwendet deinen ungefähren Standort nur, um Themes bei Sonnenuntergang und Sonnenaufgang zu wechseln. Ohne Standortzugriff werden Sonnenauf- und -untergang anhand der Zeitzone geschätzt und können um eine Stunde oder mehr abweichen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το Kurozora χρησιμοποιεί την κατά προσέγγιση τοποθεσία σας μόνο για να αλλάζει θέματα στη δύση και την ανατολή του ηλίου. Χωρίς πρόσβαση στην τοποθεσία, η ανατολή και η δύση του ηλίου εκτιμώνται από τη ζώνη ώρας σας και μπορεί να αποκλίνουν κατά μία ώρα ή περισσότερο."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Kurozora uses your approximate location only to switch themes at sunset and sunrise. Without location access, sunrise and sunset are estimated from your time zone and may be off by an hour or more."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora usa tu ubicación aproximada solo para cambiar de tema al atardecer y al amanecer. Sin acceso a la ubicación, el amanecer y el atardecer se calculan a partir de tu zona horaria y pueden variar una hora o más."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora usa tu ubicación aproximada solo para cambiar de tema al atardecer y al amanecer. Sin acceso a la ubicación, el amanecer y el atardecer se calculan a partir de tu zona horaria y pueden variar una hora o más."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora از موقعیت مکانی تقریبی شما فقط برای تغییر پوسته هنگام غروب و طلوع آفتاب استفاده می‌کند. بدون دسترسی به موقعیت مکانی، زمان طلوع و غروب آفتاب از روی منطقهٔ زمانی شما تخمین زده می‌شود و ممکن است یک ساعت یا بیشتر اختلاف داشته باشد."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora käyttää likimääräistä sijaintiasi vain teeman vaihtamiseen auringonlaskun ja -nousun aikaan. Ilman sijainnin käyttöoikeutta auringonnousu ja -lasku arvioidaan aikavyöhykkeesi perusteella, ja ne voivat heittää tunnin tai enemmän."
+          }
+        },
+        "fil" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ginagamit lang ng Kurozora ang iyong tinatayang lokasyon para magpalit ng tema sa paglubog at pagsikat ng araw. Kung walang access sa lokasyon, tinatantya ang pagsikat at paglubog ng araw batay sa iyong time zone at maaaring malayo nang isang oras o higit pa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora utilise ta position approximative uniquement pour changer de thème au coucher et au lever du soleil. Sans accès à la localisation, le lever et le coucher du soleil sont estimés d’après le fuseau horaire et peuvent être décalés d’une heure ou plus."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora משתמשת במיקום המשוער שלך רק כדי להחליף ערכות נושא בשקיעה ובזריחה. ללא גישה למיקום, הזריחה והשקיעה מוערכות לפי אזור הזמן ועשויות לסטות בשעה או יותר."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora आपकी अनुमानित लोकेशन का इस्तेमाल सिर्फ़ सूर्यास्त और सूर्योदय पर थीम बदलने के लिए करता है। लोकेशन एक्सेस के बिना, सूर्योदय और सूर्यास्त का समय आपके टाइम ज़ोन से अनुमानित किया जाता है और इसमें एक घंटे या उससे ज़्यादा का अंतर हो सकता है।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Kurozora a hozzávetőleges helyzetedet csak arra használja, hogy napnyugtakor és napkeltekor témát váltson. Helyhozzáférés nélkül a napkelte és a napnyugta az időzóna alapján becsült, és egy órával vagy többel is eltérhet."
+          }
+        },
+        "hy" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora-ն ձեր մոտավոր տեղադրությունն օգտագործում է միայն մայրամուտին և արևածագին թեմաները փոխելու համար։ Առանց տեղորոշման հասանելիության՝ արևածագն ու մայրամուտը գնահատվում են ձեր ժամային գոտու հիման վրա և կարող են տարբերվել մեկ ժամով կամ ավելի։"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora hanya menggunakan perkiraan lokasi Anda untuk mengganti tema saat matahari terbenam dan terbit. Tanpa akses lokasi, waktu matahari terbit dan terbenam diperkirakan dari zona waktu Anda dan bisa meleset satu jam atau lebih."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora usa la tua posizione approssimativa solo per cambiare tema al tramonto e all'alba. Senza accesso alla posizione, alba e tramonto vengono stimati in base al fuso orario e possono variare di un'ora o più."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozoraは、日の入りと日の出にテーマを切り替えるためだけに、おおよその位置情報を使用します。位置情報へのアクセスがない場合、日の出と日の入りの時刻はタイムゾーンから推定されるため、1時間以上ずれることがあります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora는 일몰과 일출에 테마를 전환하는 데에만 대략적인 위치를 사용합니다. 위치 접근 권한이 없으면 일출과 일몰 시간을 시간대로 추정하므로 1시간 이상 차이가 날 수 있습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora hanya menggunakan anggaran lokasi anda untuk menukar tema ketika matahari terbenam dan terbit. Tanpa akses lokasi, waktu matahari terbit dan terbenam dianggarkan berdasarkan zon waktu anda dan mungkin tersasar sejam atau lebih."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora bruker bare den omtrentlige posisjonen din til å bytte tema ved solnedgang og soloppgang. Uten tilgang til posisjon anslås soloppgang og solnedgang ut fra tidssonen, og de kan avvike med en time eller mer."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora gebruikt je geschatte locatie alleen om bij zonsondergang en zonsopgang van thema te wisselen. Zonder toegang tot je locatie worden zonsopgang en zonsondergang geschat op basis van je tijdzone en kunnen een uur of meer afwijken."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora używa Twojej przybliżonej lokalizacji tylko do zmiany motywu o zachodzie i wschodzie słońca. Bez dostępu do lokalizacji wschód i zachód słońca są szacowane na podstawie strefy czasowej i mogą różnić się o godzinę lub więcej."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Kurozora usa sua localização aproximada só para trocar de tema no pôr e no nascer do sol. Sem acesso à localização, o nascer e o pôr do sol são estimados pelo seu fuso horário e podem variar em uma hora ou mais."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Kurozora usa a tua localização aproximada apenas para mudar de tema ao pôr e ao nascer do sol. Sem acesso à localização, o nascer e o pôr do sol são estimados a partir do fuso horário e podem variar uma hora ou mais."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora folosește locația ta aproximativă doar pentru a schimba tema la apus și la răsărit. Fără acces la localizare, răsăritul și apusul sunt estimate după fusul orar și pot fi decalate cu o oră sau mai mult."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora использует ваше приблизительное местоположение только для смены темы на закате и рассвете. Без доступа к геопозиции восход и закат определяются по часовому поясу и могут отличаться на час и более."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora använder bara din ungefärliga plats för att byta tema vid solnedgång och soluppgång. Utan platsåtkomst uppskattas soluppgång och solnedgång utifrån din tidszon och kan skilja sig med en timme eller mer."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "சூரிய அஸ்தமனம் மற்றும் உதயத்தின்போது தீம்களை மாற்ற மட்டுமே Kurozora உங்கள் தோராயமான இருப்பிடத்தைப் பயன்படுத்துகிறது. இருப்பிட அணுகல் இல்லாமல், சூரிய உதயமும் அஸ்தமனமும் உங்கள் நேர மண்டலத்திலிருந்து மதிப்பிடப்படுகின்றன, ஒரு மணி நேரம் அல்லது அதற்கு மேல் மாறுபடலாம்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "సూర్యాస్తమయం మరియు సూర్యోదయం సమయంలో థీమ్‌లు మార్చడానికి మాత్రమే Kurozora మీ సుమారు లొకేషన్‌ను ఉపయోగిస్తుంది. లొకేషన్ యాక్సెస్ లేకుండా, సూర్యోదయం మరియు సూర్యాస్తమయం మీ టైమ్ జోన్ ఆధారంగా అంచనా వేయబడతాయి, ఒక గంట లేదా అంతకంటే ఎక్కువ తేడా ఉండవచ్చు."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora ใช้ตำแหน่งโดยประมาณของคุณเพื่อสลับธีมเมื่อพระอาทิตย์ตกและขึ้นเท่านั้น หากไม่มีสิทธิ์เข้าถึงตำแหน่ง เวลาพระอาทิตย์ขึ้นและตกจะประมาณจากเขตเวลาของคุณ และอาจคลาดเคลื่อนหนึ่งชั่วโมงหรือมากกว่า"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora yaklaşık konumunuzu yalnızca gün batımında ve gün doğumunda temayı değiştirmek için kullanır. Konum erişimi olmadan gün doğumu ve gün batımı saat diliminize göre tahmin edilir ve bir saat veya daha fazla sapabilir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora використовує ваше приблизне розташування лише для зміни теми на заході та світанку. Без доступу до геопозиції схід і захід сонця визначаються за часовим поясом і можуть відрізнятися на годину або більше."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora آپ کا تخمینی مقام صرف غروب اور طلوعِ آفتاب کے وقت تھیم بدلنے کے لیے استعمال کرتا ہے۔ مقام تک رسائی کے بغیر، طلوع اور غروبِ آفتاب کا وقت آپ کے ٹائم زون سے اندازاً طے کیا جاتا ہے اور اس میں ایک گھنٹہ یا اس سے زیادہ کا فرق ہو سکتا ہے۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora chỉ dùng vị trí gần đúng của bạn để đổi giao diện lúc mặt trời lặn và mọc. Khi không có quyền truy cập vị trí, giờ mặt trời mọc và lặn được ước tính theo múi giờ của bạn và có thể lệch một giờ hoặc hơn."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora 仅使用你的大致位置在日落和日出时切换主题。未允许访问位置时，日出和日落时间根据你的时区估算，可能相差一小时或更多。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora 僅使用你的大略位置在日落和日出時切換主題。未允許取用位置時，日出和日落時間會依你的時區估算，可能相差一小時或以上。"
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription" : {
+      "comment" : "Privacy - Location When In Use Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يستخدم Kurozora موقعك التقريبي فقط لتبديل السمات عند الغروب والشروق. بدون الوصول إلى الموقع، يُقدَّر وقتا الشروق والغروب من منطقتك الزمنية وقد يختلفان بساعة أو أكثر."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora শুধু সূর্যাস্ত ও সূর্যোদয়ে থিম বদলাতে আপনার আনুমানিক লোকেশন ব্যবহার করে। লোকেশন অ্যাক্সেস ছাড়া সূর্যোদয় ও সূর্যাস্তের সময় আপনার টাইম জোন থেকে অনুমান করা হয় এবং এক ঘণ্টা বা তার বেশি এদিক-ওদিক হতে পারে।"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora používá vaši přibližnou polohu jen k přepínání motivů při západu a východu slunce. Bez přístupu k poloze se východ a západ slunce odhadují podle vašeho časového pásma a mohou se lišit o hodinu i více."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora bruger kun din omtrentlige lokalitet til at skifte tema ved solnedgang og solopgang. Uden adgang til lokalitet anslås solopgang og solnedgang ud fra din tidszone og kan afvige med en time eller mere."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora verwendet deinen ungefähren Standort nur, um Themes bei Sonnenuntergang und Sonnenaufgang zu wechseln. Ohne Standortzugriff werden Sonnenauf- und -untergang anhand der Zeitzone geschätzt und können um eine Stunde oder mehr abweichen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το Kurozora χρησιμοποιεί την κατά προσέγγιση τοποθεσία σας μόνο για να αλλάζει θέματα στη δύση και την ανατολή του ηλίου. Χωρίς πρόσβαση στην τοποθεσία, η ανατολή και η δύση του ηλίου εκτιμώνται από τη ζώνη ώρας σας και μπορεί να αποκλίνουν κατά μία ώρα ή περισσότερο."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Kurozora uses your approximate location only to switch themes at sunset and sunrise. Without location access, sunrise and sunset are estimated from your time zone and may be off by an hour or more."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora usa tu ubicación aproximada solo para cambiar de tema al atardecer y al amanecer. Sin acceso a la ubicación, el amanecer y el atardecer se calculan a partir de tu zona horaria y pueden variar una hora o más."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora usa tu ubicación aproximada solo para cambiar de tema al atardecer y al amanecer. Sin acceso a la ubicación, el amanecer y el atardecer se calculan a partir de tu zona horaria y pueden variar una hora o más."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora از موقعیت مکانی تقریبی شما فقط برای تغییر پوسته هنگام غروب و طلوع آفتاب استفاده می‌کند. بدون دسترسی به موقعیت مکانی، زمان طلوع و غروب آفتاب از روی منطقهٔ زمانی شما تخمین زده می‌شود و ممکن است یک ساعت یا بیشتر اختلاف داشته باشد."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora käyttää likimääräistä sijaintiasi vain teeman vaihtamiseen auringonlaskun ja -nousun aikaan. Ilman sijainnin käyttöoikeutta auringonnousu ja -lasku arvioidaan aikavyöhykkeesi perusteella, ja ne voivat heittää tunnin tai enemmän."
+          }
+        },
+        "fil" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ginagamit lang ng Kurozora ang iyong tinatayang lokasyon para magpalit ng tema sa paglubog at pagsikat ng araw. Kung walang access sa lokasyon, tinatantya ang pagsikat at paglubog ng araw batay sa iyong time zone at maaaring malayo nang isang oras o higit pa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora utilise ta position approximative uniquement pour changer de thème au coucher et au lever du soleil. Sans accès à la localisation, le lever et le coucher du soleil sont estimés d’après le fuseau horaire et peuvent être décalés d’une heure ou plus."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora משתמשת במיקום המשוער שלך רק כדי להחליף ערכות נושא בשקיעה ובזריחה. ללא גישה למיקום, הזריחה והשקיעה מוערכות לפי אזור הזמן ועשויות לסטות בשעה או יותר."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora आपकी अनुमानित लोकेशन का इस्तेमाल सिर्फ़ सूर्यास्त और सूर्योदय पर थीम बदलने के लिए करता है। लोकेशन एक्सेस के बिना, सूर्योदय और सूर्यास्त का समय आपके टाइम ज़ोन से अनुमानित किया जाता है और इसमें एक घंटे या उससे ज़्यादा का अंतर हो सकता है।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Kurozora a hozzávetőleges helyzetedet csak arra használja, hogy napnyugtakor és napkeltekor témát váltson. Helyhozzáférés nélkül a napkelte és a napnyugta az időzóna alapján becsült, és egy órával vagy többel is eltérhet."
+          }
+        },
+        "hy" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora-ն ձեր մոտավոր տեղադրությունն օգտագործում է միայն մայրամուտին և արևածագին թեմաները փոխելու համար։ Առանց տեղորոշման հասանելիության՝ արևածագն ու մայրամուտը գնահատվում են ձեր ժամային գոտու հիման վրա և կարող են տարբերվել մեկ ժամով կամ ավելի։"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora hanya menggunakan perkiraan lokasi Anda untuk mengganti tema saat matahari terbenam dan terbit. Tanpa akses lokasi, waktu matahari terbit dan terbenam diperkirakan dari zona waktu Anda dan bisa meleset satu jam atau lebih."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora usa la tua posizione approssimativa solo per cambiare tema al tramonto e all'alba. Senza accesso alla posizione, alba e tramonto vengono stimati in base al fuso orario e possono variare di un'ora o più."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozoraは、日の入りと日の出にテーマを切り替えるためだけに、おおよその位置情報を使用します。位置情報へのアクセスがない場合、日の出と日の入りの時刻はタイムゾーンから推定されるため、1時間以上ずれることがあります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora는 일몰과 일출에 테마를 전환하는 데에만 대략적인 위치를 사용합니다. 위치 접근 권한이 없으면 일출과 일몰 시간을 시간대로 추정하므로 1시간 이상 차이가 날 수 있습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora hanya menggunakan anggaran lokasi anda untuk menukar tema ketika matahari terbenam dan terbit. Tanpa akses lokasi, waktu matahari terbit dan terbenam dianggarkan berdasarkan zon waktu anda dan mungkin tersasar sejam atau lebih."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora bruker bare den omtrentlige posisjonen din til å bytte tema ved solnedgang og soloppgang. Uten tilgang til posisjon anslås soloppgang og solnedgang ut fra tidssonen, og de kan avvike med en time eller mer."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora gebruikt je geschatte locatie alleen om bij zonsondergang en zonsopgang van thema te wisselen. Zonder toegang tot je locatie worden zonsopgang en zonsondergang geschat op basis van je tijdzone en kunnen een uur of meer afwijken."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora używa Twojej przybliżonej lokalizacji tylko do zmiany motywu o zachodzie i wschodzie słońca. Bez dostępu do lokalizacji wschód i zachód słońca są szacowane na podstawie strefy czasowej i mogą różnić się o godzinę lub więcej."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Kurozora usa sua localização aproximada só para trocar de tema no pôr e no nascer do sol. Sem acesso à localização, o nascer e o pôr do sol são estimados pelo seu fuso horário e podem variar em uma hora ou mais."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Kurozora usa a tua localização aproximada apenas para mudar de tema ao pôr e ao nascer do sol. Sem acesso à localização, o nascer e o pôr do sol são estimados a partir do fuso horário e podem variar uma hora ou mais."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora folosește locația ta aproximativă doar pentru a schimba tema la apus și la răsărit. Fără acces la localizare, răsăritul și apusul sunt estimate după fusul orar și pot fi decalate cu o oră sau mai mult."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora использует ваше приблизительное местоположение только для смены темы на закате и рассвете. Без доступа к геопозиции восход и закат определяются по часовому поясу и могут отличаться на час и более."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora använder bara din ungefärliga plats för att byta tema vid solnedgång och soluppgång. Utan platsåtkomst uppskattas soluppgång och solnedgång utifrån din tidszon och kan skilja sig med en timme eller mer."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "சூரிய அஸ்தமனம் மற்றும் உதயத்தின்போது தீம்களை மாற்ற மட்டுமே Kurozora உங்கள் தோராயமான இருப்பிடத்தைப் பயன்படுத்துகிறது. இருப்பிட அணுகல் இல்லாமல், சூரிய உதயமும் அஸ்தமனமும் உங்கள் நேர மண்டலத்திலிருந்து மதிப்பிடப்படுகின்றன, ஒரு மணி நேரம் அல்லது அதற்கு மேல் மாறுபடலாம்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "సూర్యాస్తమయం మరియు సూర్యోదయం సమయంలో థీమ్‌లు మార్చడానికి మాత్రమే Kurozora మీ సుమారు లొకేషన్‌ను ఉపయోగిస్తుంది. లొకేషన్ యాక్సెస్ లేకుండా, సూర్యోదయం మరియు సూర్యాస్తమయం మీ టైమ్ జోన్ ఆధారంగా అంచనా వేయబడతాయి, ఒక గంట లేదా అంతకంటే ఎక్కువ తేడా ఉండవచ్చు."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora ใช้ตำแหน่งโดยประมาณของคุณเพื่อสลับธีมเมื่อพระอาทิตย์ตกและขึ้นเท่านั้น หากไม่มีสิทธิ์เข้าถึงตำแหน่ง เวลาพระอาทิตย์ขึ้นและตกจะประมาณจากเขตเวลาของคุณ และอาจคลาดเคลื่อนหนึ่งชั่วโมงหรือมากกว่า"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora yaklaşık konumunuzu yalnızca gün batımında ve gün doğumunda temayı değiştirmek için kullanır. Konum erişimi olmadan gün doğumu ve gün batımı saat diliminize göre tahmin edilir ve bir saat veya daha fazla sapabilir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora використовує ваше приблизне розташування лише для зміни теми на заході та світанку. Без доступу до геопозиції схід і захід сонця визначаються за часовим поясом і можуть відрізнятися на годину або більше."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora آپ کا تخمینی مقام صرف غروب اور طلوعِ آفتاب کے وقت تھیم بدلنے کے لیے استعمال کرتا ہے۔ مقام تک رسائی کے بغیر، طلوع اور غروبِ آفتاب کا وقت آپ کے ٹائم زون سے اندازاً طے کیا جاتا ہے اور اس میں ایک گھنٹہ یا اس سے زیادہ کا فرق ہو سکتا ہے۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora chỉ dùng vị trí gần đúng của bạn để đổi giao diện lúc mặt trời lặn và mọc. Khi không có quyền truy cập vị trí, giờ mặt trời mọc và lặn được ước tính theo múi giờ của bạn và có thể lệch một giờ hoặc hơn."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora 仅使用你的大致位置在日落和日出时切换主题。未允许访问位置时，日出和日落时间根据你的时区估算，可能相差一小时或更多。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora 僅使用你的大略位置在日落和日出時切換主題。未允許取用位置時，日出和日落時間會依你的時區估算，可能相差一小時或以上。"
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryAddUsageDescription" : {
+      "comment" : "Privacy - Photo Library Additions Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يحتاج Kurozora إلى الوصول إلى مكتبة الصور لديك لحفظ الصور."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ছবি সেভ করতে Kurozora-কে আপনার ফটো লাইব্রেরিতে অ্যাক্সেস দিতে হবে।"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora potřebuje přístup k vaší knihovně fotek, aby mohla ukládat obrázky."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora skal have adgang til dit fotobibliotek for at gemme billeder."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora benötigt Zugriff auf deine Fotomediathek, um Bilder zu speichern."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το Kurozora χρειάζεται πρόσβαση στη βιβλιοθήκη φωτογραφιών σας για να αποθηκεύει εικόνες."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Kurozora requires access to your photo library to save images."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora necesita acceder a tu fototeca para guardar imágenes."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora necesita acceder a tu fototeca para guardar imágenes."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora برای ذخیرهٔ تصاویر به دسترسی به کتابخانهٔ عکس‌های شما نیاز دارد."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora tarvitsee pääsyn kuvakirjastoosi kuvien tallentamista varten."
+          }
+        },
+        "fil" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kailangan ng Kurozora ng access sa iyong photo library para makapag-save ng mga larawan."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora a besoin d’accéder à ta photothèque pour enregistrer des images."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora צריכה גישה לספריית התמונות שלך כדי לשמור תמונות."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इमेज सेव करने के लिए Kurozora को आपकी फ़ोटो लाइब्रेरी का एक्सेस चाहिए।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Kurozorának hozzáférésre van szüksége a fotókönyvtáradhoz a képek mentéséhez."
+          }
+        },
+        "hy" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora-ին անհրաժեշտ է մուտք ձեր լուսանկարների գրադարան՝ պատկերները պահելու համար։"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora memerlukan akses ke perpustakaan foto Anda untuk menyimpan gambar."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora ha bisogno di accedere alla tua libreria foto per salvare le immagini."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "画像を保存するため、Kurozoraは写真ライブラリへのアクセスを必要とします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이미지를 저장하려면 Kurozora가 사진 보관함에 접근해야 합니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora memerlukan akses kepada pustaka foto anda untuk menyimpan imej."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora trenger tilgang til bildebiblioteket ditt for å lagre bilder."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora heeft toegang tot je fotobibliotheek nodig om afbeeldingen te bewaren."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora potrzebuje dostępu do Twojej biblioteki zdjęć, aby zapisywać obrazy."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Kurozora precisa acessar sua fototeca para salvar imagens."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Kurozora precisa de aceder à tua fototeca para guardar imagens."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora are nevoie de acces la fototeca ta pentru a salva imagini."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora нужен доступ к вашей медиатеке фото, чтобы сохранять изображения."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora behöver åtkomst till ditt bildbibliotek för att spara bilder."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "படங்களைச் சேமிக்க, Kurozora-வுக்கு உங்கள் புகைப்படத் தொகுப்புக்கான அணுகல் தேவை."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "చిత్రాలను సేవ్ చేయడానికి Kurozoraకి మీ ఫోటో లైబ్రరీ యాక్సెస్ అవసరం."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora ต้องเข้าถึงคลังรูปภาพของคุณเพื่อบันทึกรูปภาพ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora'nın görüntüleri kaydedebilmesi için fotoğraf arşivinize erişmesi gerekir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora потрібен доступ до вашої фототеки, щоб зберігати зображення."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تصاویر محفوظ کرنے کے لیے Kurozora کو آپ کی فوٹو لائبریری تک رسائی درکار ہے۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora cần truy cập thư viện ảnh của bạn để lưu hình ảnh."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora 需要访问你的照片图库以存储图片。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora 需要取用你的照片圖庫以儲存圖片。"
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryUsageDescription" : {
+      "comment" : "Privacy - Photo Library Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يحتاج Kurozora إلى الوصول إلى مكتبة الصور لديك لتتمكن من اختيار صورة ملفك الشخصي أو مشاركة صورك في التطبيق."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "প্রোফাইল ছবি বেছে নিতে বা অ্যাপে আপনার ছবি শেয়ার করতে Kurozora-কে আপনার ফটো লাইব্রেরিতে অ্যাক্সেস দিতে হবে।"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora potřebuje přístup k vaší knihovně fotek, abyste si mohli vybrat profilový obrázek nebo sdílet své fotky v aplikaci."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora skal have adgang til dit fotobibliotek, så du kan vælge dit profilbillede eller dele dine billeder i appen."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora benötigt Zugriff auf deine Fotomediathek, damit du dein Profilbild auswählen oder deine Bilder in der App teilen kannst."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το Kurozora χρειάζεται πρόσβαση στη βιβλιοθήκη φωτογραφιών σας, για να επιλέγετε την εικόνα προφίλ σας ή να κοινοποιείτε τις εικόνες σας στην εφαρμογή."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Kurozora requires access to your photo library so you can choose your profile picture or share your images in the app."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora necesita acceder a tu fototeca para que puedas elegir tu foto de perfil o compartir tus imágenes en la app."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora necesita acceder a tu fototeca para que puedas elegir tu foto de perfil o compartir tus imágenes en la app."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora به دسترسی به کتابخانهٔ عکس‌های شما نیاز دارد تا بتوانید تصویر نمایه‌تان را انتخاب کنید یا تصاویرتان را در برنامه به اشتراک بگذارید."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora tarvitsee pääsyn kuvakirjastoosi, jotta voit valita profiilikuvasi tai jakaa kuviasi apissa."
+          }
+        },
+        "fil" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kailangan ng Kurozora ng access sa iyong photo library para makapili ka ng profile picture o maibahagi ang iyong mga larawan sa app."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora a besoin d’accéder à ta photothèque pour que tu puisses choisir ta photo de profil ou partager tes images dans l’app."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora צריכה גישה לספריית התמונות שלך כדי שתוכלו לבחור תמונת פרופיל או לשתף את התמונות שלכם באפליקציה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्रोफ़ाइल पिक्चर चुनने या ऐप में अपनी इमेज शेयर करने के लिए Kurozora को आपकी फ़ोटो लाइब्रेरी का एक्सेस चाहिए।"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Kurozorának hozzáférésre van szüksége a fotókönyvtáradhoz, hogy kiválaszthasd a profilképedet, vagy megoszthasd a képeidet az appban."
+          }
+        },
+        "hy" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora-ին անհրաժեշտ է մուտք ձեր լուսանկարների գրադարան, որպեսզի կարողանաք ընտրել պրոֆիլի նկարը կամ կիսվել ձեր պատկերներով հավելվածում։"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora memerlukan akses ke perpustakaan foto Anda agar Anda bisa memilih foto profil atau membagikan gambar Anda di app."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora ha bisogno di accedere alla tua libreria foto per permetterti di scegliere l'immagine del profilo o condividere le tue immagini nell'app."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プロフィール画像を選んだり、アプリで画像を共有したりできるよう、Kurozoraは写真ライブラリへのアクセスを必要とします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "프로필 사진을 선택하거나 앱에서 이미지를 공유할 수 있도록 Kurozora가 사진 보관함에 접근해야 합니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora memerlukan akses kepada pustaka foto anda supaya anda boleh memilih gambar profil atau berkongsi imej anda dalam app."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora trenger tilgang til bildebiblioteket ditt slik at du kan velge profilbilde eller dele bildene dine i appen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora heeft toegang tot je fotobibliotheek nodig zodat je je profielfoto kunt kiezen of je afbeeldingen in de app kunt delen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora potrzebuje dostępu do Twojej biblioteki zdjęć, aby można było wybrać zdjęcie profilowe lub udostępniać obrazy w aplikacji."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Kurozora precisa acessar sua fototeca para que você possa escolher sua foto de perfil ou compartilhar suas imagens no app."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Kurozora precisa de aceder à tua fototeca para poderes escolher a tua foto de perfil ou partilhar as tuas imagens na app."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora are nevoie de acces la fototeca ta ca să îți poți alege poza de profil sau să distribui imaginile tale în aplicație."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora нужен доступ к вашей медиатеке фото, чтобы вы могли выбрать изображение профиля или делиться своими изображениями в приложении."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora behöver åtkomst till ditt bildbibliotek så att du kan välja profilbild eller dela dina bilder i appen."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "சுயவிவரப் படத்தைத் தேர்வுசெய்ய அல்லது ஆப்பில் உங்கள் படங்களைப் பகிர, Kurozora-வுக்கு உங்கள் புகைப்படத் தொகுப்புக்கான அணுகல் தேவை."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ప్రొఫైల్ చిత్రాన్ని ఎంచుకోవడానికి లేదా యాప్‌లో మీ చిత్రాలను షేర్ చేయడానికి Kurozoraకి మీ ఫోటో లైబ్రరీ యాక్సెస్ అవసరం."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora ต้องเข้าถึงคลังรูปภาพของคุณเพื่อให้คุณเลือกรูปโปรไฟล์หรือแชร์รูปภาพของคุณในแอปได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora'nın, profil resminizi seçebilmeniz veya görüntülerinizi uygulamada paylaşabilmeniz için fotoğraf arşivinize erişmesi gerekir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora потрібен доступ до вашої фототеки, щоб ви могли вибрати зображення профілю або ділитися своїми зображеннями в застосунку."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پروفائل تصویر منتخب کرنے یا ایپ میں اپنی تصاویر شیئر کرنے کے لیے Kurozora کو آپ کی فوٹو لائبریری تک رسائی درکار ہے۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora cần truy cập thư viện ảnh của bạn để bạn có thể chọn ảnh hồ sơ hoặc chia sẻ hình ảnh của mình trong ứng dụng."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora 需要访问你的照片图库，以便你选择个人资料图片或在 App 中分享你的图片。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurozora 需要取用你的照片圖庫，讓你選擇個人檔案圖片或在 App 中分享你的圖片。"
+          }
+        }
+      }
+    },
+    "queue ro zo ra" : {
+      "shouldTranslate" : false
+    },
+    "queue row zow ra" : {
+      "shouldTranslate" : false
+    }
+  },
+  "version" : "1.0"
+}

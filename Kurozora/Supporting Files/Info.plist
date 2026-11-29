@@ -120,11 +120,11 @@
 	<key>NSCalendarsUsageDescription</key>
 	<string>$(PRODUCT_NAME) requires access to your calendar so it can create events when subscribing to reminders in the app.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>$(PRODUCT_NAME) requires access to your phone’s camera so you take pictures to use as your profile image or share in the app.</string>
+	<string>$(PRODUCT_NAME) requires access to your phone’s camera so you can take pictures to use as your profile image or share in the app.</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>$(PRODUCT_NAME) uses Face ID or your device’s passcode so only you can access the app.</string>
 	<key>NSHumanReadableCopyright</key>
-	<string>Copyright © 2018-present Kurozora Kurozora. All rights reserved.</string>
+	<string>Copyright © 2018-present Kurozora. All rights reserved.</string>
 	<key>NSLocationDefaultAccuracyReduced</key>
 	<true/>
 	<key>NSLocationUsageDescription</key>
