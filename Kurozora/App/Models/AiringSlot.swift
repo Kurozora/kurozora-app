@@ -18,14 +18,14 @@ struct AiringSlot {
 	/// The name of the show.
 	let showTitle: String
 
-	/// The identifier of the episode the broadcast carries.
+	/// The identifier of the earliest episode the broadcast carries.
 	let episodeID: String
 
-	/// The number of the episode within its season.
-	let episodeNumber: Int
+	/// The identifiers of every episode the broadcast carries, earliest first.
+	let episodeIDs: [String]
 
-	/// The number of the episode within its series.
-	let episodeNumberTotal: Int
+	/// The number of the earliest episode within its season.
+	let episodeNumber: Int
 
 	/// The URLs of the art the reminder shows, most specific first.
 	let artURLStrings: [String]
@@ -40,11 +40,11 @@ struct AiringSlot {
 
 	/// The message the reminder carries.
 	var body: String {
-		guard self.episodeNumber != self.episodeNumberTotal else {
-			return L10n.episodeNumberAiringNow(self.episodeNumberTotal)
+		guard self.episodeIDs.count > 1 else {
+			return L10n.newEpisodeOutNow(self.episodeNumber, self.showTitle)
 		}
 
-		return L10n.episodeNumberTotalAiringNow(self.episodeNumber, self.episodeNumberTotal)
+		return L10n.newEpisodesOutNow(self.episodeIDs.count, self.showTitle)
 	}
 
 	/// The payload the reminder routes on.
@@ -52,6 +52,7 @@ struct AiringSlot {
 		return [
 			"SHOW_ID": self.showID,
 			"EPISODE_ID": self.episodeID,
+			"EPISODE_IDS": self.episodeIDs,
 			"path": "\(Scheme.episode.rawValue)/\(self.episodeID)"
 		]
 	}

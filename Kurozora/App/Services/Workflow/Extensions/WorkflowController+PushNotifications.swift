@@ -125,9 +125,9 @@ extension WorkflowController: UNUserNotificationCenterDelegate {
 			completionHandler()
 			return
 		case Self.markWatchedActionIdentifier:
-			if let episodeID = userInfo["EPISODE_ID"] as? String, let slug = User.current?.attributes.slug {
+			if let episodeIDs = userInfo["EPISODE_IDS"] as? [String], let slug = User.current?.attributes.slug {
 				Task {
-					await LibraryOutbox.shared.enqueueEpisodeWatchToggle(episodeID: episodeID, userSlug: slug)
+					await LibraryOutbox.shared.enqueueEpisodesWatchStatus(.watched, episodeIDs: episodeIDs, userSlug: slug)
 				}
 			}
 		case Self.snoozeActionIdentifier:

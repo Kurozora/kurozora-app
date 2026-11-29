@@ -2989,42 +2989,41 @@ extension L10n {
             )
 		}
 	}
-	/// The message of a reminder naming the episode that is airing.
-	///
-	/// - Parameter number: The number of the episode.
-	///
-	/// - Tag: L10n-episodeNumberAiringNow
-	static func episodeNumberAiringNow(_ number: Int) -> String {
-		return String(
-			format: String(
-				localized: "Episode %lld is airing now.",
-				table: "Content",
-				bundle: LanguageManager.shared.bundle,
-				locale: LanguageManager.shared.locale,
-				comment: "The message of a reminder naming the episode that is airing. The argument is the episode number."
-			),
-			number
-		)
-	}
-	/// The message of a reminder naming the episode's season and series numbers.
+	/// The message of a reminder that a new episode of a show is out.
 	///
 	/// - Parameters:
 	///    - number: The number of the episode within its season.
-	///    - numberTotal: The number of the episode within its series.
+	///    - title: The title of the show.
 	///
-	/// - Tag: L10n-episodeNumberTotalAiringNow
-	static func episodeNumberTotalAiringNow(_ number: Int, _ numberTotal: Int) -> String {
-		return String(
-			format: String(
-				localized: "Episode %1$lld (%2$lld) is airing now.",
+	/// - Tag: L10n-newEpisodeOutNow
+	static func newEpisodeOutNow(_ number: Int, _ title: String) -> String {
+		L10n.resolve {
+			String(
+				localized: "Episode \(number) of \(title) is out now.",
 				table: "Content",
 				bundle: LanguageManager.shared.bundle,
 				locale: LanguageManager.shared.locale,
-				comment: "The message of a reminder naming the episode that is airing. The first argument is the episode number within its season and the second is its number within the series."
-			),
-			number,
-			numberTotal
-		)
+				comment: "The message of a reminder that a new episode of a show is out."
+			)
+		}
+	}
+	/// The message of a reminder that several new episodes of a show came out at once.
+	///
+	/// - Parameters:
+	///    - count: The number of new episodes.
+	///    - title: The title of the show.
+	///
+	/// - Tag: L10n-newEpisodesOutNow
+	static func newEpisodesOutNow(_ count: Int, _ title: String) -> String {
+		L10n.resolve {
+			String(
+				localized: "\(count) new episodes of \(title) are out now.",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The message of a reminder that several new episodes of a show came out at once."
+			)
+		}
 	}
 	/// The value shown for a search filter the user has left unset.
 	///

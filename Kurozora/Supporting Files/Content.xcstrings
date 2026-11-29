@@ -11336,6 +11336,755 @@
         }
       }
     },
+    "%lld new episodes of %@ are out now." : {
+      "comment" : "The message of a reminder that several new episodes of a show came out at once.",
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld حلقات جديدة من %2$@ متاحة الآن."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld حلقة جديدة من %2$@ متاحة الآن."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "حلقة جديدة من %2$@ متاحة الآن."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld حلقة جديدة من %2$@ متاحة الآن."
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "حلقتان جديدتان من %2$@ متاحتان الآن."
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld حلقة جديدة من %2$@ متاحة الآن."
+                }
+              }
+            }
+          }
+        },
+        "bn" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%2$@-এর %1$lldটি নতুন পর্ব এখন উপলব্ধ।"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%2$@-এর %1$lldটি নতুন পর্ব এখন উপলব্ধ।"
+                }
+              }
+            }
+          }
+        },
+        "cs" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%2$@: venku jsou %1$lld nové epizody."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%2$@: venku je %1$lld nové epizody."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%2$@: venku je %1$lld nová epizoda."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%2$@: venku je %1$lld nových epizod."
+                }
+              }
+            }
+          }
+        },
+        "da" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld nyt afsnit af %2$@ er ude nu."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld nye afsnit af %2$@ er ude nu."
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld neue Folge von %2$@ ist jetzt verfügbar."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld neue Folgen von %2$@ sind jetzt verfügbar."
+                }
+              }
+            }
+          }
+        },
+        "el" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld νέο επεισόδιο του %2$@ είναι διαθέσιμο τώρα."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld νέα επεισόδια του %2$@ είναι διαθέσιμα τώρα."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld new episode of %2$@ is out now."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld new episodes of %2$@ are out now."
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ya está disponible %1$lld episodio nuevo de %2$@."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ya están disponibles %1$lld episodios nuevos de %2$@."
+                }
+              }
+            }
+          }
+        },
+        "es-419" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ya está disponible %1$lld episodio nuevo de %2$@."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ya están disponibles %1$lld episodios nuevos de %2$@."
+                }
+              }
+            }
+          }
+        },
+        "fa" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld قسمت جدید از %2$@ منتشر شد."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld قسمت جدید از %2$@ منتشر شد."
+                }
+              }
+            }
+          }
+        },
+        "fi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%2$@: %1$lld uusi jakso on nyt saatavilla."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%2$@: %1$lld uutta jaksoa on nyt saatavilla."
+                }
+              }
+            }
+          }
+        },
+        "fil" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Labas na ang %1$lld bagong episode ng %2$@."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Labas na ang %1$lld bagong episode ng %2$@."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld nouvel épisode de %2$@ est disponible."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld nouveaux épisodes de %2$@ sont disponibles."
+                }
+              }
+            }
+          }
+        },
+        "he" : {
+          "variations" : {
+            "plural" : {
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld פרקים חדשים של %2$@ זמינים עכשיו."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "פרק חדש של %2$@ זמין עכשיו."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld פרקים חדשים של %2$@ זמינים עכשיו."
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "שני פרקים חדשים של %2$@ זמינים עכשיו."
+                }
+              }
+            }
+          }
+        },
+        "hi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%2$@ का %1$lld नया एपिसोड अब उपलब्ध है।"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%2$@ के %1$lld नए एपिसोड अब उपलब्ध हैं।"
+                }
+              }
+            }
+          }
+        },
+        "hu" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Megjelent a(z) %2$@ %1$lld új epizódja."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Megjelent a(z) %2$@ %1$lld új epizódja."
+                }
+              }
+            }
+          }
+        },
+        "hy" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%2$@-ի %1$lld նոր դրվագն արդեն հասանելի է։"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%2$@-ի %1$lld նոր դրվագներն արդեն հասանելի են։"
+                }
+              }
+            }
+          }
+        },
+        "id" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld episode baru %2$@ sudah tayang."
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld nuovo episodio di %2$@ è disponibile."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld nuovi episodi di %2$@ sono disponibili."
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "「%2$@」の新エピソードが%1$lld話公開されました。"
+                }
+              }
+            }
+          }
+        },
+        "ko" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%2$@ 새 에피소드 %1$lld편이 공개되었습니다."
+                }
+              }
+            }
+          }
+        },
+        "ms" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld episod baharu %2$@ kini tersedia."
+                }
+              }
+            }
+          }
+        },
+        "nb" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld ny episode av %2$@ er ute nå."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld nye episoder av %2$@ er ute nå."
+                }
+              }
+            }
+          }
+        },
+        "nl" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld nieuwe aflevering van %2$@ is nu beschikbaar."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld nieuwe afleveringen van %2$@ zijn nu beschikbaar."
+                }
+              }
+            }
+          }
+        },
+        "pl" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%2$@: %1$lld nowe odcinki są już dostępne."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%2$@: %1$lld nowych odcinków jest już dostępnych."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%2$@: %1$lld nowy odcinek jest już dostępny."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%2$@: %1$lld nowego odcinka jest już dostępne."
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld novo episódio de %2$@ já está disponível."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld novos episódios de %2$@ já estão disponíveis."
+                }
+              }
+            }
+          }
+        },
+        "pt-PT" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld novo episódio de %2$@ já está disponível."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld novos episódios de %2$@ já estão disponíveis."
+                }
+              }
+            }
+          }
+        },
+        "ro" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld episoade noi din %2$@ sunt disponibile acum."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld episod nou din %2$@ este disponibil acum."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld de episoade noi din %2$@ sunt disponibile acum."
+                }
+              }
+            }
+          }
+        },
+        "ru" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%2$@: вышли %1$lld новые серии."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%2$@: вышло %1$lld новых серий."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%2$@: вышла %1$lld новая серия."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%2$@: вышло %1$lld новой серии."
+                }
+              }
+            }
+          }
+        },
+        "sv" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld nytt avsnitt av %2$@ är ute nu."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld nya avsnitt av %2$@ är ute nu."
+                }
+              }
+            }
+          }
+        },
+        "ta" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%2$@ இன் %1$lld புதிய எபிசோட் இப்போது கிடைக்கிறது."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%2$@ இன் %1$lld புதிய எபிசோடுகள் இப்போது கிடைக்கின்றன."
+                }
+              }
+            }
+          }
+        },
+        "te" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%2$@ నుండి %1$lld కొత్త ఎపిసోడ్ ఇప్పుడు అందుబాటులో ఉంది."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%2$@ నుండి %1$lld కొత్త ఎపిసోడ్‌లు ఇప్పుడు అందుబాటులో ఉన్నాయి."
+                }
+              }
+            }
+          }
+        },
+        "th" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%2$@ มาใหม่ %1$lld ตอนแล้ว"
+                }
+              }
+            }
+          }
+        },
+        "tr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%2$@ için %1$lld yeni bölüm yayında."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%2$@ için %1$lld yeni bölüm yayında."
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%2$@: вийшли %1$lld нові серії."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%2$@: вийшло %1$lld нових серій."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%2$@: вийшла %1$lld нова серія."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%2$@: вийшло %1$lld нової серії."
+                }
+              }
+            }
+          }
+        },
+        "ur" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%2$@ کا %1$lld نیا ایپیسوڈ اب دستیاب ہے۔"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%2$@ کے %1$lld نئے ایپیسوڈ اب دستیاب ہیں۔"
+                }
+              }
+            }
+          }
+        },
+        "vi" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%1$lld tập mới của %2$@ đã ra mắt."
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "《%2$@》的 %1$lld 集新剧集现已上线。"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hant" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "《%2$@》的 %1$lld 集新劇集現已上線。"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld other languages" : {
       "comment" : "The footnote summarizing how many further languages a title has.",
       "localizations" : {
@@ -54054,468 +54803,241 @@
         }
       }
     },
-    "Episode %1$lld (%2$lld) is airing now." : {
-      "comment" : "The message of a reminder naming the episode that is airing. The first argument is the episode number within its season and the second is its number within the series.",
+    "Episode %lld of %@ is out now." : {
+      "comment" : "The message of a reminder that a new episode of a show is out.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الحلقة %1$lld (%2$lld) تُعرض الآن."
+            "value" : "صدرت الآن الحلقة %1$lld من %2$@."
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "পর্ব %1$lld (%2$lld) এখন সম্প্রচারিত হচ্ছে।"
+            "value" : "%2$@-এর পর্ব %1$lld এখন উপলব্ধ।"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Epizoda %1$lld (%2$lld) se právě vysílá."
+            "value" : "%2$@: epizoda %1$lld je venku."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Afsnit %1$lld (%2$lld) sendes nu."
+            "value" : "Afsnit %1$lld af %2$@ er ude nu."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Folge %1$lld (%2$lld) läuft jetzt."
+            "value" : "Folge %1$lld von %2$@ ist jetzt verfügbar."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Το επεισόδιο %1$lld (%2$lld) προβάλλεται τώρα."
+            "value" : "Το επεισόδιο %1$lld του %2$@ είναι διαθέσιμο τώρα."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Episode %1$lld of %2$@ is out now."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El episodio %1$lld (%2$lld) se está emitiendo."
+            "value" : "Ya está disponible el episodio %1$lld de %2$@."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El episodio %1$lld (%2$lld) se está transmitiendo."
+            "value" : "Ya está disponible el episodio %1$lld de %2$@."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "قسمت %1$lld (%2$lld) در حال پخش است."
+            "value" : "قسمت %1$lld از %2$@ منتشر شد."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jakso %1$lld (%2$lld) on nyt lähetyksessä."
+            "value" : "%2$@: jakso %1$lld on nyt saatavilla."
           }
         },
         "fil" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Umeere na ang episode %1$lld (%2$lld)."
+            "value" : "Labas na ang episode %1$lld ng %2$@."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L'épisode %1$lld (%2$lld) est diffusé maintenant."
+            "value" : "L'épisode %1$lld de %2$@ est disponible."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "פרק %1$lld (%2$lld) משודר עכשיו."
+            "value" : "פרק %1$lld של %2$@ זמין עכשיו."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "एपिसोड %1$lld (%2$lld) अभी प्रसारित हो रहा है।"
+            "value" : "%2$@ का एपिसोड %1$lld अब उपलब्ध है।"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A(z) %1$lld. (%2$lld.) epizód most megy."
+            "value" : "Megjelent a(z) %2$@ %1$lld. epizódja."
           }
         },
         "hy" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld (%2$lld) դրվագը հեռարձակվում է հիմա։"
+            "value" : "%2$@-ի %1$lld դրվագն արդեն հասանելի է։"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Episode %1$lld (%2$lld) sedang tayang."
+            "value" : "Episode %1$lld dari %2$@ sudah tayang."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L'episodio %1$lld (%2$lld) è in onda ora."
+            "value" : "L'episodio %1$lld di %2$@ è disponibile."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "第%1$lld話（%2$lld）が放送中です。"
+            "value" : "「%2$@」の第%1$lld話が公開されました。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld화(%2$lld)가 지금 방송 중입니다."
+            "value" : "%2$@ %1$lld화가 공개되었습니다."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Episod %1$lld (%2$lld) sedang disiarkan."
+            "value" : "Episod %1$lld %2$@ kini tersedia."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Episode %1$lld (%2$lld) sendes nå."
+            "value" : "Episode %1$lld av %2$@ er ute nå."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aflevering %1$lld (%2$lld) wordt nu uitgezonden."
+            "value" : "Aflevering %1$lld van %2$@ is nu beschikbaar."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Odcinek %1$lld (%2$lld) jest właśnie emitowany."
+            "value" : "%2$@: odcinek %1$lld jest już dostępny."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O episódio %1$lld (%2$lld) está no ar."
+            "value" : "O episódio %1$lld de %2$@ já está disponível."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O episódio %1$lld (%2$lld) está no ar."
+            "value" : "O episódio %1$lld de %2$@ já está disponível."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Episodul %1$lld (%2$lld) se difuzează acum."
+            "value" : "Episodul %1$lld din %2$@ este disponibil acum."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Серия %1$lld (%2$lld) выходит в эфир."
+            "value" : "%2$@: серия %1$lld уже вышла."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avsnitt %1$lld (%2$lld) sänds nu."
+            "value" : "Avsnitt %1$lld av %2$@ är ute nu."
           }
         },
         "ta" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "எபிசோட் %1$lld (%2$lld) இப்போது ஒளிபரப்பாகிறது."
+            "value" : "%2$@ இன் எபிசோட் %1$lld இப்போது கிடைக்கிறது."
           }
         },
         "te" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ఎపిసోడ్ %1$lld (%2$lld) ఇప్పుడు ప్రసారమవుతోంది."
+            "value" : "%2$@ ఎపిసోడ్ %1$lld ఇప్పుడు అందుబాటులో ఉంది."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ตอนที่ %1$lld (%2$lld) กำลังออกอากาศ"
+            "value" : "%2$@ ตอนที่ %1$lld มาแล้ว"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$lld. (%2$lld) bölüm şimdi yayında."
+            "value" : "%2$@ dizisinin %1$lld. bölümü şimdi yayında."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Серія %1$lld (%2$lld) виходить в ефір."
+            "value" : "%2$@: серія %1$lld уже вийшла."
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ایپیسوڈ %1$lld (%2$lld) ابھی نشر ہو رہا ہے۔"
+            "value" : "%2$@ کا ایپیسوڈ %1$lld اب دستیاب ہے۔"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tập %1$lld (%2$lld) đang phát sóng."
+            "value" : "Tập %1$lld của %2$@ đã ra mắt."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "第 %1$lld 集（%2$lld）正在播出。"
+            "value" : "《%2$@》第 %1$lld 集已经上线。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "第 %1$lld 集（%2$lld）正在播出。"
-          }
-        }
-      }
-    },
-    "Episode %lld is airing now." : {
-      "comment" : "The message of a reminder naming the episode that is airing. The argument is the episode number.",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الحلقة %lld تُعرض الآن."
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "পর্ব %lld এখন সম্প্রচারিত হচ্ছে।"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Epizoda %lld se právě vysílá."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Afsnit %lld sendes nu."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Folge %lld läuft jetzt."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Το επεισόδιο %lld προβάλλεται τώρα."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El episodio %lld se está emitiendo."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El episodio %lld se está transmitiendo."
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "قسمت %lld در حال پخش است."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jakso %lld on nyt lähetyksessä."
-          }
-        },
-        "fil" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Umeere na ang episode %lld."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "L'épisode %lld est diffusé maintenant."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "פרק %lld משודר עכשיו."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "एपिसोड %lld अभी प्रसारित हो रहा है।"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A(z) %lld. epizód most megy."
-          }
-        },
-        "hy" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld դրվագը հեռարձակվում է հիմա։"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Episode %lld sedang tayang."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "L'episodio %lld è in onda ora."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "第%lld話が放送中です。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld화가 지금 방송 중입니다."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Episod %lld sedang disiarkan."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Episode %lld sendes nå."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aflevering %lld wordt nu uitgezonden."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Odcinek %lld jest właśnie emitowany."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O episódio %lld está no ar."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O episódio %lld está no ar."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Episodul %lld se difuzează acum."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Серия %lld выходит в эфир."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Avsnitt %lld sänds nu."
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "எபிசோட் %lld இப்போது ஒளிபரப்பாகிறது."
-          }
-        },
-        "te" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ఎపిసోడ్ %lld ఇప్పుడు ప్రసారమవుతోంది."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ตอนที่ %lld กำลังออกอากาศ"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld. bölüm şimdi yayında."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Серія %lld виходить в ефір."
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ایپیسوڈ %lld ابھی نشر ہو رہا ہے۔"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tập %lld đang phát sóng."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "第 %lld 集正在播出。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "第 %lld 集正在播出。"
+            "value" : "《%2$@》第 %1$lld 集已經上線。"
           }
         }
       }

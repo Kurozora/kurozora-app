@@ -155,19 +155,35 @@ actor AiringNotificationScheduler {
 			guard !trackables.isEmpty else { return [] }
 
 			let episodes = LocalEpisodeSnapshot.upcoming(forTrackableIDs: Set(trackables.keys), userSlug: userSlug, in: context)
+			var batches: [[LocalEpisodeSnapshot]] = []
+			var batchIndexes: [String: Int] = [:]
 
-			return episodes.compactMap { episode -> AiringSlot? in
-				guard let trackable = trackables[episode.trackableID] else { return nil }
+			for episode in episodes {
+				guard let startedAt = episode.startedAt else { continue }
+				let batchKey = "\(episode.trackableID)-\(startedAt.timeIntervalSince1970)"
+
+				if let batchIndex = batchIndexes[batchKey] {
+					batches[batchIndex].append(episode)
+				} else {
+					batchIndexes[batchKey] = batches.count
+					batches.append([episode])
+				}
+			}
+
+			return batches.compactMap { batch -> AiringSlot? in
+				let batch = batch.sorted { ($0.seasonNumber, $0.number) < ($1.seasonNumber, $1.number) }
+				guard let earliest = batch.first else { return nil }
+				guard let trackable = trackables[earliest.trackableID] else { return nil }
 				guard let title = trackable.title else { return nil }
-				guard let startedAt = episode.startedAt else { return nil }
+				guard let startedAt = earliest.startedAt else { return nil }
 
 				return AiringSlot(
 					showID: trackable.trackableID,
 					showTitle: title,
-					episodeID: episode.episodeID,
-					episodeNumber: Int(episode.number),
-					episodeNumberTotal: Int(episode.numberTotal),
-					artURLStrings: [episode.banner?.url, trackable.banner?.url, trackable.poster?.url].compactMap(\.self),
+					episodeID: earliest.episodeID,
+					episodeIDs: batch.map(\.episodeID),
+					episodeNumber: Int(earliest.number),
+					artURLStrings: [earliest.banner?.url, trackable.banner?.url, trackable.poster?.url].compactMap(\.self),
 					airingDate: startedAt
 				)
 			}
@@ -182,7 +198,7 @@ actor AiringNotificationScheduler {
 	///    - badge: The number the reminder sets on the app icon.
 	private func schedule(_ slot: AiringSlot, playsSound: Bool, badge: Int?) async {
 		let content = UNMutableNotificationContent()
-		content.title = slot.showTitle
+		content.title = L10n.newEpisode
 		content.body = slot.body
 		content.categoryIdentifier = Self.categoryIdentifier
 		content.userInfo = slot.userInfo
@@ -228,7 +244,7 @@ extension AiringNotificationScheduler {
 		guard let slot = await self.slots(forUserSlug: userSlug).first else { return nil }
 
 		let content = UNMutableNotificationContent()
-		content.title = slot.showTitle
+		content.title = L10n.newEpisode
 		content.body = slot.body
 		content.categoryIdentifier = Self.categoryIdentifier
 		content.userInfo = slot.userInfo
