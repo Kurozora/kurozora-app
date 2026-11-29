@@ -111,7 +111,6 @@ final class ForwardNavigationCoordinator: NSObject {
 
 		let panGestureRecognizer = UIPanGestureRecognizer(target: self, action: #selector(self.handlePanGesture(_:)))
 		panGestureRecognizer.allowedScrollTypesMask = .all
-		panGestureRecognizer.cancelsTouchesInView = false
 		panGestureRecognizer.delegate = self
 		view.addGestureRecognizer(panGestureRecognizer)
 
@@ -236,8 +235,17 @@ final class ForwardNavigationCoordinator: NSObject {
 	/// - Returns: Whether the touch is within the edge band.
 	private func beginsAtTrailingEdge(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
 		guard let view = gestureRecognizer.view else { return false }
+		return self.isAtTrailingEdge(gestureRecognizer.location(in: view), in: view)
+	}
 
-		let location = gestureRecognizer.location(in: view)
+	/// Returns whether the specified point sits against the trailing screen edge.
+	///
+	/// - Parameters:
+	///    - location: The point to test, in the specified view's coordinate space.
+	///    - view: The view the point is measured in.
+	///
+	/// - Returns: Whether the point is within the edge band.
+	private func isAtTrailingEdge(_ location: CGPoint, in view: UIView) -> Bool {
 		let distanceFromTrailingEdge = view.effectiveUserInterfaceLayoutDirection == .rightToLeft
 			? location.x
 			: view.bounds.maxX - location.x
@@ -273,6 +281,46 @@ final class ForwardNavigationCoordinator: NSObject {
 	/// - Returns: Whether the scroll view scrolls horizontally.
 	private func scrollsHorizontally(_ scrollView: UIScrollView) -> Bool {
 		return scrollView.contentSize.width > scrollView.bounds.width
+	}
+
+	/// Returns whether the specified view sits inside a control whose value follows a drag.
+	///
+	/// - Parameter view: The touched view.
+	///
+	/// - Returns: Whether the view belongs to a dragging control.
+	private func isInsideDraggingControl(_ view: UIView?) -> Bool {
+		var candidate = view
+
+		while let current = candidate {
+			if current is UISegmentedControl || current is UISlider || current is UISwitch {
+				return true
+			}
+
+			candidate = current.superview
+		}
+
+		return false
+	}
+
+	/// Returns whether the specified gesture is a one-finger drag owned by content in the specified view.
+	///
+	/// - Parameters:
+	///    - gestureRecognizer: The gesture to test.
+	///    - view: The view the forward gesture is attached to.
+	///
+	/// - Returns: Whether the gesture drags content other than a scroll view's own scrolling.
+	private func isContentDragGesture(_ gestureRecognizer: UIGestureRecognizer, inside view: UIView?) -> Bool {
+		guard
+			let panGestureRecognizer = gestureRecognizer as? UIPanGestureRecognizer,
+			panGestureRecognizer.minimumNumberOfTouches == 1,
+			let view = view,
+			let gestureView = panGestureRecognizer.view,
+			gestureView !== view,
+			gestureView.isDescendant(of: view)
+		else { return false }
+
+		let scrollView = gestureView as? UIScrollView
+		return scrollView?.panGestureRecognizer !== panGestureRecognizer
 	}
 
 	/// Releases the history when forward navigation is turned off.
@@ -496,20 +544,41 @@ extension ForwardNavigationCoordinator: UIGestureRecognizerDelegate {
 			navigationController.topViewController?.transitionCoordinator == nil
 		else { return false }
 
-		guard let view = gestureRecognizer.view else { return true }
+		guard
+			let panGestureRecognizer = gestureRecognizer as? UIPanGestureRecognizer,
+			let view = panGestureRecognizer.view
+		else { return true }
+
+		let translation = panGestureRecognizer.translation(in: view)
+		guard self.pointsForward(translation: translation, direction: self.forwardDirection(in: view)) else { return false }
 
 		self.didBeginAtTrailingEdge = self.beginsAtTrailingEdge(gestureRecognizer)
 
 		return self.didBeginAtTrailingEdge || !self.hasHorizontallyScrollableContent(at: gestureRecognizer.location(in: view), in: view)
 	}
 
+	func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
+		guard let view = gestureRecognizer.view else { return true }
+		return self.isAtTrailingEdge(touch.location(in: view), in: view) || !self.isInsideDraggingControl(touch.view)
+	}
+
 	func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIGestureRecognizer) -> Bool {
 		return true
 	}
 
+	func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldRequireFailureOf otherGestureRecognizer: UIGestureRecognizer) -> Bool {
+		return !self.beginsAtTrailingEdge(gestureRecognizer)
+			&& self.isContentDragGesture(otherGestureRecognizer, inside: gestureRecognizer.view)
+	}
+
 	func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldBeRequiredToFailBy otherGestureRecognizer: UIGestureRecognizer) -> Bool {
+		guard self.beginsAtTrailingEdge(gestureRecognizer) else { return false }
+
+		if self.isContentDragGesture(otherGestureRecognizer, inside: gestureRecognizer.view) {
+			return true
+		}
+
 		guard
-			self.beginsAtTrailingEdge(gestureRecognizer),
 			let scrollView = otherGestureRecognizer.view as? UIScrollView,
 			scrollView.panGestureRecognizer === otherGestureRecognizer
 		else { return false }
