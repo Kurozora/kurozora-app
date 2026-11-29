@@ -276,6 +276,9 @@ final class MusicManager: NSObject {
 	/// The subscription to the application player's queue changes.
 	private var queueSubscription: AnyCancellable?
 
+	/// The application player's queue entry last seen playing.
+	private var playingEntryID: MusicKit.MusicPlayer.Queue.Entry.ID?
+
 	// MARK: - Initializers
 	override private init() {
 		super.init()
@@ -283,7 +286,14 @@ final class MusicManager: NSObject {
 		self.applicationPlayer.state.objectWillChange
 			.receive(on: RunLoop.main).sink { [weak self] in
 				guard let self = self else { return }
+				let wasPlaying = self.isPlaying
 				self.isPlaying = ApplicationMusicPlayer.shared.state.playbackStatus == .playing
+
+				if self.isPlaying {
+					self.playingEntryID = self.applicationPlayer.queue.currentEntry?.id
+				} else if wasPlaying, self.hasPlayedThroughQueue {
+					self.endMusicKitPlayback()
+				}
 			}
 			.store(in: &self.subscriptions)
 
@@ -748,9 +758,11 @@ final class MusicManager: NSObject {
 	private func syncCurrentEntry() {
 		guard
 			let itemID = self.applicationPlayer.queue.currentEntry?.item?.id,
-			let mkSong = self.queueSongs.first(where: { $0.song.id == itemID })
+			let queueIndex = self.queueSongs.firstIndex(where: { $0.song.id == itemID })
 		else { return }
 
+		let mkSong = self.queueSongs[queueIndex]
+		self.previewQueueIndex = queueIndex
 		self.currentSong = mkSong
 		self.currentKKSong = self.kkSong(for: mkSong)
 		self.refreshProgressWhilePaused()
@@ -793,14 +805,30 @@ final class MusicManager: NSObject {
 		return self.applicationPlayer.queue.entries.last?.id == currentEntry.id
 	}
 
+	/// Whether the last song of the application player's queue played to its end.
+	private var hasPlayedThroughQueue: Bool {
+		guard
+			self.repeatMode == .off,
+			self.isAtLastQueueEntry,
+			self.applicationPlayer.queue.currentEntry?.id == self.playingEntryID
+		else { return false }
+
+		let progress = self.playbackProgress
+		return progress.durationSeconds > 0
+			&& progress.currentSeconds >= progress.durationSeconds - 1
+			&& self.applicationPlayer.playbackTime < 1
+	}
+
 	/// Ends application player playback and clears the now-playing state.
 	private func endMusicKitPlayback() {
 		self.queueSubscription?.cancel()
 		self.queueSubscription = nil
+		self.playingEntryID = nil
 		self.applicationPlayer.stop()
 		self.currentSong = nil
 		self.currentKKSong = nil
 		self.isPlaying = false
+		self.forgetQueue()
 	}
 
 	/// Steps to the previous song, restarting the current one when it is already underway.
@@ -885,6 +913,7 @@ final class MusicManager: NSObject {
 		if newIndex >= self.queueSongs.count {
 			guard self.repeatMode == .all else {
 				await self.tearDownPreviewPlayer()
+				self.forgetQueue()
 				return
 			}
 			newIndex = 0
@@ -935,6 +964,14 @@ final class MusicManager: NSObject {
 		)
 
 		MusicQueueStore.save(snapshot)
+	}
+
+	/// Clears the finished queue and its saved copy.
+	private func forgetQueue() {
+		self.queueSongs = []
+		self.queueKKSongs = []
+		self.previewQueueIndex = 0
+		MusicQueueStore.clear()
 	}
 
 	/// Loads the queue the previous session left behind.
@@ -996,7 +1033,15 @@ final class MusicManager: NSObject {
 			index += offset
 
 			if index >= self.queueSongs.count {
-				index = self.repeatMode == .all ? 0 : self.queueSongs.count - 1
+				guard self.repeatMode == .all else {
+					self.isQueueDormant = false
+					self.dormantPositionSeconds = 0
+					self.currentSong = nil
+					self.currentKKSong = nil
+					self.forgetQueue()
+					return
+				}
+				index = 0
 			} else if index < 0 {
 				index = self.repeatMode == .all ? self.queueSongs.count - 1 : 0
 			}
