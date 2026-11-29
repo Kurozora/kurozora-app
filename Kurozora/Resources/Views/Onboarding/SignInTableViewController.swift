@@ -249,7 +249,15 @@ extension SignInTableViewController: ASAuthorizationControllerDelegate {
 				defer { self.isSigningInWithApple = false }
 
 				do {
-					let oAuthResponse = try await KService.signIn(withAppleIDToken: identityTokenString).response()
+					let oAuthResponse: OAuthResponse
+
+					switch try await KService.signIn(withAppleIDToken: identityTokenString).response() {
+					case .signedIn(let response):
+						oAuthResponse = response
+					case .requiresTwoFactor(let challengeToken):
+						self.showTwoFactorChallenge(challengeToken: challengeToken)
+						return
+					}
 
 					switch oAuthResponse.action {
 					case .signIn:
