@@ -35,7 +35,7 @@ struct AiringSlot {
 
 	/// The identifier the scheduled reminder carries.
 	var identifier: String {
-		return "\(AiringNotificationScheduler.identifierPrefix)episode-\(self.episodeID)"
+		return "\(AiringNotificationScheduler.episodeIdentifierPrefix)\(self.episodeID)"
 	}
 
 	/// The message the reminder carries.

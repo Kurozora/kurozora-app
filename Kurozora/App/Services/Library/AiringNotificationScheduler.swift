@@ -8,6 +8,7 @@
 
 import CoreData
 import KurozoraKit
+import UIKit
 import UserNotifications
 import os.log
 
@@ -22,11 +23,17 @@ actor AiringNotificationScheduler {
 	/// The prefix every scheduled request's identifier carries.
 	static let identifierPrefix = "library-airing-"
 
+	/// The prefix the identifier of every episode reminder carries.
+	static let episodeIdentifierPrefix = "\(identifierPrefix)episode-"
+
 	/// The identifier of the category an airing reminder belongs to.
 	static let categoryIdentifier = "LIBRARY_AIRING"
 
 	/// The number of requests the scheduler keeps pending.
 	private static let maximumScheduled = 50
+
+	/// The library statuses whose shows get airing reminders.
+	private static let notifiableStatuses: [LibraryStatus] = [.inProgress, .planning, .interested]
 
 	// MARK: - Initializers
 	private init() {}
@@ -35,7 +42,12 @@ actor AiringNotificationScheduler {
 	/// Rebuilds the pending notifications from the local library.
 	func refresh() async {
 		let preferences = await MainActor.run {
-			(isAllowed: UserSettings.airingRemindersAllowed, playsSound: UserSettings.notificationsSound)
+			(
+				isAllowed: UserSettings.airingRemindersAllowed,
+				playsSound: UserSettings.notificationsSound,
+				setsBadge: UserSettings.notificationsBadge,
+				currentBadge: UIApplication.shared.applicationIconBadgeNumber
+			)
 		}
 
 		guard preferences.isAllowed else {
@@ -54,10 +66,11 @@ actor AiringNotificationScheduler {
 		}
 
 		let slots = await self.slots(forUserSlug: userSlug)
-		await self.cancelAll()
+		await self.cancelPending(withPrefix: Self.episodeIdentifierPrefix)
 
-		for slot in slots.prefix(Self.maximumScheduled) {
-			await self.schedule(slot, playsSound: preferences.playsSound)
+		for (index, slot) in slots.prefix(Self.maximumScheduled).enumerated() {
+			let badge = preferences.setsBadge ? preferences.currentBadge + index + 1 : nil
+			await self.schedule(slot, playsSound: preferences.playsSound, badge: badge)
 		}
 
 		if slots.count > Self.maximumScheduled {
@@ -67,12 +80,7 @@ actor AiringNotificationScheduler {
 
 	/// Removes every pending notification the scheduler owns.
 	func cancelAll() async {
-		let center = UNUserNotificationCenter.current()
-		let identifiers = await center.pendingNotificationRequests()
-			.map { $0.identifier }
-			.filter { $0.hasPrefix(Self.identifierPrefix) }
-
-		center.removePendingNotificationRequests(withIdentifiers: identifiers)
+		await self.cancelPending(withPrefix: Self.identifierPrefix)
 	}
 
 	/// Repeats the given reminder an hour from now.
@@ -80,6 +88,7 @@ actor AiringNotificationScheduler {
 	/// - Parameter content: The reminder the user snoozed.
 	func snooze(_ content: UNNotificationContent) async {
 		guard let mutableContent = content.mutableCopy() as? UNMutableNotificationContent else { return }
+		mutableContent.badge = nil
 
 		let request = UNNotificationRequest(
 			identifier: "\(Self.identifierPrefix)snoozed-\(UUID().uuidString)",
@@ -87,7 +96,23 @@ actor AiringNotificationScheduler {
 			trigger: UNTimeIntervalNotificationTrigger(timeInterval: 3600.0, repeats: false)
 		)
 
-		try? await UNUserNotificationCenter.current().add(request)
+		do {
+			try await UNUserNotificationCenter.current().add(request)
+		} catch {
+			airingLogger.error("Snoozing an airing reminder failed: \(error.localizedDescription, privacy: .public)")
+		}
+	}
+
+	/// Removes the pending notifications whose identifier starts with the given prefix.
+	///
+	/// - Parameter prefix: The identifier prefix to match.
+	private func cancelPending(withPrefix prefix: String) async {
+		let center = UNUserNotificationCenter.current()
+		let identifiers = await center.pendingNotificationRequests()
+			.map { $0.identifier }
+			.filter { $0.hasPrefix(prefix) }
+
+		center.removePendingNotificationRequests(withIdentifiers: identifiers)
 	}
 
 	/// Whether the user has allowed notifications.
@@ -107,13 +132,15 @@ actor AiringNotificationScheduler {
 	private func slots(forUserSlug userSlug: String) async -> [AiringSlot] {
 		let context = PersistenceController.shared.container.newBackgroundContext()
 		context.automaticallyMergesChangesFromParent = true
+		let statusRawValues = Self.notifiableStatuses.map(\.rawValue)
 
 		return await context.perform {
 			let request = LocalLibraryEntry.fetchRequest()
 			request.predicate = NSPredicate(
-				format: "userSlug == %@ AND kindRaw == %d AND isReminded == YES",
+				format: "userSlug == %@ AND kindRaw == %d AND isReminded == YES AND status IN %@",
 				userSlug,
-				Int64(LibraryKind.shows.rawValue)
+				Int64(LibraryKind.shows.rawValue),
+				statusRawValues
 			)
 			request.relationshipKeyPathsForPrefetching = ["trackable"]
 
@@ -152,7 +179,8 @@ actor AiringNotificationScheduler {
 	/// - Parameters:
 	///    - slot: The broadcast to schedule.
 	///    - playsSound: Whether the reminder plays a sound.
-	private func schedule(_ slot: AiringSlot, playsSound: Bool) async {
+	///    - badge: The number the reminder sets on the app icon.
+	private func schedule(_ slot: AiringSlot, playsSound: Bool, badge: Int?) async {
 		let content = UNMutableNotificationContent()
 		content.title = slot.showTitle
 		content.body = slot.body
@@ -161,6 +189,10 @@ actor AiringNotificationScheduler {
 
 		if playsSound {
 			content.sound = .default
+		}
+
+		if let badge {
+			content.badge = NSNumber(value: badge)
 		}
 
 		if let attachment = await LibraryArtStore.shared.notificationAttachment(forURLStrings: slot.artURLStrings) {

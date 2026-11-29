@@ -436,6 +436,13 @@ final class LibraryStore {
 			entry.libraryStatus = status
 			entry.updatedAt = Date()
 			PersistenceController.shared.save(self.viewContext)
+
+			#if !os(watchOS)
+			Task {
+				await AiringNotificationScheduler.shared.refresh()
+			}
+			#endif
+
 			return true
 		}
 
@@ -495,6 +502,45 @@ final class LibraryStore {
 		self.viewContext.delete(entry)
 		PersistenceController.shared.save(self.viewContext)
 		LocalLibraryEntry.purgeUnreferencedArt(artURLStrings, in: self.viewContext)
+
+		#if !os(watchOS)
+		Task {
+			await AiringNotificationScheduler.shared.refresh()
+		}
+		#endif
+	}
+
+	/// Removes the local entries of the given kind immediately after a successful server clear.
+	///
+	/// - Parameters:
+	///    - kind: The library kind the server cleared.
+	///    - userSlug: The user's account slug.
+	func applyCleared(kind: LibraryKind, userSlug: String) {
+		let request = LocalLibraryEntry.fetchRequest()
+		request.predicate = NSPredicate(format: "userSlug == %@ AND kindRaw == %d", userSlug, Int64(kind.rawValue))
+
+		let entries: [LocalLibraryEntry]
+		do {
+			entries = try self.viewContext.fetch(request)
+		} catch {
+			storeLogger.error("Clearing a library kind failed: \(error.localizedDescription)")
+			return
+		}
+
+		let artURLStrings = entries.flatMap(\.artURLStrings)
+
+		for entry in entries {
+			self.viewContext.delete(entry)
+		}
+
+		PersistenceController.shared.save(self.viewContext)
+		LocalLibraryEntry.purgeUnreferencedArt(artURLStrings, in: self.viewContext)
+
+		#if !os(watchOS)
+		Task {
+			await AiringNotificationScheduler.shared.refresh()
+		}
+		#endif
 	}
 
 	// MARK: - Delete

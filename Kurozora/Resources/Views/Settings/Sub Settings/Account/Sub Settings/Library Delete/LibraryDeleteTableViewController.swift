@@ -86,6 +86,10 @@ class LibraryDeleteTableViewController: ServiceTableViewController {
 				case .passkey(let passkey): KService.clearLibrary(selectedLibraryKind, withPasskey: passkey)
 				}
 				_ = try await request.response()
+
+				if let userSlug = User.current?.attributes.slug {
+					LibraryStore.shared.applyCleared(kind: selectedLibraryKind, userSlug: userSlug)
+				}
 			} catch let error as APIError {
 				self.presentAlertController(title: L10n.cantDeleteLibrary, message: error.message)
 				self.rightNavigationBarButton.isEnabled = true
