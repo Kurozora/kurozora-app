@@ -83,6 +83,11 @@ class SettingsCell: KTableViewCell {
 	func configure(using sectionRow: SettingsTableViewController.Row?, isEnabled: Bool = true) {
 		self.configure(title: sectionRow?.primaryStringValue, subtitle: sectionRow?.secondaryStringValue, icon: sectionRow?.imageValue, isEnabled: isEnabled)
 
+		NotificationCenter.default.removeObserver(self, name: .KSSplashScreenAnimationDidChange, object: nil)
+		NotificationCenter.default.removeObserver(self, name: .KSAppBrowserDidChange, object: nil)
+		NotificationCenter.default.removeObserver(self, name: .KSAppAppearanceDidChange, object: nil)
+		NotificationCenter.default.removeObserver(self, name: .KSAppIconDidChange, object: nil)
+
 		switch sectionRow {
 		case .account:
 			if let iconImageView = self.iconImageView {
@@ -106,10 +111,7 @@ class SettingsCell: KTableViewCell {
 			self.updateAppTheme()
 			NotificationCenter.default.addObserver(self, selector: #selector(self.updateAppTheme), name: .KSAppAppearanceDidChange, object: nil)
 		default:
-			NotificationCenter.default.removeObserver(self, name: .KSSplashScreenAnimationDidChange, object: nil)
-			NotificationCenter.default.removeObserver(self, name: .KSAppBrowserDidChange, object: nil)
-			NotificationCenter.default.removeObserver(self, name: .KSAppAppearanceDidChange, object: nil)
-			NotificationCenter.default.removeObserver(self, name: .KSAppIconDidChange, object: nil)
+			break
 		}
 
 		switch sectionRow?.accessoryValue ?? .none {
@@ -170,7 +172,7 @@ extension SettingsCell {
 		self.detailLabel?.text = (themeName.isEmpty || themeName == KThemeStyle.default.stringValue) ? L10n.`default` : KThemeStyle.localizedName(forStoredName: themeName)
 	}
 
-	/// Updates the app theme text with the one selected by the user.
+	/// Updates the splash screen animation text with the one selected by the user.
 	@objc func updateSplashScreenAnimation() {
 		self.detailLabel?.text = UserSettings.currentSplashScreenAnimation.titleValue
 	}
