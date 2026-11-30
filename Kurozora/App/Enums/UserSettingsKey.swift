@@ -55,12 +55,18 @@ enum UserSettingsKey: String, CaseIterable {
 	case appearanceOption
 	/// The key to the automatic dark theme option.
 	case automaticDarkTheme
+	/// The key to the dynamic theme option.
+	case dynamicTheme
 	/// The key to the selected dark theme option.
 	case darkThemeOption
 	/// The key to the selected dark theme start time.
 	case darkThemeOptionStart
 	/// The key to the selected dark theme option end time.
 	case darkThemeOptionEnd
+	/// The key to the theme of each theme stage.
+	case stageThemes
+	/// The key to the names of the downloaded themes.
+	case themeNames
 	/// The key to the selected true black settings.
 	case trueBlackEnabled
 	/// The key to the selected large title enabled settings.

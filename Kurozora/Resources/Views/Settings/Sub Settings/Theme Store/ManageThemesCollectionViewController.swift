@@ -21,6 +21,9 @@ class ManageThemesCollectionViewController: KCollectionViewController {
 
 	private var downloads: [KurozoraItemID: ThemeDownloadHandle] = [:]
 
+	/// The theme stage the picked theme is set for.
+	var stage: ThemeStage?
+
 	var appThemes: [AppTheme] = [] {
 		didSet {
 			self.updateDataSource()
@@ -142,18 +145,18 @@ class ManageThemesCollectionViewController: KCollectionViewController {
 extension ManageThemesCollectionViewController: ThemesCollectionViewCellDelegate {
 	func themesCollectionViewCell(_ cell: ThemesCollectionViewCell, didPressGetButton button: UIView) {
 		switch cell.kTheme {
-		case .kurozora:
-			KTheme.kurozora.switchToTheme()
-		case .day:
-			KTheme.day.switchToTheme()
-		case .night:
-			KTheme.night.switchToTheme()
-		case .grass:
-			KTheme.grass.switchToTheme()
-		case .sky:
-			KTheme.sky.switchToTheme()
-		case .sakura:
-			KTheme.sakura.switchToTheme()
+		case .kurozora, .day, .night, .grass, .sky, .sakura, .straw:
+			let kTheme = cell.kTheme
+
+			guard self.stage == nil else {
+				self.use(themeIdentifier: kTheme.stringValue)
+				return
+			}
+
+			Task {
+				guard await self.turnOffSchedulesIfConfirmed(forThemeIdentifier: kTheme.stringValue, themeName: kTheme.displayName) else { return }
+				kTheme.switchToTheme()
+			}
 		case .other(let theme):
 			if self.downloads[theme.id] != nil {
 				self.cancelDownload(of: theme)
@@ -163,12 +166,16 @@ extension ManageThemesCollectionViewController: ThemesCollectionViewCellDelegate
 			if !KThemeStyle.themeExist(for: theme) || !KThemeStyle.isUpToDate(theme.id, version: theme.attributes.version) {
 				Task {
 					guard await WorkflowController.shared.isProOrSubscribed(on: self) else { return }
+					guard await self.turnOffSchedulesIfConfirmed(forThemeIdentifier: theme.id.rawValue, themeName: theme.attributes.name) else { return }
 					self.startDownload(of: theme)
 				}
 				return
 			}
 
-			KThemeStyle.switchTo(appTheme: theme)
+			Task {
+				guard await self.turnOffSchedulesIfConfirmed(forThemeIdentifier: theme.id.rawValue, themeName: theme.attributes.name) else { return }
+				self.use(appTheme: theme)
+			}
 		}
 	}
 
@@ -181,7 +188,7 @@ extension ManageThemesCollectionViewController: ThemesCollectionViewCellDelegate
 			return .pending
 		}
 
-		let currentThemeID = UserSettings.currentTheme
+		let currentThemeID = self.stage?.themeIdentifier ?? UserSettings.currentTheme
 		let exists = KThemeStyle.themeExist(for: appTheme)
 		let isUpToDate = !exists || KThemeStyle.isUpToDate(appTheme.id, version: appTheme.attributes.version)
 
@@ -201,13 +208,18 @@ extension ManageThemesCollectionViewController: ThemesCollectionViewCellDelegate
 			return nil
 		}
 
-		let isSelected = UserSettings.currentTheme == appTheme.id.rawValue
+		let isSelected = (self.stage?.themeIdentifier ?? UserSettings.currentTheme) == appTheme.id.rawValue
 
 		var actions: [UIAction] = []
 
 		if !isSelected {
-			let applyAction = UIAction(title: L10n.applyTheme, image: UIImage(systemName: "checkmark.circle")) { _ in
-				KThemeStyle.switchTo(appTheme: appTheme)
+			let applyAction = UIAction(title: L10n.applyTheme, image: UIImage(systemName: "checkmark.circle")) { [weak self] _ in
+				guard let self = self else { return }
+
+				Task {
+					guard await self.turnOffSchedulesIfConfirmed(forThemeIdentifier: appTheme.id.rawValue, themeName: appTheme.attributes.name) else { return }
+					self.use(appTheme: appTheme)
+				}
 			}
 			actions.append(applyAction)
 		}
@@ -250,7 +262,7 @@ extension ManageThemesCollectionViewController: ThemesCollectionViewCellDelegate
 				}
 
 				self.downloads.removeValue(forKey: themeID)
-				KThemeStyle.switchTo(appTheme: appTheme)
+				self.use(appTheme: appTheme)
 				self.refreshCell(for: themeID)
 			} catch is CancellationError {
 				self.downloads.removeValue(forKey: themeID)
@@ -272,6 +284,77 @@ extension ManageThemesCollectionViewController: ThemesCollectionViewCellDelegate
 			guard let self = self, self.downloads[themeID] != nil else { return }
 			self.refreshCell(for: themeID)
 		}
+	}
+
+	/// Asks to turn off Dynamic and Automatic before another theme is used.
+	///
+	/// - Parameters:
+	///    - themeIdentifier: The identifier of the theme to use.
+	///    - themeName: The name of the theme to use.
+	///
+	/// - Returns: Whether the theme can be used.
+	fileprivate func turnOffSchedulesIfConfirmed(forThemeIdentifier themeIdentifier: String, themeName: String) async -> Bool {
+		guard self.stage == nil, ThemeStage.isScheduled, themeIdentifier != UserSettings.currentTheme else { return true }
+
+		let isDynamic = UserSettings.dynamicTheme
+		let isConfirmed = await self.presentConfirmation(
+			title: isDynamic ? L10n.turnOffDynamicTitle : L10n.turnOffAutomaticTitle,
+			message: isDynamic ? L10n.turnOffDynamicMessage(themeName) : L10n.turnOffAutomaticMessage(themeName),
+			actionTitle: L10n.turnOff
+		)
+		guard isConfirmed else { return false }
+
+		UserSettings.set(false, forKey: .dynamicTheme)
+		UserSettings.set(false, forKey: .automaticDarkTheme)
+		return true
+	}
+
+	/// Uses the given downloaded theme for the stage being picked, or as the app's theme.
+	///
+	/// - Parameter appTheme: The downloaded theme to use.
+	fileprivate func use(appTheme: AppTheme) {
+		guard self.stage != nil else {
+			KTheme.other(appTheme).switchToTheme()
+			return
+		}
+
+		KThemeStyle.recordName(of: appTheme)
+		self.use(themeIdentifier: appTheme.id.rawValue)
+	}
+
+	/// Sets the theme with the given identifier for the stage being picked.
+	///
+	/// - Parameter themeIdentifier: The identifier of the theme.
+	fileprivate func use(themeIdentifier: String) {
+		guard let stage = self.stage else { return }
+
+		let previousThemeIdentifier = stage.themeIdentifier
+		stage.setThemeIdentifier(themeIdentifier)
+
+		if ThemeStage.active == stage {
+			KThemeStyle.apply(stage: stage)
+		}
+
+		var snapshot = self.dataSource.snapshot()
+		let itemIdentifiers = [previousThemeIdentifier, themeIdentifier]
+			.compactMap { self.itemIdentifier(forThemeIdentifier: $0) }
+			.filter { snapshot.indexOfItem($0) != nil }
+		snapshot.reconfigureItems(itemIdentifiers)
+		self.dataSource.apply(snapshot, animatingDifferences: false)
+	}
+
+	/// Returns the item identifier of the theme with the given identifier.
+	///
+	/// - Parameter themeIdentifier: The identifier of the theme.
+	///
+	/// - Returns: the item identifier of the theme.
+	fileprivate func itemIdentifier(forThemeIdentifier themeIdentifier: String) -> Int? {
+		if let index = KTheme.defaultCases.firstIndex(where: { $0.isEqual(themeIdentifier) }) {
+			return index
+		}
+
+		guard let index = self.appThemes.firstIndex(where: { $0.id.rawValue == themeIdentifier }) else { return nil }
+		return KTheme.defaultCases.count + index
 	}
 
 	fileprivate func cancelDownload(of appTheme: AppTheme) {

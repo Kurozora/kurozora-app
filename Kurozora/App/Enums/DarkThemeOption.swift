@@ -23,6 +23,16 @@ enum DarkThemeOption: Int {
 	/// The options in the order they're listed.
 	static let displayOrder: [DarkThemeOption] = [.system, .automatic, .custom]
 
+	/// Whether the option uses the device's location.
+	var usesLocation: Bool {
+		switch self {
+		case .automatic:
+			return true
+		case .system, .custom:
+			return false
+		}
+	}
+
 	/// The option the user selected.
 	static var current: DarkThemeOption {
 		guard UserSettings.shared.object(forKey: UserSettingsKey.darkThemeOption.rawValue) != nil else { return .system }

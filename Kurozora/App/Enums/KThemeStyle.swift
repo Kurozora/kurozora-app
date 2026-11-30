@@ -13,13 +13,6 @@ import SwiftTheme
 import UIKit
 
 /// List of app-wide theme styles.
-///
-/// ```
-/// case `default` = 0
-/// case day = 1
-/// case night = 2
-/// case other = 3
-/// ```
 enum KThemeStyle: Int {
 	// MARK: - Cases
 	/// The default style of the app with purple background.
@@ -40,8 +33,11 @@ enum KThemeStyle: Int {
 	/// The sakura style of the app with pink background and bright colors.
 	case sakura = 5
 
+	/// The straw style of the app with dark straw background and warm colors.
+	case straw = 6
+
 	/// Other styles of the app.
-	case other = 6
+	case other = 7
 
 	// MARK: Variables
 	// FileManager variables
@@ -53,6 +49,9 @@ enum KThemeStyle: Int {
 	// Theme variables
 	fileprivate static var current: KThemeStyle = .default
 	fileprivate static var before: KThemeStyle = .default
+
+	/// The identifier of the theme applied since launch.
+	fileprivate static var appliedThemeIdentifier: String?
 
 	// Timer variables
 	fileprivate static var automaticDarkThemeSchedule: Timer?
@@ -73,6 +72,8 @@ enum KThemeStyle: Int {
 			return "Sky"
 		case .sakura:
 			return "Sakura"
+		case .straw:
+			return "Straw"
 		case .other:
 			return "Other"
 		}
@@ -93,7 +94,7 @@ enum KThemeStyle: Int {
 	// MARK: - Functions
 	/// Initializes the app's global theme.
 	static func initAppTheme() {
-		if UserSettings.automaticDarkTheme {
+		if ThemeStage.isScheduled {
 			KThemeStyle.startAutomaticDarkThemeSchedule(true)
 		} else if !UserSettings.currentTheme.isEmpty {
 			let currentTheme = UserSettings.currentTheme
@@ -139,6 +140,8 @@ enum KThemeStyle: Int {
 			return .sky
 		case "Sakura":
 			return .sakura
+		case "Straw":
+			return .straw
 		default: // a.k.a "Other"
 			return .other
 		}
@@ -163,12 +166,14 @@ enum KThemeStyle: Int {
 			return L10n.themeSky
 		case .sakura:
 			return L10n.themeSakura
+		case .straw:
+			return L10n.themeStraw
 		case .other:
 			return storedName
 		}
 	}
 
-	/// Starts automatic dark theme scheduel if it hasn't been started before.
+	/// Starts automatic dark theme schedule if it hasn't been started before.
 	static func startAutomaticDarkThemeSchedule(_ firstTime: Bool = false) {
 		if firstTime {
 			KThemeStyle.checkAutomaticSchedule()
@@ -181,6 +186,12 @@ enum KThemeStyle: Int {
 				}
 			}
 		}
+	}
+
+	/// Stops the automatic dark theme schedule until it's started again.
+	static func stopAutomaticDarkThemeSchedule() {
+		self.automaticDarkThemeSchedule?.invalidate()
+		self.automaticDarkThemeSchedule = nil
 	}
 
 	/// Returns whether the given theme matches the expected version.
@@ -210,12 +221,13 @@ extension KThemeStyle {
 
 		UserSettings.set(style.stringValue, forKey: .currentThemeName)
 		UserSettings.set(style.stringValue, forKey: .currentTheme)
+		self.appliedThemeIdentifier = style.stringValue
 
 		self.crossFade {
 			ThemeManager.setTheme(plistName: style.plistValue, path: .mainBundle)
 
 			switch style {
-			case .default, .night:
+			case .default, .night, .straw:
 				UIApplication.sharedKeyWindow?.overrideUserInterfaceStyle = .dark
 			case .day, .grass, .sky, .sakura:
 				UIApplication.sharedKeyWindow?.overrideUserInterfaceStyle = .light
@@ -236,6 +248,7 @@ extension KThemeStyle {
 
 		UserSettings.set(themeName, forKey: .currentThemeName)
 		UserSettings.set(themeName, forKey: .currentTheme)
+		self.appliedThemeIdentifier = themeName
 
 		self.crossFade {
 			ThemeManager.setTheme(plistName: themeName, path: .mainBundle)
@@ -243,7 +256,7 @@ extension KThemeStyle {
 			switch self.current {
 			case .day, .grass, .sky, .sakura:
 				UIApplication.sharedKeyWindow?.overrideUserInterfaceStyle = .light
-			case .night, .default:
+			case .night, .default, .straw:
 				UIApplication.sharedKeyWindow?.overrideUserInterfaceStyle = .dark
 			default:
 				UIApplication.sharedKeyWindow?.overrideUserInterfaceStyle = .unspecified
@@ -261,6 +274,7 @@ extension KThemeStyle {
 		self.current = .other
 
 		UserSettings.set(appTheme.attributes.name, forKey: .currentThemeName)
+		self.recordName(of: appTheme)
 		self.setTheme(themeID: appTheme.id)
 	}
 
@@ -279,6 +293,7 @@ extension KThemeStyle {
 	/// - Parameter themeID: The theme ID used to set the theme.
 	fileprivate static func setTheme(themeID: KurozoraItemID) {
 		UserSettings.set("\(themeID)", forKey: .currentTheme)
+		self.appliedThemeIdentifier = "\(themeID)"
 		guard let themesDirectoryURL = self.themesDirectoryURL else { return }
 
 		self.crossFade {
@@ -347,6 +362,7 @@ extension KThemeStyle {
 		}
 
 		try data.write(to: themesDirectoryURL.appendingPathComponent("theme-\(appTheme.id).plist"), options: .atomic)
+		self.recordName(of: appTheme)
 	}
 
 	static func downloadTheme(
@@ -369,6 +385,7 @@ extension KThemeStyle {
 		}
 
 		try data.write(to: themesDirectoryURL.appendingPathComponent("theme-\(appTheme.id).plist"), options: .atomic)
+		self.recordName(of: appTheme)
 	}
 
 	/// Check if directory exists at a given path.
@@ -469,35 +486,110 @@ extension KThemeStyle {
 		return UIApplication.sharedKeyWindow?.windowScene?.traitCollection.userInterfaceStyle == .dark
 	}
 
-	/// Switch between Light and Dark theme according to the selected schedule.
-	static func checkAutomaticSchedule() {
-		guard UserSettings.automaticDarkTheme else { return }
-
-		let isNighttime: Bool
+	/// Whether the selected schedule is currently in nighttime.
+	static var isScheduledNighttime: Bool {
 		switch DarkThemeOption.current {
 		case .system:
-			isNighttime = self.isSystemNighttime
+			return self.isSystemNighttime
 		case .automatic:
-			isNighttime = self.isSolarNighttime
+			return self.isSolarNighttime
 		case .custom:
-			isNighttime = self.isCustomNighttime
+			return self.isCustomNighttime
+		}
+	}
+
+	/// Switch to the theme of the active stage of the selected schedule.
+	static func checkAutomaticSchedule() {
+		guard ThemeStage.isScheduled else { return }
+
+		let stage = ThemeStage.active
+		guard self.appliedThemeIdentifier != stage.themeIdentifier else { return }
+
+		self.apply(stage: stage)
+
+		guard !UserSettings.dynamicTheme else { return }
+
+		let option = stage == .dark ? AppAppearanceOption.dark.rawValue : AppAppearanceOption.light.rawValue
+		UserSettings.set(option, forKey: .appearanceOption)
+		NotificationCenter.default.post(name: .KSAppAppearanceDidChange, object: nil, userInfo: ["option": option])
+	}
+}
+
+// MARK: - Stages
+extension KThemeStyle {
+	/// Returns whether the theme with the given identifier is built in or downloaded.
+	///
+	/// - Parameter themeIdentifier: The identifier of the theme.
+	///
+	/// - Returns: a boolean indicating whether the theme can be applied.
+	static func isAvailable(themeIdentifier: String) -> Bool {
+		guard Int(themeIdentifier) != nil else {
+			return self.themeValue(from: themeIdentifier) != .other
+		}
+		guard let themesDirectoryURL = self.themesDirectoryURL else { return false }
+		return FileManager.default.fileExists(atPath: themesDirectoryURL.appendingPathComponent("theme-\(themeIdentifier).plist").path)
+	}
+
+	/// Applies the theme of the given stage.
+	///
+	/// - Parameter stage: The stage whose theme to apply.
+	static func apply(stage: ThemeStage) {
+		self.apply(themeIdentifier: stage.themeIdentifier)
+	}
+
+	/// Applies the theme with the given identifier.
+	///
+	/// - Parameter themeIdentifier: The identifier of the theme.
+	static func apply(themeIdentifier: String) {
+		guard self.appliedThemeIdentifier != themeIdentifier else { return }
+
+		if Int(themeIdentifier) != nil {
+			UserSettings.set(self.displayName(forThemeIdentifier: themeIdentifier), forKey: .currentThemeName)
+			self.switchTo(themeID: KurozoraItemID(themeIdentifier))
+		} else {
+			self.switchTo(style: self.themeValue(from: themeIdentifier))
+		}
+	}
+
+	/// Returns the display name of the theme with the given identifier.
+	///
+	/// - Parameter themeIdentifier: The identifier of the theme.
+	///
+	/// - Returns: the localized name of a built-in theme or the name of a downloaded theme.
+	static func displayName(forThemeIdentifier themeIdentifier: String) -> String {
+		guard Int(themeIdentifier) != nil else {
+			return self.localizedName(forStoredName: themeIdentifier)
 		}
 
-		if isNighttime, self.current != .night {
-			self.before = self.current
-
-			KThemeStyle.switchTo(style: .night)
-			self.current = .night
-			UserSettings.set(1, forKey: .appearanceOption)
-			NotificationCenter.default.post(name: .KSAppAppearanceDidChange, object: nil, userInfo: ["option": 1])
-		} else if !isNighttime, self.current != .day {
-			self.before = self.current
-
-			KThemeStyle.switchTo(style: .day)
-			self.current = .day
-			NotificationCenter.default.post(name: .KSAppAppearanceDidChange, object: nil, userInfo: ["option": 0])
-			UserSettings.set(0, forKey: .appearanceOption)
+		if let themeName = UserSettings.themeNames[themeIdentifier] {
+			return themeName
 		}
+
+		return UserSettings.currentTheme == themeIdentifier ? UserSettings.currentThemeName : themeIdentifier
+	}
+
+	/// Returns the contents of the theme file with the given identifier.
+	///
+	/// - Parameter themeIdentifier: The identifier of the theme.
+	///
+	/// - Returns: the theme's properties.
+	static func themeDictionary(forThemeIdentifier themeIdentifier: String) -> NSDictionary? {
+		if Int(themeIdentifier) != nil {
+			guard let themeURL = self.themesDirectoryURL?.appendingPathComponent("theme-\(themeIdentifier).plist") else { return nil }
+			return NSDictionary(contentsOf: themeURL)
+		}
+
+		guard let themeURL = Bundle.main.url(forResource: self.themeValue(from: themeIdentifier).plistValue, withExtension: "plist") else { return nil }
+		return NSDictionary(contentsOf: themeURL)
+	}
+
+	/// Records the name of the given downloaded theme.
+	///
+	/// - Parameter appTheme: The theme whose name to record.
+	static func recordName(of appTheme: AppTheme) {
+		var themeNames = UserSettings.themeNames
+		themeNames["\(appTheme.id)"] = appTheme.attributes.name
+		UserSettings.set(themeNames, forKey: .themeNames)
 	}
 }
 

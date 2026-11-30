@@ -49,7 +49,7 @@ class AppearanceOptionsViewController: SubSettingsViewController {
 
 	// MARK: - Observers
 	@objc private func handleAutomaticDarkThemeDidChange() {
-		guard DarkThemeOption.current == .automatic else { return }
+		guard DarkThemeOption.current.usesLocation else { return }
 		self.tableView.reloadData()
 	}
 }
@@ -119,7 +119,7 @@ extension AppearanceOptionsViewController {
 	override func tableView(_ tableView: UITableView, titleForFooterInSection section: Int) -> String? {
 		if section == 0 {
 			return L10n.appearanceScheduleFooter
-		} else if section == 1, DarkThemeOption.current == .automatic, !SolarLocationManager.shared.isAuthorized {
+		} else if section == 1, DarkThemeOption.current.usesLocation, !SolarLocationManager.shared.isAuthorized {
 			return L10n.sunsetToSunriseApproximateFooter
 		}
 		return nil
@@ -134,7 +134,7 @@ extension AppearanceOptionsViewController {
 			UserSettings.set(darkThemeOption.rawValue, forKey: .darkThemeOption)
 			self.datePickerIndexPath = nil
 
-			if darkThemeOption == .automatic {
+			if darkThemeOption.usesLocation {
 				SolarLocationManager.shared.requestAuthorization()
 			}
 

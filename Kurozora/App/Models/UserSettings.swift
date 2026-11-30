@@ -183,6 +183,11 @@ extension UserSettings {
 		return self.shared.bool(forKey: #function)
 	}
 
+	/// Returns a boolean indicating if the dynamic theme is on.
+	static var dynamicTheme: Bool {
+		return self.shared.bool(forKey: #function)
+	}
+
 	/// Returns a string indicating the preferred dark theme option. Default value is 2, neither automatic nor scheduled.
 	static var darkThemeOption: Int {
 		return self.shared.integer(forKey: #function)
@@ -201,6 +206,16 @@ extension UserSettings {
 			return nextHour
 		}
 		return darkThemeOptionEnd
+	}
+
+	/// Returns the theme identifier of each theme stage.
+	static var stageThemes: [String: String] {
+		return self.shared.dictionary(forKey: #function) as? [String: String] ?? [:]
+	}
+
+	/// Returns the names of the downloaded themes.
+	static var themeNames: [String: String] {
+		return self.shared.dictionary(forKey: #function) as? [String: String] ?? [:]
 	}
 
 	/// Returns a boolean indicating if true black theme is on.

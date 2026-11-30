@@ -10,13 +10,15 @@ import UIKit
 
 protocol DisplaySettingsCellDelegate: AnyObject {
 	func displaySettingsCell(_ cell: DisplaySettingsCell, didSelectOptionWithIdentifier identifier: Int)
+	func displaySettingsCell(_ cell: DisplaySettingsCell, didTapThemeOfOptionWithIdentifier identifier: Int)
 }
 
 class DisplaySettingsCell: SettingsCell {
 	struct Option {
 		let identifier: Int
-		let title: String
-		let image: UIImage?
+		let stageTitle: String
+		let themeIdentifier: String
+		let themeName: String
 	}
 
 	// MARK: - IBOutlets
@@ -52,10 +54,14 @@ class DisplaySettingsCell: SettingsCell {
 
 		for option in options {
 			let optionView = DisplayAppearanceOptionView()
-			optionView.configure(title: option.title, image: option.image, isSelected: false)
+			optionView.configure(themeIdentifier: option.themeIdentifier, themeName: option.themeName, stageTitle: option.stageTitle, isSelected: false)
 			optionView.didSelect = { [weak self] in
 				guard let self = self else { return }
 				self.delegate?.displaySettingsCell(self, didSelectOptionWithIdentifier: option.identifier)
+			}
+			optionView.didTapTheme = { [weak self] in
+				guard let self = self else { return }
+				self.delegate?.displaySettingsCell(self, didTapThemeOfOptionWithIdentifier: option.identifier)
 			}
 
 			self.optionViewsByIdentifier[option.identifier] = optionView

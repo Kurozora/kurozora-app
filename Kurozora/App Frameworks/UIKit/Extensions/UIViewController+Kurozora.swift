@@ -75,6 +75,27 @@ extension UIViewController {
 		return alertController
 	}
 
+	/// Presents an alert asking the user to confirm an action.
+	///
+	/// - Parameters:
+	///    - title: The title of the alert.
+	///    - message: The message of the alert.
+	///    - actionTitle: The title of the action.
+	///    - actionStyle: The style of the action.
+	///
+	/// - Returns: Whether the user confirmed the action.
+	@MainActor
+	func presentConfirmation(title: String?, message: String?, actionTitle: String, actionStyle: UIAlertAction.Style = .default) async -> Bool {
+		return await withCheckedContinuation { continuation in
+			let alertController = self.presentAlertController(title: title, message: message, defaultActionButtonTitle: L10n.cancel) { _ in
+				continuation.resume(returning: false)
+			}
+			alertController.addAction(UIAlertAction(title: actionTitle, style: actionStyle) { _ in
+				continuation.resume(returning: true)
+			})
+		}
+	}
+
 	/// Presents an alert asking the user to confirm a destructive action.
 	///
 	/// - Parameters:
@@ -85,14 +106,7 @@ extension UIViewController {
 	/// - Returns: Whether the user confirmed the action.
 	@MainActor
 	func presentDestructiveConfirmation(title: String?, message: String?, destructiveActionTitle: String) async -> Bool {
-		return await withCheckedContinuation { continuation in
-			let alertController = self.presentAlertController(title: title, message: message, defaultActionButtonTitle: L10n.cancel) { _ in
-				continuation.resume(returning: false)
-			}
-			alertController.addAction(UIAlertAction(title: destructiveActionTitle, style: .destructive) { _ in
-				continuation.resume(returning: true)
-			})
-		}
+		return await self.presentConfirmation(title: title, message: message, actionTitle: destructiveActionTitle, actionStyle: .destructive)
 	}
 
 	/// Present a `UIAlertController` of alert style with an activity indicator.

@@ -39,6 +39,10 @@ class ThemesCollectionViewCell: UICollectionViewCell {
 
 	// MARK: - Properties
 	weak var delegate: ThemesCollectionViewCellDelegate?
+
+	/// The identifier of the theme shown as in use.
+	var selectedThemeIdentifier: String?
+
 	var kTheme: KTheme = .kurozora {
 		didSet {
 			self.configureCell()
@@ -118,7 +122,7 @@ class ThemesCollectionViewCell: UICollectionViewCell {
 			}
 			return .start(title: L10n.themeButtonGet)
 		default:
-			let currentThemeID = UserSettings.currentTheme
+			let currentThemeID = self.selectedThemeIdentifier ?? UserSettings.currentTheme
 
 			if self.kTheme.isEqual(currentThemeID) {
 				return .downloaded(title: L10n.themeButtonUsing, opensMenuOnTap: false)

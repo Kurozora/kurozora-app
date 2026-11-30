@@ -94,6 +94,20 @@ extension L10n {
 			)
 		}
 	}
+	/// The string for straw theme description.
+	///
+	/// - Tag: L10n-strawThemeDescription
+	static var strawThemeDescription: String {
+		L10n.resolve {
+			String(
+				localized: "After the harvest.",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The string for straw theme description."
+			)
+		}
+	}
 
 	// MARK: - Theme Names
 	/// The display name of the Day theme.
@@ -153,6 +167,18 @@ extension L10n {
 				bundle: LanguageManager.shared.bundle,
 				locale: LanguageManager.shared.locale,
 				comment: "The display name of the Sakura theme."
+			)
+		}
+	}
+	/// The display name of the Straw theme.
+	static var themeStraw: String {
+		L10n.resolve {
+			String(
+				localized: "Straw",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The display name of the Straw theme."
 			)
 		}
 	}
@@ -1975,7 +2001,186 @@ extension L10n {
 				table: "Settings",
 				bundle: LanguageManager.shared.bundle,
 				locale: LanguageManager.shared.locale,
-				comment: "The footer under the appearance schedule options when Sunset to Sunrise is selected and location access isn't allowed."
+				comment: "The footer shown when Sunset to Sunrise or Dynamic is on and location access isn't allowed."
+			)
+		}
+	}
+	/// The switch that changes themes through the stages of the day.
+	static var dynamic: String {
+		L10n.resolve {
+			String(
+				localized: "Dynamic",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The switch that changes themes through the stages of the day, like a dynamic wallpaper on Mac."
+			)
+		}
+	}
+	/// The footer of the appearance section that describes the dynamic theme.
+	static var dynamicThemeFooter: String {
+		L10n.resolve {
+			String(
+				localized: "Dynamic changes your theme through seven stages of the day, from dawn to night, as the sun moves where you are.",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The footer of the appearance section in Display & Blindness that describes the Dynamic switch."
+			)
+		}
+	}
+	/// The title of the alert asking to turn off Dynamic before another theme is used.
+	static var turnOffDynamicTitle: String {
+		L10n.resolve {
+			String(
+				localized: "Turn Off Dynamic?",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title of the alert asking to turn off Dynamic before a theme from the Theme Store is used."
+			)
+		}
+	}
+	/// The message of the alert asking to turn off Dynamic before another theme is used.
+	///
+	/// - Parameter themeName: The name of the theme to use.
+	static func turnOffDynamicMessage(_ themeName: String) -> String {
+		L10n.resolve {
+			String(
+				localized: "\(themeName) will be your theme all day and night, instead of changing with the sun.",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The message of the alert asking to turn off Dynamic before a theme from the Theme Store is used. The argument is the theme's name."
+			)
+		}
+	}
+	/// The title of the alert asking to turn off Automatic before another theme is used.
+	static var turnOffAutomaticTitle: String {
+		L10n.resolve {
+			String(
+				localized: "Turn Off Automatic?",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title of the alert asking to turn off the automatic dark theme before a theme from the Theme Store is used."
+			)
+		}
+	}
+	/// The message of the alert asking to turn off Automatic before another theme is used.
+	///
+	/// - Parameter themeName: The name of the theme to use.
+	static func turnOffAutomaticMessage(_ themeName: String) -> String {
+		L10n.resolve {
+			String(
+				localized: "\(themeName) will be your theme all day and night, instead of switching between your Light and Dark themes.",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The message of the alert asking to turn off the automatic dark theme before a theme from the Theme Store is used. The argument is the theme's name."
+			)
+		}
+	}
+	/// The button that turns off Dynamic or Automatic so another theme can be used.
+	static var turnOff: String {
+		L10n.resolve {
+			String(
+				localized: "Turn Off",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The button that turns off Dynamic or the automatic dark theme so a theme from the Theme Store can be used."
+			)
+		}
+	}
+	/// The name of the dawn theme stage.
+	static var themeStageDawn: String {
+		L10n.resolve {
+			String(
+				localized: "themeStage.dawn",
+				defaultValue: "Dawn",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The stage of the day between first light and sunrise, which can have its own theme."
+			)
+		}
+	}
+	/// The name of the morning theme stage.
+	static var themeStageMorning: String {
+		L10n.resolve {
+			String(
+				localized: "themeStage.morning",
+				defaultValue: "Morning",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The stage of the day after sunrise, which can have its own theme."
+			)
+		}
+	}
+	/// The name of the midday theme stage.
+	static var themeStageMidday: String {
+		L10n.resolve {
+			String(
+				localized: "themeStage.midday",
+				defaultValue: "Midday",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The stage of the day while the sun is high, which can have its own theme."
+			)
+		}
+	}
+	/// The name of the afternoon theme stage.
+	static var themeStageAfternoon: String {
+		L10n.resolve {
+			String(
+				localized: "themeStage.afternoon",
+				defaultValue: "Afternoon",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The stage of the day after midday, which can have its own theme."
+			)
+		}
+	}
+	/// The name of the golden hour theme stage.
+	static var themeStageGoldenHour: String {
+		L10n.resolve {
+			String(
+				localized: "themeStage.goldenHour",
+				defaultValue: "Golden Hour",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The stage of the day while the sun is low before sunset, which can have its own theme."
+			)
+		}
+	}
+	/// The name of the dusk theme stage.
+	static var themeStageDusk: String {
+		L10n.resolve {
+			String(
+				localized: "themeStage.dusk",
+				defaultValue: "Dusk",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The stage of the day between sunset and last light, which can have its own theme."
+			)
+		}
+	}
+	/// The name of the night theme stage.
+	static var themeStageNight: String {
+		L10n.resolve {
+			String(
+				localized: "themeStage.night",
+				defaultValue: "Night",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The stage of the day while it's dark, which can have its own theme."
 			)
 		}
 	}

@@ -18,6 +18,7 @@ enum KTheme {
 	case grass
 	case sky
 	case sakura
+	case straw
 	case other(_: AppTheme)
 
 	// MARK: - Initializers
@@ -40,6 +41,8 @@ enum KTheme {
 			self = .sky
 		case 5:
 			self = .sakura
+		case 6:
+			self = .straw
 		default:
 			return nil
 		}
@@ -47,7 +50,7 @@ enum KTheme {
 
 	// MARK: - Properties
 	/// The default themes of Kurozora.
-	static let defaultCases: [KTheme] = [.kurozora, .day, .night, .grass, .sky, .sakura]
+	static let defaultCases: [KTheme] = [.kurozora, .day, .night, .grass, .sky, .sakura, .straw]
 
 	/// The string value of the default theme type.
 	var stringValue: String {
@@ -64,6 +67,8 @@ enum KTheme {
 			return "Sky"
 		case .sakura:
 			return "Sakura"
+		case .straw:
+			return "Straw"
 		case .other(let theme):
 			return theme.attributes.name
 		}
@@ -86,6 +91,8 @@ enum KTheme {
 			return L10n.themeSky
 		case .sakura:
 			return L10n.themeSakura
+		case .straw:
+			return L10n.themeStraw
 		case .other(let theme):
 			return theme.attributes.name
 		}
@@ -106,6 +113,8 @@ enum KTheme {
 			return L10n.skyThemeDescription
 		case .sakura:
 			return L10n.sakuraThemeDescription
+		case .straw:
+			return L10n.strawThemeDescription
 		case .other(let theme):
 			let downloadCount = theme.attributes.downloadCount
 			switch downloadCount {
@@ -132,6 +141,8 @@ enum KTheme {
 			return #colorLiteral(red: 0.7921568627, green: 0.9411764706, blue: 1, alpha: 1)
 		case .sakura:
 			return #colorLiteral(red: 1, green: 0.862745098, blue: 0.8901960784, alpha: 1)
+		case .straw:
+			return #colorLiteral(red: 0.2823529412, green: 0.2431372549, blue: 0.1411764706, alpha: 1)
 		case .other:
 			return .clear
 		}
@@ -152,6 +163,8 @@ enum KTheme {
 			return [.Themes.sky1, .Themes.sky2, .Themes.sky3]
 		case .sakura:
 			return [.Themes.sakura1, .Themes.sakura2, .Themes.sakura3]
+		case .straw:
+			return [.Themes.straw1, .Themes.straw2, .Themes.straw3]
 		case .other:
 			return []
 		}
@@ -173,6 +186,8 @@ enum KTheme {
 			KThemeStyle.switchTo(style: .sky)
 		case .sakura:
 			KThemeStyle.switchTo(style: .sakura)
+		case .straw:
+			KThemeStyle.switchTo(style: .straw)
 		case .other(let appTheme):
 			KThemeStyle.switchTo(appTheme: appTheme)
 		}

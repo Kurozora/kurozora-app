@@ -184,8 +184,13 @@ extension Notification.Name {
 		return Notification.Name(#function)
 	}
 
-	/// A notification poster after the value of `prefersLargeTitles` in `UserSettings` has changes.
+	/// A notification posted after the value of `prefersLargeTitles` in `UserSettings` has changed.
 	static var KSPrefersLargeTitlesDidChange: NSNotification.Name {
+		return Notification.Name(#function)
+	}
+
+	/// A notification posted after the value of `trueBlackEnabled` in `UserSettings` has changed.
+	static var KSTrueBlackDidChange: NSNotification.Name {
 		return Notification.Name(#function)
 	}
 

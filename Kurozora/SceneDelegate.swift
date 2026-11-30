@@ -208,9 +208,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 			}
 		}
 
-		if UserSettings.automaticDarkTheme {
-			KThemeStyle.checkAutomaticSchedule()
-		}
+		KThemeStyle.checkAutomaticSchedule()
 
 		if User.isSignedIn {
 			NotificationCenter.default.post(name: .KUNDidUpdate, object: nil)
