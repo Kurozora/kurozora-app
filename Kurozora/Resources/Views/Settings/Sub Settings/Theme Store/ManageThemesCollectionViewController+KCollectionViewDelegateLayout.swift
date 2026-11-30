@@ -16,7 +16,7 @@ extension ManageThemesCollectionViewController {
 	}
 
 	override func contentInset(forSection section: Int, layout collectionViewLayout: NSCollectionLayoutEnvironment) -> NSDirectionalEdgeInsets {
-		return NSDirectionalEdgeInsets(top: 10, leading: 10, bottom: 20, trailing: 10)
+		return NSDirectionalEdgeInsets(top: 0, leading: 10, bottom: 40, trailing: 10)
 	}
 
 	override func createLayout() -> UICollectionViewLayout? {

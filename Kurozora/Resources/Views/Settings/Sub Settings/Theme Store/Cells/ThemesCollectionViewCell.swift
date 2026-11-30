@@ -7,6 +7,7 @@
 //
 
 import UIKit
+import Kingfisher
 import KurozoraKit
 
 protocol ThemesCollectionViewCellDelegate: AnyObject {
@@ -86,6 +87,8 @@ class ThemesCollectionViewCell: UICollectionViewCell {
 		default:
 			for (index, image) in self.kTheme.imageValues.enumerated() {
 				let screenshotView = self.screenshotViews[index]
+				screenshotView.screenshotImageView.kf.cancelDownloadTask()
+				screenshotView.screenshotImageView.kf.setImage(with: nil as Source?)
 				screenshotView.screenshotImageView.backgroundColor = self.kTheme.colorValue
 				screenshotView.screenshotImageView.image = image
 				screenshotView.isHidden = false
