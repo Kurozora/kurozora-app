@@ -112,6 +112,13 @@ struct ReCapStatCard: nonisolated Hashable {
 		return calendar
 	}
 
+	/// The calendar of the days the stats occurred on.
+	private static var statCalendar: Calendar {
+		var calendar = Calendar(identifier: .gregorian)
+		calendar.timeZone = TimeZone(identifier: "UTC") ?? .current
+		return calendar
+	}
+
 	/// The formatter of an hour of the day.
 	private static var hourFormatter: DateFormatter {
 		let dateFormatter = DateFormatter()
@@ -124,6 +131,7 @@ struct ReCapStatCard: nonisolated Hashable {
 	private static var dayFormatter: DateFormatter {
 		let dateFormatter = DateFormatter()
 		dateFormatter.locale = LanguageManager.shared.locale
+		dateFormatter.timeZone = Self.statCalendar.timeZone
 		dateFormatter.setLocalizedDateFormatFromTemplate("MMMd")
 		return dateFormatter
 	}
