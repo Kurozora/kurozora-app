@@ -34,6 +34,9 @@ struct ReCapStatCard: nonisolated Hashable {
 	let value: String
 	let caption: String?
 
+	/// The number of release years in a taste age era.
+	private static let tasteAgeEraLength = 5
+
 	// MARK: - Functions
 	/// Returns the stat cards of the given stats keyed by group.
 	///
@@ -47,6 +50,14 @@ struct ReCapStatCard: nonisolated Hashable {
 		let value: (RecapStatType) -> Int? = { stats[$0]?.attributes.value }
 		var habits: [ReCapStatCard] = []
 		var activity: [ReCapStatCard] = []
+
+		if let tasteAge = stats[.tasteAge] {
+			let caption = tasteAge.attributes.occurredAt.map {
+				let eraStartedIn = Self.statCalendar.component(.year, from: $0)
+				return L10n.recapEspeciallyIntoTitles(from: String(eraStartedIn), to: String(eraStartedIn + Self.tasteAgeEraLength - 1))
+			}
+			habits.append(ReCapStatCard(title: L10n.recapTasteAge, value: tasteAge.attributes.value.formatted(), caption: caption))
+		}
 
 		if let weekday = value(.busiestWeekday), weekday > 0 {
 			let weekdaySymbols = Self.calendar.standaloneWeekdaySymbols

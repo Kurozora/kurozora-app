@@ -55974,6 +55974,17 @@
         }
       }
     },
+    "Especially into titles from %@ to %@" : {
+      "comment" : "The ReCap caption of the era of titles the user is especially into.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Especially into titles from %1$@ to %2$@"
+          }
+        }
+      }
+    },
     "Evening" : {
       "comment" : "The 'Evening' search filter option.",
       "localizations" : {
@@ -145542,6 +145553,9 @@
           }
         }
       }
+    },
+    "Taste Age" : {
+      "comment" : "The ReCap stat title for the taste age."
     },
     "Taurus" : {
       "comment" : "The display value 'Taurus'.",

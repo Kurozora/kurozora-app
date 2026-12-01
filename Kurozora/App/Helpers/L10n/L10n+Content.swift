@@ -5502,6 +5502,12 @@ extension L10n {
 			String(localized: "Average of \(rating)", table: "Content", bundle: LanguageManager.shared.bundle, locale: LanguageManager.shared.locale, comment: "The ReCap caption of the average rating given.")
 		}
 	}
+	/// The ReCap caption of the era of titles the user is especially into.
+	static func recapEspeciallyIntoTitles(from start: String, to end: String) -> String {
+		L10n.resolve {
+			String(localized: "Especially into titles from \(start) to \(end)", table: "Content", bundle: LanguageManager.shared.bundle, locale: LanguageManager.shared.locale, comment: "The ReCap caption of the era of titles the user is especially into.")
+		}
+	}
 	/// The ReCap label of a favorited title.
 	static var recapFavorited: String {
 		L10n.resolve {
@@ -5530,6 +5536,12 @@ extension L10n {
 	static var recapYourActivity: String {
 		L10n.resolve {
 			String(localized: "Your Activity", table: "Content", bundle: LanguageManager.shared.bundle, locale: LanguageManager.shared.locale, comment: "The ReCap section title for activity stats.")
+		}
+	}
+	/// The ReCap stat title for the taste age.
+	static var recapTasteAge: String {
+		L10n.resolve {
+			String(localized: "Taste Age", table: "Content", bundle: LanguageManager.shared.bundle, locale: LanguageManager.shared.locale, comment: "The ReCap stat title for the taste age.")
 		}
 	}
 	/// The ReCap stat title for the busiest weekday.
