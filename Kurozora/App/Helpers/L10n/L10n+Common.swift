@@ -3303,6 +3303,48 @@ extension L10n {
 			)
 		}
 	}
+
+	/// The string for the word 'staff'.
+	///
+	/// - Tag: L10n-staff
+	static var staff: String {
+		L10n.resolve {
+			String(
+				localized: "Staff",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The string for the word 'staff'."
+			)
+		}
+	}
+
+	/// The title of the episodes a character appears in.
+	///
+	/// - Tag: L10n-episodeAppearances
+	static var episodeAppearances: String {
+		L10n.resolve {
+			String(
+				localized: "Episode Appearances",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title of the episodes a character appears in."
+			)
+		}
+	}
+
+	/// The title of the episodes a person worked on.
+	///
+	/// - Tag: L10n-episodeCredits
+	static var episodeCredits: String {
+		L10n.resolve {
+			String(
+				localized: "Episode Credits",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title of the episodes a person worked on."
+			)
+		}
+	}
 	/// The string for the word 'songs'.
 	///
 	/// - Tag: L10n-songs

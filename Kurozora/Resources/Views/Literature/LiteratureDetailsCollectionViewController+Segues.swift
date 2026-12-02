@@ -13,6 +13,7 @@ extension LiteratureDetailsCollectionViewController {
 	enum SegueIdentifiers: String, SegueIdentifier {
 		case reviewsListSegue
 		case castListSegue
+		case staffListSegue
 		case literaturesListSegue
 		case topChartsSegue
 		case showsListSegue
@@ -33,6 +34,7 @@ extension LiteratureDetailsCollectionViewController {
 		switch identifier {
 		case .reviewsListSegue: return ReviewsListCollectionViewController()
 		case .castListSegue: return CastListCollectionViewController()
+		case .staffListSegue: return StaffListCollectionViewController()
 		case .showsListSegue: return ShowsListCollectionViewController()
 		case .literaturesListSegue: return LiteraturesListCollectionViewController()
 		case .topChartsSegue: return LiteraturesListCollectionViewController()
@@ -66,6 +68,11 @@ extension LiteratureDetailsCollectionViewController {
 			guard let castListCollectionViewController = destination as? CastListCollectionViewController else { return }
 			castListCollectionViewController.castKind = .literature
 			castListCollectionViewController.literatureIdentity = self.literatureIdentity
+		case .staffListSegue:
+			// Segue to staff list
+			guard let staffListCollectionViewController = destination as? StaffListCollectionViewController else { return }
+			staffListCollectionViewController.staffKind = .literature
+			staffListCollectionViewController.literatureIdentity = self.literatureIdentity
 		case .literaturesListSegue:
 			// Segue to literatures list
 			guard let literaturesListCollectionViewController = destination as? LiteraturesListCollectionViewController else { return }

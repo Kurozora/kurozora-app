@@ -57,6 +57,9 @@ extension ShowDetailsCollectionViewController {
 		case .seasons:
 			guard let season = self.cachedItem(at: indexPath) as? Season else { return }
 			self.show(.episodesListSegue, sender: season)
+		case .staff:
+			guard let person = self.staff[safe: indexPath.item]?.relationships.person.data.first else { return }
+			self.show(.personDetailsSegue, sender: person)
 		case .songs:
 			guard let song = self.showSongs[safe: indexPath.item]?.song else { return }
 			self.show(.songDetailsSegue, sender: song)
@@ -106,6 +109,9 @@ extension ShowDetailsCollectionViewController {
 		case .cast:
 			guard let cast = self.cachedItem(at: indexPath) as? Cast else { return nil }
 			return cast.contextMenuConfiguration(in: self, userInfo: ["indexPath": indexPath], sourceView: collectionViewCell?.contentView, barButtonItem: nil)
+		case .staff:
+			guard let person = self.staff[safe: indexPath.item]?.relationships.person.data.first else { return nil }
+			return person.contextMenuConfiguration(in: self, userInfo: ["indexPath": indexPath], sourceView: collectionViewCell?.contentView, barButtonItem: nil)
 		case .songs:
 			guard
 				let showSong = self.showSongs[safe: indexPath.item],

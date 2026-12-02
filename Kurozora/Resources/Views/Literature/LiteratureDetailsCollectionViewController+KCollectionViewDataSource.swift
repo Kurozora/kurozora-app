@@ -36,6 +36,7 @@ extension LiteratureDetailsCollectionViewController {
 
 	override func configureDataSource() {
 		let castCellConfiguration = self.getConfiguredCastCell()
+		let staffCellConfiguration = self.getConfiguredStaffCell()
 		let studioLiteratureCellConfiguration = self.getConfiguredStudioLiteratureCell()
 		let studioCellConfiguration = self.getConfiguredStudioCell()
 		let relatedLiteratureCellConfiguration = self.getConfiguredRelatedLiteratureCell()
@@ -132,6 +133,8 @@ extension LiteratureDetailsCollectionViewController {
 				return informationCollectionViewCell
 			case .castIdentity:
 				return collectionView.dequeueConfiguredReusableCell(using: castCellConfiguration, for: indexPath, item: itemKind)
+			case .staff:
+				return collectionView.dequeueConfiguredReusableCell(using: staffCellConfiguration, for: indexPath, item: itemKind)
 			case .studioIdentity:
 				return collectionView.dequeueConfiguredReusableCell(using: studioCellConfiguration, for: indexPath, item: itemKind)
 			case .literatureIdentity:
@@ -256,6 +259,14 @@ extension LiteratureDetailsCollectionViewController {
 						.castIdentity(castIdentity)
 					}
 					newSnapshot.appendItems(castIdentityItems, toSection: literatureDetailSection)
+				}
+			case .staff:
+				if !self.staff.isEmpty {
+					newSnapshot.appendSections([literatureDetailSection])
+					let staffItems: [ItemKind] = self.staff.map { staff in
+						.staff(staff)
+					}
+					newSnapshot.appendItems(staffItems, toSection: literatureDetailSection)
 				}
 			case .studios:
 				if !self.studioIdentities.isEmpty {

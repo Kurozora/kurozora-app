@@ -58,6 +58,9 @@ extension LiteratureDetailsCollectionViewController {
 			guard let cast = self.cachedItem(at: indexPath) as? Cast else { return }
 			guard let character = cast.relationships.characters.data.first else { return }
 			self.show( .characterDetailsSegue, sender: character)
+		case .staff:
+			guard let person = self.staff[safe: indexPath.item]?.relationships.person.data.first else { return }
+			self.show(.personDetailsSegue, sender: person)
 		case .studios:
 			guard let studio = self.cachedItem(at: indexPath) as? Studio else { return }
 			self.show( .studioDetailsSegue, sender: studio)
@@ -101,6 +104,9 @@ extension LiteratureDetailsCollectionViewController {
 		case .cast:
 			guard let cast = self.cachedItem(at: indexPath) as? Cast else { return nil }
 			return cast.contextMenuConfiguration(in: self, userInfo: ["indexPath": indexPath], sourceView: collectionViewCell?.contentView, barButtonItem: nil)
+		case .staff:
+			guard let person = self.staff[safe: indexPath.item]?.relationships.person.data.first else { return nil }
+			return person.contextMenuConfiguration(in: self, userInfo: ["indexPath": indexPath], sourceView: collectionViewCell?.contentView, barButtonItem: nil)
 		case .studios:
 			guard let studio = self.cachedItem(at: indexPath) as? Studio else { return nil }
 			return studio.contextMenuConfiguration(in: self, userInfo: ["indexPath": indexPath], sourceView: collectionViewCell?.contentView, barButtonItem: nil)

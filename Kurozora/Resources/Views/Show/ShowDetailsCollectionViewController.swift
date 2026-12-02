@@ -70,6 +70,9 @@ class ShowDetailsCollectionViewController: DetailsCollectionViewController, Sect
 	var relatedLiteratures: [RelatedLiterature] = []
 	var relatedGames: [RelatedGame] = []
 	var castIdentities: [CastIdentity] = []
+
+	/// The staff who worked on the show.
+	var staff: [Staff] = []
 	var studioIdentities: [StudioIdentity] = []
 	var studioShowIdentities: [ShowIdentity] = []
 	var showSongs: [ShowSong] = []
@@ -278,6 +281,7 @@ class ShowDetailsCollectionViewController: DetailsCollectionViewController, Sect
 		let editorialRequest = KService.editorial(for: showIdentity)
 		let seasonIdentityRequest = KService.seasons(for: showIdentity).reversed(true).cursor(nil).limit(10)
 		let castIdentityRequest = KService.cast(for: showIdentity).limit(10)
+		let staffRequest = KService.staff(for: showIdentity).limit(10)
 		let showSongRequest = KService.songs(for: showIdentity).limit(10)
 		let studioIdentityRequest = KService.studios(for: showIdentity).limit(10)
 		let moreByStudioRequest = KService.moreByStudio(for: showIdentity).limit(10)
@@ -289,6 +293,7 @@ class ShowDetailsCollectionViewController: DetailsCollectionViewController, Sect
 		async let editorialResponse = editorialRequest.response()
 		async let seasonIdentityResponse = seasonIdentityRequest.response()
 		async let castIdentityResponse = castIdentityRequest.response()
+		async let staffResponse = staffRequest.response()
 		async let showSongResponse = showSongRequest.response()
 		async let studioIdentityResponse = studioIdentityRequest.response()
 		async let moreByStudioResponse = moreByStudioRequest.response()
@@ -349,6 +354,13 @@ class ShowDetailsCollectionViewController: DetailsCollectionViewController, Sect
 
 		do {
 			self.castIdentities = try await castIdentityResponse.data
+			self.updateDataSource()
+		} catch {
+			print(error.localizedDescription)
+		}
+
+		do {
+			self.staff = try await staffResponse.data
 			self.updateDataSource()
 		} catch {
 			print(error.localizedDescription)
@@ -522,7 +534,7 @@ class ShowDetailsCollectionViewController: DetailsCollectionViewController, Sect
 extension ShowDetailsCollectionViewController {
 	func measuredItemWidth(for section: SectionLayoutKind, containerWidth: CGFloat) -> CGFloat? {
 		switch section {
-		case .reviews, .seasons, .cast, .songs, .studios, .moreByStudio, .relatedShows, .relatedLiteratures, .relatedGames:
+		case .reviews, .seasons, .cast, .staff, .songs, .studios, .moreByStudio, .relatedShows, .relatedLiteratures, .relatedGames:
 			let columns = self.columnCount(forSection: section, width: containerWidth)
 
 			return Layouts.itemWidth(columns: columns, containerWidth: containerWidth, isHorizontal: true)
@@ -541,6 +553,8 @@ extension ShowDetailsCollectionViewController {
 			return self.seasonMeasurableItem(for: itemKind)
 		case .castIdentity:
 			return self.castMeasurableItem(for: itemKind)
+		case .staff(let staff):
+			return ProfileLockupCollectionViewCell.measurableItem(for: staff)
 		case .showSong(let showSong):
 			return MusicLockupCollectionViewCell.measurableItem(for: showSong)
 		case .studioIdentity:

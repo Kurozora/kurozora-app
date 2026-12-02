@@ -41,6 +41,9 @@ extension EpisodeDetailsCollectionViewController {
 		case .cast:
 			guard let character = self.cast[indexPath]?.relationships.characters.data.first else { return }
 			self.show(.characterDetailsSegue, sender: character)
+		case .staff:
+			guard let person = self.staff[safe: indexPath.item]?.relationships.person.data.first else { return }
+			self.show(.personDetailsSegue, sender: person)
 		case .suggestedEpisodes:
 			let suggestedEpisode = self.suggestedEpisodes[indexPath.item]
 			self.show(.episodeDetailsSegue, sender: suggestedEpisode)
@@ -63,6 +66,8 @@ extension EpisodeDetailsCollectionViewController {
 			return review.contextMenuConfiguration(in: self, userInfo: nil, sourceView: collectionViewCell?.contentView, barButtonItem: nil)
 		case .cast:
 			return self.cast[indexPath]?.contextMenuConfiguration(in: self, userInfo: ["indexPath": indexPath], sourceView: collectionViewCell?.contentView, barButtonItem: nil)
+		case .staff:
+			return self.staff[safe: indexPath.item]?.relationships.person.data.first?.contextMenuConfiguration(in: self, userInfo: ["indexPath": indexPath], sourceView: collectionViewCell?.contentView, barButtonItem: nil)
 		case .suggestedEpisodes:
 			return self.suggestedEpisodes[indexPath.item].contextMenuConfiguration(in: self, userInfo: ["indexPath": indexPath], sourceView: collectionViewCell?.contentView, barButtonItem: nil)
 		}

@@ -31,6 +31,16 @@ extension ShowDetailsCollectionViewController {
 		}
 	}
 
+	func getConfiguredStaffCell() -> UICollectionView.CellRegistration<ProfileLockupCollectionViewCell, ItemKind> {
+		return UICollectionView.CellRegistration<ProfileLockupCollectionViewCell, ItemKind>(cellNib: ProfileLockupCollectionViewCell.nib) { profileLockupCollectionViewCell, _, itemKind in
+			switch itemKind {
+			case .staff(let staff):
+				profileLockupCollectionViewCell.configure(using: staff.relationships.person.data.first, role: staff.attributes.role)
+			default: return
+			}
+		}
+	}
+
 	func getConfiguredStudioShowCell() -> UICollectionView.CellRegistration<SmallLockupCollectionViewCell, ItemKind> {
 		return UICollectionView.CellRegistration<SmallLockupCollectionViewCell, ItemKind>(cellNib: SmallLockupCollectionViewCell.nib) { [weak self] smallLockupCollectionViewCell, indexPath, itemKind in
 			guard let self = self else { return }

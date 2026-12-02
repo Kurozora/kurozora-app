@@ -21,6 +21,7 @@ extension PersonDetailsCollectionViewController {
 		case information
 		case characters
 		case shows
+		case episodes
 		case literatures
 		case games
 		case relationships
@@ -45,6 +46,8 @@ extension PersonDetailsCollectionViewController {
 				return L10n.characters
 			case .shows:
 				return L10n.shows
+			case .episodes:
+				return L10n.episodeCredits
 			case .literatures:
 				return L10n.literatures
 			case .games:
@@ -65,6 +68,8 @@ extension PersonDetailsCollectionViewController {
 				return .charactersListSegue
 			case .shows:
 				return .showsListSegue
+			case .episodes:
+				return .episodesListSegue
 			case .literatures:
 				return .literaturesListSegue
 			case .games:
@@ -100,6 +105,9 @@ extension PersonDetailsCollectionViewController {
 		/// Indicates the item kind contains a `ShowIdentity` object.
 		case showIdentity(_: ShowIdentity)
 
+		/// Indicates the item kind contains an `EpisodeIdentity` object.
+		case episodeIdentity(_: EpisodeIdentity)
+
 		/// Indicates the item kind contains a `LiteratureIdentity` object.
 		case literatureIdentity(_: LiteratureIdentity)
 
@@ -116,6 +124,7 @@ extension PersonDetailsCollectionViewController {
 		case .gameIdentity(let id): return id as? Element
 		case .literatureIdentity(let id): return id as? Element
 		case .showIdentity(let id): return id as? Element
+		case .episodeIdentity(let id): return id as? Element
 		case .characterIdentity(let id): return id as? Element
 		default: return nil
 		}

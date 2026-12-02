@@ -30,6 +30,7 @@ extension PersonDetailsCollectionViewController {
 
 	override func configureDataSource() {
 		let smallCellRegistration = self.getConfiguredSmallCell()
+		let episodeCellRegistration = self.getConfiguredEpisodeCell()
 		let gameCellRegistration = self.getConfiguredGameCell()
 		let characterCellRegistration = self.getConfiguredCharacterCell()
 		let relationshipCellRegistration = self.getConfiguredRelationshipCell()
@@ -90,6 +91,8 @@ extension PersonDetailsCollectionViewController {
 				return collectionView.dequeueConfiguredReusableCell(using: characterCellRegistration, for: indexPath, item: itemKind)
 			case .showIdentity, .literatureIdentity:
 				return collectionView.dequeueConfiguredReusableCell(using: smallCellRegistration, for: indexPath, item: itemKind)
+			case .episodeIdentity:
+				return collectionView.dequeueConfiguredReusableCell(using: episodeCellRegistration, for: indexPath, item: itemKind)
 			case .gameIdentity:
 				return collectionView.dequeueConfiguredReusableCell(using: gameCellRegistration, for: indexPath, item: itemKind)
 			case .personRelationship:
@@ -161,6 +164,14 @@ extension PersonDetailsCollectionViewController {
 						.showIdentity(showIdentity)
 					}
 					self.snapshot.appendItems(showIdentityItems, toSection: personDetailSection)
+				}
+			case .episodes:
+				if !self.episodeIdentities.isEmpty {
+					self.snapshot.appendSections([personDetailSection])
+					let episodeIdentityItems: [ItemKind] = self.episodeIdentities.map { episodeIdentity in
+						.episodeIdentity(episodeIdentity)
+					}
+					self.snapshot.appendItems(episodeIdentityItems, toSection: personDetailSection)
 				}
 			case .literatures:
 				if !self.literatureIdentities.isEmpty {

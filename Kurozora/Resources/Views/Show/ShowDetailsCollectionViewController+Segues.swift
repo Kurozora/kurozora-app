@@ -14,6 +14,7 @@ extension ShowDetailsCollectionViewController {
 		case reviewsListSegue
 		case seasonsListSegue
 		case castListSegue
+		case staffListSegue
 		case songsListSegue
 		case showsListSegue
 		case topChartsSegue
@@ -38,6 +39,7 @@ extension ShowDetailsCollectionViewController {
 		case .reviewsListSegue: return ReviewsListCollectionViewController()
 		case .seasonsListSegue: return SeasonsListCollectionViewController()
 		case .castListSegue: return CastListCollectionViewController()
+		case .staffListSegue: return StaffListCollectionViewController()
 		case .songsListSegue: return ShowSongsListCollectionViewController()
 		case .showsListSegue: return ShowsListCollectionViewController()
 		case .topChartsSegue: return ShowsListCollectionViewController()
@@ -78,6 +80,11 @@ extension ShowDetailsCollectionViewController {
 			guard let castListCollectionViewController = destination as? CastListCollectionViewController else { return }
 			castListCollectionViewController.castKind = .show
 			castListCollectionViewController.showIdentity = self.showIdentity
+		case .staffListSegue:
+			// Segue to staff list
+			guard let staffListCollectionViewController = destination as? StaffListCollectionViewController else { return }
+			staffListCollectionViewController.staffKind = .show
+			staffListCollectionViewController.showIdentity = self.showIdentity
 		case .songsListSegue:
 			// Segue to songs list
 			guard let showSongsListCollectionViewController = destination as? ShowSongsListCollectionViewController else { return }
@@ -149,6 +156,11 @@ extension ShowDetailsCollectionViewController {
 			characterDetailsCollectionViewController.character = character
 		case .personDetailsSegue:
 			// Segue to person details
+			if let personDetailsCollectionViewController = destination as? PersonDetailsCollectionViewController, let person = sender as? Person {
+				personDetailsCollectionViewController.person = person
+				return
+			}
+
 			guard
 				let personDetailsCollectionViewController = destination as? PersonDetailsCollectionViewController,
 				let cell = sender as? CastCollectionViewCell,

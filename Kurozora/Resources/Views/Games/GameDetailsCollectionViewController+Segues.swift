@@ -13,6 +13,7 @@ extension GameDetailsCollectionViewController {
 	enum SegueIdentifiers: String, SegueIdentifier {
 		case reviewsListSegue
 		case castListSegue
+		case staffListSegue
 		case gamesListSegue
 		case topChartsSegue
 		case showsListSegue
@@ -33,6 +34,7 @@ extension GameDetailsCollectionViewController {
 		switch identifier {
 		case .reviewsListSegue: return ReviewsListCollectionViewController()
 		case .castListSegue: return CastListCollectionViewController()
+		case .staffListSegue: return StaffListCollectionViewController()
 		case .showsListSegue: return ShowsListCollectionViewController()
 		case .literaturesListSegue: return LiteraturesListCollectionViewController()
 		case .gamesListSegue: return GamesListCollectionViewController()
@@ -66,6 +68,11 @@ extension GameDetailsCollectionViewController {
 			guard let castListCollectionViewController = destination as? CastListCollectionViewController else { return }
 			castListCollectionViewController.castKind = .game
 			castListCollectionViewController.gameIdentity = self.gameIdentity
+		case .staffListSegue:
+			// Segue to staff list
+			guard let staffListCollectionViewController = destination as? StaffListCollectionViewController else { return }
+			staffListCollectionViewController.staffKind = .game
+			staffListCollectionViewController.gameIdentity = self.gameIdentity
 		case .gamesListSegue:
 			// Segue to games list
 			guard let gamesListCollectionViewController = destination as? GamesListCollectionViewController else { return }
@@ -138,6 +145,11 @@ extension GameDetailsCollectionViewController {
 			characterDetailsCollectionViewController.character = character
 		case .personDetailsSegue:
 			// Segue to person details
+			if let personDetailsCollectionViewController = destination as? PersonDetailsCollectionViewController, let person = sender as? Person {
+				personDetailsCollectionViewController.person = person
+				return
+			}
+
 			guard
 				let personDetailsCollectionViewController = destination as? PersonDetailsCollectionViewController,
 				let cell = sender as? CastCollectionViewCell,

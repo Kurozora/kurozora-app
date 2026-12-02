@@ -2728,6 +2728,20 @@ extension L10n {
             )
 		}
 	}
+	/// The 'All Characters' filter option.
+	///
+	/// - Tag: L10n-allCharacters
+	static var allCharacters: String {
+		L10n.resolve {
+			String(
+                localized: "All Characters",
+                table: "Content",
+                bundle: LanguageManager.shared.bundle,
+                locale: LanguageManager.shared.locale,
+                comment: "The 'All Characters' filter option."
+            )
+		}
+	}
 	/// The 'Anime Canon' filler kind label.
 	///
 	/// - Tag: L10n-animeCanon
@@ -4932,6 +4946,18 @@ extension L10n {
                 bundle: LanguageManager.shared.bundle,
                 locale: LanguageManager.shared.locale,
                 comment: "The empty-state detail shown when a title has no casts yet."
+            )
+		}
+	}
+	/// The empty-state detail shown when a title has no staff yet.
+	static func noStaffYet(_ kind: String) -> String {
+		L10n.resolve {
+			String(
+                localized: "This \(kind) doesn't have staff yet. Please check back again later.",
+                table: "Content",
+                bundle: LanguageManager.shared.bundle,
+                locale: LanguageManager.shared.locale,
+                comment: "The empty-state detail shown when a title has no staff yet."
             )
 		}
 	}

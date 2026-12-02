@@ -33,6 +33,7 @@ extension EpisodeDetailsCollectionViewController {
 
 	override func configureDataSource() {
 		let castCellConfiguration = self.getConfiguredCastCell()
+		let staffCellConfiguration = self.getConfiguredStaffCell()
 		let episodeCellConfiguration = self.getConfiguredEpisodeCell()
 
 		self.dataSource = UICollectionViewDiffableDataSource<SectionLayoutKind, ItemKind>(collectionView: collectionView) { [weak self] (collectionView: UICollectionView, indexPath: IndexPath, itemKind: ItemKind) -> UICollectionViewCell? in
@@ -93,6 +94,8 @@ extension EpisodeDetailsCollectionViewController {
 				return informationCollectionViewCell
 			case .castIdentity:
 				return collectionView.dequeueConfiguredReusableCell(using: castCellConfiguration, for: indexPath, item: itemKind)
+			case .staff:
+				return collectionView.dequeueConfiguredReusableCell(using: staffCellConfiguration, for: indexPath, item: itemKind)
 			case .suggestedEpisode:
 				return collectionView.dequeueConfiguredReusableCell(using: episodeCellConfiguration, for: indexPath, item: itemKind)
 			}
@@ -165,6 +168,14 @@ extension EpisodeDetailsCollectionViewController {
 						.castIdentity(castIdentity)
 					}
 					newSnapshot.appendItems(castIdentityItems, toSection: episodeDetailSection)
+				}
+			case .staff:
+				if !self.staff.isEmpty {
+					newSnapshot.appendSections([episodeDetailSection])
+					let staffItems: [ItemKind] = self.staff.map { staff in
+						.staff(staff)
+					}
+					newSnapshot.appendItems(staffItems, toSection: episodeDetailSection)
 				}
 			case .suggestedEpisodes:
 				if !self.suggestedEpisodes.isEmpty {
@@ -247,6 +258,16 @@ extension EpisodeDetailsCollectionViewController {
 
 				castCollectionViewCell.delegate = self
 				castCollectionViewCell.configure(using: cast)
+			default: return
+			}
+		}
+	}
+
+	func getConfiguredStaffCell() -> UICollectionView.CellRegistration<ProfileLockupCollectionViewCell, ItemKind> {
+		return UICollectionView.CellRegistration<ProfileLockupCollectionViewCell, ItemKind>(cellNib: ProfileLockupCollectionViewCell.nib) { profileLockupCollectionViewCell, _, itemKind in
+			switch itemKind {
+			case .staff(let staff):
+				profileLockupCollectionViewCell.configure(using: staff.relationships.person.data.first, role: staff.attributes.role)
 			default: return
 			}
 		}

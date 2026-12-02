@@ -55,6 +55,8 @@ extension ShowDetailsCollectionViewController {
 			if columnCount > 5 {
 				return 5
 			}
+		case .staff:
+			columnCount = Int((width / 140.0).rounded())
 		case .songs:
 			columnCount = Int((width / 250).rounded())
 		case .studios:
@@ -156,6 +158,11 @@ extension ShowDetailsCollectionViewController {
 			case .cast:
 				if !self.castIdentities.isEmpty {
 					sectionLayout = Layouts.castSection(section, columns: columns, layoutEnvironment: layoutEnvironment, maximumHeight: self.cellHeight(for: showDetailSection))
+					hasSectionHeader = true
+				}
+			case .staff:
+				if !self.staff.isEmpty {
+					sectionLayout = Layouts.peopleSection(section, columns: columns, layoutEnvironment: layoutEnvironment, maximumHeight: self.cellHeight(for: showDetailSection))
 					hasSectionHeader = true
 				}
 			case .songs:

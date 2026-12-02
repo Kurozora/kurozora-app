@@ -15,6 +15,8 @@ class PersonDetailsCollectionViewController: DetailsCollectionViewController, Se
 		case reviewsListSegue
 		case showsListSegue
 		case showDetailsSegue
+		case episodesListSegue
+		case episodeDetailsSegue
 		case literaturesListSegue
 		case literatureDetailsSegue
 		case gamesListSegue
@@ -61,6 +63,9 @@ class PersonDetailsCollectionViewController: DetailsCollectionViewController, Se
 
 	var characterIdentities: [CharacterIdentity] = []
 	var showIdentities: [ShowIdentity] = []
+
+	/// The episodes the person worked on.
+	var episodeIdentities: [EpisodeIdentity] = []
 	var literatureIdentities: [LiteratureIdentity] = []
 	var gameIdentities: [GameIdentity] = []
 	var relationships: [PersonRelationship] = []
@@ -116,9 +121,25 @@ class PersonDetailsCollectionViewController: DetailsCollectionViewController, Se
 		self.configureNavigationItems()
 		self.observeLibraryChanges()
 
+		NotificationCenter.default.addObserver(self, selector: #selector(self.handleEpisodeWatchStatusDidUpdate(_:)), name: .KEpisodeWatchStatusDidUpdate, object: nil)
+
 		Task { [weak self] in
 			guard let self = self else { return }
 			await self.fetchDetails()
+		}
+	}
+
+	/// Redraws the episode the notification names.
+	///
+	/// - Parameter notification: The notification carrying the episode identifier.
+	@objc func handleEpisodeWatchStatusDidUpdate(_ notification: NSNotification) {
+		Task { @MainActor [weak self] in
+			guard
+				let self = self,
+				let episodeID = notification.userInfo?["episodeID"] as? String
+			else { return }
+
+			self.reconfigureEpisodeItems(forEpisodeID: episodeID)
 		}
 	}
 
@@ -185,6 +206,7 @@ class PersonDetailsCollectionViewController: DetailsCollectionViewController, Se
 		let reviewIdentityRequest = KService.reviews(for: personIdentity).cursor(nil).limit(10)
 		let characterIdentityRequest = KService.characters(for: personIdentity).limit(10)
 		let showIdentityRequest = KService.shows(for: personIdentity).limit(10)
+		let episodeIdentityRequest = KService.episodes(for: personIdentity).limit(10)
 		let literatureIdentityRequest = KService.literatures(for: personIdentity).limit(10)
 		let gameIdentityRequest = KService.games(for: personIdentity).limit(10)
 		let relationshipRequest = KService.relationships(for: personIdentity).limit(10)
@@ -192,6 +214,7 @@ class PersonDetailsCollectionViewController: DetailsCollectionViewController, Se
 		async let reviewIdentityResponse = reviewIdentityRequest.response()
 		async let characterIdentityResponse = characterIdentityRequest.response()
 		async let showIdentityResponse = showIdentityRequest.response()
+		async let episodeIdentityResponse = episodeIdentityRequest.response()
 		async let literatureIdentityResponse = literatureIdentityRequest.response()
 		async let gameIdentityResponse = gameIdentityRequest.response()
 		async let relationshipResponse = relationshipRequest.response()
@@ -225,6 +248,13 @@ class PersonDetailsCollectionViewController: DetailsCollectionViewController, Se
 
 		do {
 			self.showIdentities = try await showIdentityResponse.data
+			self.updateDataSource()
+		} catch {
+			print(error.localizedDescription)
+		}
+
+		do {
+			self.episodeIdentities = try await episodeIdentityResponse.data
 			self.updateDataSource()
 		} catch {
 			print(error.localizedDescription)
@@ -384,6 +414,8 @@ class PersonDetailsCollectionViewController: DetailsCollectionViewController, Se
 		case .literaturesListSegue: return LiteraturesListCollectionViewController()
 		case .gamesListSegue: return GamesListCollectionViewController()
 		case .showDetailsSegue: return ShowDetailsCollectionViewController()
+		case .episodesListSegue: return EpisodesListCollectionViewController()
+		case .episodeDetailsSegue: return EpisodeDetailsCollectionViewController()
 		case .literatureDetailsSegue: return LiteratureDetailsCollectionViewController()
 		case .gameDetailsSegue: return GameDetailsCollectionViewController()
 		case .charactersListSegue: return CharactersListCollectionViewController()
@@ -410,8 +442,26 @@ class PersonDetailsCollectionViewController: DetailsCollectionViewController, Se
 			showsListCollectionViewController.showsListFetchType = .person
 		case .showDetailsSegue:
 			guard let showDetailsCollectionViewController = destination as? ShowDetailsCollectionViewController else { return }
-			guard let show = sender as? Show else { return }
-			showDetailsCollectionViewController.show = show
+
+			if let show = sender as? Show {
+				showDetailsCollectionViewController.show = show
+			} else if let showIdentity = sender as? ShowIdentity {
+				showDetailsCollectionViewController.showIdentity = showIdentity
+			}
+		case .episodesListSegue:
+			guard let episodesListCollectionViewController = destination as? EpisodesListCollectionViewController else { return }
+
+			if let seasonIdentity = sender as? SeasonIdentity {
+				episodesListCollectionViewController.seasonIdentity = seasonIdentity
+				episodesListCollectionViewController.episodesListFetchType = .season
+			} else {
+				episodesListCollectionViewController.personIdentity = self.personIdentity
+				episodesListCollectionViewController.episodesListFetchType = .person
+			}
+		case .episodeDetailsSegue:
+			guard let episodeDetailsCollectionViewController = destination as? EpisodeDetailsCollectionViewController else { return }
+			guard let episode = sender as? Episode else { return }
+			episodeDetailsCollectionViewController.episode = episode
 		case .literaturesListSegue:
 			guard let literaturesListCollectionViewController = destination as? LiteraturesListCollectionViewController else { return }
 			literaturesListCollectionViewController.personIdentity = self.personIdentity
@@ -452,7 +502,7 @@ class PersonDetailsCollectionViewController: DetailsCollectionViewController, Se
 extension PersonDetailsCollectionViewController {
 	func measuredItemWidth(for section: SectionLayoutKind, containerWidth: CGFloat) -> CGFloat? {
 		switch section {
-		case .reviews, .characters, .shows, .literatures, .games, .relationships:
+		case .reviews, .characters, .shows, .episodes, .literatures, .games, .relationships:
 			let columns = self.columnCount(forSection: section, width: containerWidth)
 
 			return Layouts.itemWidth(columns: columns, containerWidth: containerWidth, isHorizontal: true)
@@ -469,6 +519,8 @@ extension PersonDetailsCollectionViewController {
 			return self.characterMeasurableItem(for: itemKind)
 		case .showIdentity:
 			return self.showMeasurableItem(for: itemKind)
+		case .episodeIdentity:
+			return self.episodeMeasurableItem(for: itemKind)
 		case .literatureIdentity:
 			return self.literatureMeasurableItem(for: itemKind)
 		case .gameIdentity:
@@ -495,6 +547,23 @@ extension PersonDetailsCollectionViewController {
 		}
 
 		return ProfileLockupCollectionViewCell.measurableItem(for: character)
+	}
+
+	/// Returns the item that measures the given item's episode cell.
+	///
+	/// - Parameter itemKind: The item whose cell is measured.
+	///
+	/// - Returns: The item that measures the cell.
+	private func episodeMeasurableItem(for itemKind: ItemKind) -> CellHeightMeasurer.Item {
+		let episode: Episode? = self.fetchModel(for: itemKind)
+
+		guard let episode = episode else {
+			return CellHeightMeasurer.Item(cellType: EpisodeLockupCollectionViewCell.self, isSkeleton: true) { cell in
+				cell.configure(using: nil as Episode?)
+			}
+		}
+
+		return EpisodeLockupCollectionViewCell.measurableItem(for: episode)
 	}
 
 	/// Returns the item that measures the given item's show cell.
@@ -576,8 +645,77 @@ extension PersonDetailsCollectionViewController: TextViewCollectionViewCellDeleg
 	}
 }
 
+// MARK: - EpisodeLockupCollectionViewCellDelegate
+extension PersonDetailsCollectionViewController: EpisodeLockupCollectionViewCellDelegate {
+	func episodeLockupCollectionViewCell(_ cell: EpisodeLockupCollectionViewCell, didPressWatchStatusButton button: UIButton) async {
+		let signedIn = await WorkflowController.shared.isSignedIn(on: self)
+		guard
+			signedIn,
+			let indexPath = self.collectionView.indexPath(for: cell),
+			let episode = self.cachedItem(at: indexPath) as? Episode
+		else { return }
+
+		let episodeID = episode.id.rawValue
+		guard !WatchedStore.shared.isPending(forEpisodeID: episodeID) else { return }
+		guard await episode.confirmWatchStatusUpdate(on: self) else { return }
+
+		defer { self.setEpisodeWatchStatusPending(false, forEpisodeID: episodeID) }
+
+		self.setEpisodeWatchStatusPending(true, forEpisodeID: episodeID)
+
+		await episode.updateWatchStatus()
+		await LibraryOutbox.shared.flush()
+	}
+
+	func episodeLockupCollectionViewCell(_ cell: EpisodeLockupCollectionViewCell, menuFor button: UIButton) -> UIMenu? {
+		guard
+			let indexPath = self.collectionView.indexPath(for: cell),
+			let episode = self.cachedItem(at: indexPath) as? Episode
+		else { return nil }
+
+		return episode.makeContextMenu(in: self, userInfo: nil, sourceView: button, barButtonItem: nil) { [weak self, weak cell] in
+			guard let self = self, let cell = cell else { return }
+			await self.episodeLockupCollectionViewCell(cell, didPressWatchStatusButton: cell.watchStatusButton)
+		}
+	}
+
+	func episodeLockupCollectionViewCell(_ cell: EpisodeLockupCollectionViewCell, didPressShowButton button: UIButton) async {
+		guard
+			let indexPath = self.collectionView.indexPath(for: cell),
+			let episode = self.cachedItem(at: indexPath) as? Episode,
+			let showIdentity = episode.relationships?.shows?.data.first
+		else { return }
+
+		self.show(.showDetailsSegue, sender: showIdentity)
+	}
+
+	func episodeLockupCollectionViewCell(_ cell: EpisodeLockupCollectionViewCell, didPressSeasonButton button: UIButton) async {
+		guard
+			let indexPath = self.collectionView.indexPath(for: cell),
+			let episode = self.cachedItem(at: indexPath) as? Episode,
+			let seasonIdentity = episode.relationships?.seasons?.data.first
+		else { return }
+
+		self.show(.episodesListSegue, sender: seasonIdentity)
+	}
+}
+
 // MARK: - Cell Configuration
 extension PersonDetailsCollectionViewController {
+	func getConfiguredEpisodeCell() -> UICollectionView.CellRegistration<EpisodeLockupCollectionViewCell, ItemKind> {
+		return UICollectionView.CellRegistration<EpisodeLockupCollectionViewCell, ItemKind>(cellNib: EpisodeLockupCollectionViewCell.nib) { [weak self] cell, _, itemKind in
+			guard let self = self else { return }
+			cell.delegate = self
+
+			switch itemKind {
+			case .episodeIdentity:
+				let episode: Episode? = self.fetchModelOrTriggerSectionFetch(for: itemKind, response: ResourceCollection<Episode>.self, identity: EpisodeIdentity.self)
+				cell.configure(using: episode, isWatchStatusPending: self.isEpisodeWatchStatusPending(for: itemKind))
+			default: break
+			}
+		}
+	}
+
 	func getConfiguredSmallCell() -> UICollectionView.CellRegistration<SmallLockupCollectionViewCell, ItemKind> {
 		return UICollectionView.CellRegistration<SmallLockupCollectionViewCell, ItemKind>(cellNib: SmallLockupCollectionViewCell.nib) { [weak self] smallLockupCollectionViewCell, indexPath, itemKind in
 			guard let self = self else { return }

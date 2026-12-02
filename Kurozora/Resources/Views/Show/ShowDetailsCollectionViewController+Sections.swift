@@ -42,6 +42,9 @@ extension ShowDetailsCollectionViewController {
 		/// Indicates cast section layout type.
 		case cast
 
+		/// Indicates staff section layout type.
+		case staff
+
 		/// Indicates songs section layout type.
 		case songs
 
@@ -87,6 +90,8 @@ extension ShowDetailsCollectionViewController {
 				return L10n.seasons
 			case .cast:
 				return L10n.cast
+			case .staff:
+				return L10n.staff
 			case .songs:
 				return L10n.songs
 			case .studios:
@@ -115,6 +120,8 @@ extension ShowDetailsCollectionViewController {
 				return .seasonsListSegue
 			case .cast:
 				return .castListSegue
+			case .staff:
+				return .staffListSegue
 			case .songs:
 				return .songsListSegue
 			case .studios:
@@ -190,6 +197,9 @@ extension ShowDetailsCollectionViewController {
 
 		/// Indicates the item kind contains a `CastIdentity` object.
 		case castIdentity(_: CastIdentity)
+
+		/// Indicates the item kind contains a `Staff` object.
+		case staff(_: Staff)
 
 		/// Indicates the item kind contains a `StudioIdentity` object.
 		case studioIdentity(_: StudioIdentity)

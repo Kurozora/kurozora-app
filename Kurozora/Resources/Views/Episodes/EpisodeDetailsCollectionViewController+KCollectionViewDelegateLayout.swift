@@ -48,6 +48,8 @@ extension EpisodeDetailsCollectionViewController {
 			if columnCount > 5 {
 				return 5
 			}
+		case .staff:
+			columnCount = Int((width / 140.0).rounded())
 		case .suggestedEpisodes:
 			columnCount = Int(width >= 414 ? (width / 384).rounded() : (width / 284).rounded())
 
@@ -130,6 +132,11 @@ extension EpisodeDetailsCollectionViewController {
 			case .cast:
 				if !self.castIdentities.isEmpty {
 					sectionLayout = Layouts.castSection(section, columns: columns, layoutEnvironment: layoutEnvironment, maximumHeight: self.cellHeight(for: episodeDetailSection))
+					hasSectionHeader = true
+				}
+			case .staff:
+				if !self.staff.isEmpty {
+					sectionLayout = Layouts.peopleSection(section, columns: columns, layoutEnvironment: layoutEnvironment, maximumHeight: self.cellHeight(for: episodeDetailSection))
 					hasSectionHeader = true
 				}
 			case .suggestedEpisodes:

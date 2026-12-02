@@ -271,6 +271,17 @@ extension ProfileLockupCollectionViewCell {
 		}
 	}
 
+	/// Returns the item that measures the given staff member.
+	///
+	/// - Parameter staff: The staff the item measures.
+	///
+	/// - Returns: The item that measures the staff.
+	static func measurableItem(for staff: Staff) -> CellHeightMeasurer.Item {
+		return CellHeightMeasurer.Item(cellType: ProfileLockupCollectionViewCell.self) { cell in
+			cell.configure(using: staff.relationships.person.data.first, role: staff.attributes.role)
+		}
+	}
+
 	/// Returns the item that measures the given person relationship.
 	///
 	/// - Parameter relationship: The relationship the item measures.

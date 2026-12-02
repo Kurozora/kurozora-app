@@ -15,6 +15,8 @@ enum EpisodesListFetchType: Equatable {
 	case charts
 	case season
 	case search
+	case character
+	case person
 	case upNext(exploreCategory: ExploreCategory)
 
 	/// Whether the list shows the user's Up Next queue.
@@ -22,7 +24,7 @@ enum EpisodesListFetchType: Equatable {
 		switch self {
 		case .upNext:
 			return true
-		case .charts, .season, .search:
+		case .charts, .season, .search, .character, .person:
 			return false
 		}
 	}
@@ -31,7 +33,9 @@ enum EpisodesListFetchType: Equatable {
 		switch (lhs, rhs) {
 		case (.charts, .charts),
 			 (.season, .season),
-			 (.search, .search):
+			 (.search, .search),
+			 (.character, .character),
+			 (.person, .person):
 			return true
 		case (.upNext(let exploreCategory1), .upNext(exploreCategory: let exploreCategory2)):
 			return exploreCategory1 == exploreCategory2
@@ -97,6 +101,12 @@ class EpisodesListCollectionViewController: ListCollectionViewController, Sectio
 		}
 	}
 	var seasonIdentity: SeasonIdentity?
+
+	/// The character whose episode appearances the list shows.
+	var characterIdentity: CharacterIdentity?
+
+	/// The person whose episode credits the list shows.
+	var personIdentity: PersonIdentity?
 	var episodeIdentities: [EpisodeIdentity] = []
 	var searchQuery: String = ""
 	var episodesListFetchType: EpisodesListFetchType = .search
@@ -106,6 +116,12 @@ class EpisodesListCollectionViewController: ListCollectionViewController, Sectio
 
 	/// The filler kinds the list is limited to.
 	var selectedFillerKinds: Set<EpisodeFillerKind> = []
+
+	/// The characters cast in the season's episodes.
+	private var seasonCharacters: [Character] = []
+
+	/// The character whose episodes the list is limited to.
+	private var selectedCharacterIdentity: CharacterIdentity?
 
 	/// The number of episodes the list currently shows.
 	private var visibleEpisodeCount = 0
@@ -208,11 +224,22 @@ class EpisodesListCollectionViewController: ListCollectionViewController, Sectio
 			self.title = self.season?.attributes.title
 		case .search:
 			self.title = self.searchQuery
+		case .character:
+			self.title = L10n.episodeAppearances
+		case .person:
+			self.title = L10n.episodeCredits
 		case .upNext:
 			self.title = L10n.upNext
 		}
 
 		self.configureNavigationItems()
+
+		if self.episodesListFetchType == .season {
+			Task { [weak self] in
+				guard let self = self else { return }
+				await self.fetchSeasonCharacters()
+			}
+		}
 
 		if self.season == nil {
 			Task { [weak self] in
@@ -271,6 +298,35 @@ class EpisodesListCollectionViewController: ListCollectionViewController, Sectio
 		self.configureNavBarButtons()
 	}
 
+	/// Fetches the characters cast in the season's episodes.
+	private func fetchSeasonCharacters() async {
+		guard let seasonIdentity = self.seasonIdentity else { return }
+
+		do {
+			var characterIdentities: [CharacterIdentity] = []
+			var cursor: PageCursor?
+
+			repeat {
+				let response = try await KService.characters(for: seasonIdentity).cursor(cursor).limit(100).response()
+				characterIdentities.append(contentsOf: response.data)
+				cursor = response.nextCursor
+			} while cursor != nil
+
+			var characters: [Character] = []
+
+			for characterIdentityChunk in characterIdentities.chunked(into: 25) {
+				characters.append(contentsOf: try await KService.details(characterIdentityChunk).response().data)
+			}
+
+			self.seasonCharacters = characters.sorted { lhs, rhs in
+				lhs.attributes.name.localizedStandardCompare(rhs.attributes.name) == .orderedAscending
+			}
+			self.configureNavBarButtons()
+		} catch {
+			print(error.localizedDescription)
+		}
+	}
+
 	override func fetchItems() async {
 		guard !self.isRequestInProgress else { return }
 		self.isRequestInProgress = true
@@ -301,7 +357,7 @@ class EpisodesListCollectionViewController: ListCollectionViewController, Sectio
 				self.episodeIdentities.removeDuplicates()
 			case .season:
 				guard let seasonIdentity = self.seasonIdentity else { return }
-				let response = try await KService.episodes(for: seasonIdentity).cursor(self.nextPageCursor).limit(self.nextPageCursor != nil ? 100 : 25).response()
+				let response = try await KService.episodes(for: seasonIdentity).character(self.selectedCharacterIdentity).cursor(self.nextPageCursor).limit(self.nextPageCursor != nil ? 100 : 25).response()
 
 				if self.nextPageCursor == nil {
 					self.episodeIdentities = []
@@ -323,6 +379,32 @@ class EpisodesListCollectionViewController: ListCollectionViewController, Sectio
 				self.nextPageCursor = searchResponse.data.episodes?.nextCursor
 				self.episodeIdentities.append(contentsOf: searchResponse.data.episodes?.data ?? [])
 				self.episodeIdentities.removeDuplicates()
+			case .character:
+				guard let characterIdentity = self.characterIdentity else { return }
+				let response = try await KService.episodes(for: characterIdentity).cursor(self.nextPageCursor).limit(self.nextPageCursor != nil ? 100 : 25).response()
+
+				if self.nextPageCursor == nil {
+					self.episodeIdentities = []
+				}
+
+				self.nextPageCursor = response.nextCursor
+				self.episodeIdentities.append(contentsOf: response.data)
+				self.episodeIdentities.removeDuplicates()
+
+				await self.fetchWatchedOverlay()
+			case .person:
+				guard let personIdentity = self.personIdentity else { return }
+				let response = try await KService.episodes(for: personIdentity).cursor(self.nextPageCursor).limit(self.nextPageCursor != nil ? 100 : 25).response()
+
+				if self.nextPageCursor == nil {
+					self.episodeIdentities = []
+				}
+
+				self.nextPageCursor = response.nextCursor
+				self.episodeIdentities.append(contentsOf: response.data)
+				self.episodeIdentities.removeDuplicates()
+
+				await self.fetchWatchedOverlay()
 			case .upNext(let exploreCategory):
 				let exploreCategoryIdentity = ExploreCategoryIdentity(id: exploreCategory.id)
 				let upNextResponse = try await KService.exploreCategory(exploreCategoryIdentity).cursor(self.nextPageCursor).limit(self.nextPageCursor != nil ? 100 : 25).response()
@@ -387,7 +469,7 @@ class EpisodesListCollectionViewController: ListCollectionViewController, Sectio
 			guard let self = self else { return }
 
 			switch self.episodesListFetchType {
-			case .charts, .season, .search:
+			case .charts, .season, .search, .character, .person:
 				await self.fetchWatchedOverlay()
 			case .upNext:
 				self.nextPageCursor = nil
@@ -578,7 +660,13 @@ class EpisodesListCollectionViewController: ListCollectionViewController, Sectio
 		let seasonMenu = season.makeContextMenu(in: self, userInfo: [:], sourceView: nil, barButtonItem: self.moreBarButtonItem)
 		var children = seasonMenu.children
 
-		let filterSection = UIMenu(title: "", identifier: Self.fillerKindSectionIdentifier, options: .displayInline, children: [self.createFillerKindMenu(deferred: deferred)])
+		var filterMenus: [UIMenuElement] = [self.createFillerKindMenu(deferred: deferred)]
+
+		if let characterMenu = self.createCharacterMenu() {
+			filterMenus.append(characterMenu)
+		}
+
+		let filterSection = UIMenu(title: "", identifier: Self.fillerKindSectionIdentifier, options: .displayInline, children: filterMenus)
 
 		// The season's share section trails its menu.
 		children.insert(filterSection, at: Swift.max(children.count - 1, 0))
@@ -700,6 +788,55 @@ class EpisodesListCollectionViewController: ListCollectionViewController, Sectio
 			UIMenu(title: "", options: .displayInline, children: [allAction]),
 			UIMenu(title: "", options: .displayInline, children: kindActions)
 		]
+	}
+
+	/// Creates the menu limiting the list to the episodes a character appears in.
+	///
+	/// - Returns: The character menu.
+	private func createCharacterMenu() -> UIMenu? {
+		guard !self.seasonCharacters.isEmpty else { return nil }
+
+		let allAction = UIAction(
+			title: L10n.allCharacters,
+			image: UIImage(systemName: "person.2"),
+			state: self.selectedCharacterIdentity == nil ? .on : .off
+		) { [weak self] _ in
+			self?.applyCharacterSelection(nil)
+		}
+
+		let characterActions: [UIMenuElement] = self.seasonCharacters.map { character in
+			UIAction(
+				title: character.attributes.name,
+				state: self.selectedCharacterIdentity?.id == character.id ? .on : .off
+			) { [weak self] _ in
+				self?.applyCharacterSelection(CharacterIdentity(id: character.id))
+			}
+		}
+
+		return UIMenu(
+			title: L10n.character,
+			image: UIImage(systemName: "person.crop.circle"),
+			children: [
+				UIMenu(title: "", options: .displayInline, children: [allAction]),
+				UIMenu(title: "", options: .displayInline, children: characterActions)
+			]
+		)
+	}
+
+	/// Limits the list to the episodes the given character appears in.
+	///
+	/// - Parameter characterIdentity: The character to limit the list to.
+	private func applyCharacterSelection(_ characterIdentity: CharacterIdentity?) {
+		guard self.selectedCharacterIdentity != characterIdentity else { return }
+
+		self.selectedCharacterIdentity = characterIdentity
+		self.nextPageCursor = nil
+		self.configureNavBarButtons()
+
+		Task { [weak self] in
+			guard let self = self else { return }
+			await self.fetchItems()
+		}
 	}
 
 	/// Keeps the menu open after the action runs.

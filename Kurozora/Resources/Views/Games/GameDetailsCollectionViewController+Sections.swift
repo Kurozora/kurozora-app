@@ -22,6 +22,7 @@ extension GameDetailsCollectionViewController {
 		case reviews
 		case information
 		case cast
+		case staff
 		case studios
 		case moreByStudio
 		case relatedGames
@@ -51,6 +52,8 @@ extension GameDetailsCollectionViewController {
 				return L10n.information
 			case .cast:
 				return L10n.cast
+			case .staff:
+				return L10n.staff
 			case .studios:
 				return L10n.studios
 			case .moreByStudio:
@@ -75,6 +78,8 @@ extension GameDetailsCollectionViewController {
 				return .reviewsListSegue
 			case .cast:
 				return .castListSegue
+			case .staff:
+				return .staffListSegue
 			case .studios:
 				return .studiosListSegue
 			case .moreByStudio:
@@ -142,6 +147,9 @@ extension GameDetailsCollectionViewController {
 
 		/// Indicates the item kind contains a `CastIdentity` object.
 		case castIdentity(_: CastIdentity)
+
+		/// Indicates the item kind contains a `Staff` object.
+		case staff(_: Staff)
 
 		/// Indicates the item kind contains a `StudioIdentity` object.
 		case studioIdentity(_: StudioIdentity)

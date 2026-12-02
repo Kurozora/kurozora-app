@@ -14,9 +14,10 @@ enum CastKind: String {
 	case show
 	case literature
 	case game
+	case episode
 }
 
-/// A paginated list of cast entries for a show, literature, or game.
+/// A paginated list of cast entries for a show, literature, game, or episode.
 class CastListCollectionViewController: ListCollectionViewController, SectionFetchable, TypedSegueHandling {
 	// MARK: - Enums
 	enum SegueIdentifiers: String, SegueIdentifier {
@@ -38,6 +39,7 @@ class CastListCollectionViewController: ListCollectionViewController, SectionFet
 	var literatureIdentity: LiteratureIdentity?
 	var showIdentity: ShowIdentity?
 	var gameIdentity: GameIdentity?
+	var episodeIdentity: EpisodeIdentity?
 	var castKind: CastKind = .show
 	var castIdentities: [CastIdentity] = []
 
@@ -117,6 +119,17 @@ class CastListCollectionViewController: ListCollectionViewController, SectionFet
 				self.nextPageCursor = response.nextCursor
 				self.castIdentities.append(contentsOf: response.data)
 				self.castIdentities.removeDuplicates()
+			case .episode:
+				guard let episodeIdentity = self.episodeIdentity else { return }
+				let response = try await KService.cast(for: episodeIdentity).cursor(self.nextPageCursor).limit(self.nextPageCursor != nil ? 100 : 25).response()
+
+				if self.nextPageCursor == nil {
+					self.castIdentities = []
+				}
+
+				self.nextPageCursor = response.nextCursor
+				self.castIdentities.append(contentsOf: response.data)
+				self.castIdentities.removeDuplicates()
 			}
 		} catch {
 			print(error.localizedDescription)
@@ -166,7 +179,7 @@ extension CastListCollectionViewController {
 			guard let self = self else { return nil }
 
 			switch self.castKind {
-			case .show, .game:
+			case .show, .game, .episode:
 				return collectionView.dequeueConfiguredReusableCell(using: castCellRegistration, for: indexPath, item: itemKind)
 			case .literature:
 				return collectionView.dequeueConfiguredReusableCell(using: characterCellRegistration, for: indexPath, item: itemKind)
@@ -231,7 +244,7 @@ extension CastListCollectionViewController {
 		let columnCount: Int
 
 		switch self.castKind {
-		case .show, .game:
+		case .show, .game, .episode:
 			columnCount = Int(width >= 414 ? (width / 384).rounded() : (width / 284).rounded())
 		case .literature:
 			columnCount = Int((width / 140.0).rounded())
@@ -254,7 +267,7 @@ extension CastListCollectionViewController {
 extension CastListCollectionViewController {
 	override func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
 		switch self.castKind {
-		case .show, .game:
+		case .show, .game, .episode:
 			break
 		case .literature:
 			guard

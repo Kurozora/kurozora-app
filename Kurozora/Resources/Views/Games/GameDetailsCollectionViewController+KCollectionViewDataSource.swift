@@ -36,6 +36,7 @@ extension GameDetailsCollectionViewController {
 
 	override func configureDataSource() {
 		let castCellConfiguration = self.getConfiguredCastCell()
+		let staffCellConfiguration = self.getConfiguredStaffCell()
 		let studioGameCellConfiguration = self.getConfiguredStudioGameCell()
 		let studioCellConfiguration = self.getConfiguredStudioCell()
 		let relatedGameCellConfiguration = self.getConfiguredRelatedGameCell()
@@ -132,6 +133,8 @@ extension GameDetailsCollectionViewController {
 				return informationCollectionViewCell
 			case .castIdentity:
 				return collectionView.dequeueConfiguredReusableCell(using: castCellConfiguration, for: indexPath, item: itemKind)
+			case .staff:
+				return collectionView.dequeueConfiguredReusableCell(using: staffCellConfiguration, for: indexPath, item: itemKind)
 			case .studioIdentity:
 				return collectionView.dequeueConfiguredReusableCell(using: studioCellConfiguration, for: indexPath, item: itemKind)
 			case .gameIdentity:
@@ -256,6 +259,14 @@ extension GameDetailsCollectionViewController {
 						.castIdentity(castIdentity)
 					}
 					newSnapshot.appendItems(castIdentityItems, toSection: gameDetailSection)
+				}
+			case .staff:
+				if !self.staff.isEmpty {
+					newSnapshot.appendSections([gameDetailSection])
+					let staffItems: [ItemKind] = self.staff.map { staff in
+						.staff(staff)
+					}
+					newSnapshot.appendItems(staffItems, toSection: gameDetailSection)
 				}
 			case .studios:
 				if !self.studioIdentities.isEmpty {

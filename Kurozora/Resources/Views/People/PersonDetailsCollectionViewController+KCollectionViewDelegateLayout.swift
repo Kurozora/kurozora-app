@@ -42,7 +42,7 @@ extension PersonDetailsCollectionViewController {
 		case .information:
 			columnCount = Int(width >= 414 ? (width / 200).rounded(.down) : (width / 160).rounded(.down))
 			return columnCount > 0 ? columnCount : 1
-		case .shows, .literatures, .games, .relationships:
+		case .shows, .episodes, .literatures, .games, .relationships:
 			columnCount = Int(width >= 414 ? (width / 384).rounded() : (width / 284).rounded())
 			if columnCount > 5 {
 				return 5
@@ -124,6 +124,11 @@ extension PersonDetailsCollectionViewController {
 			case .shows:
 				if !self.showIdentities.isEmpty {
 					sectionLayout = Layouts.smallSection(section, columns: columns, layoutEnvironment: layoutEnvironment, maximumHeight: self.cellHeight(for: personDetailSection))
+					hasSectionHeader = true
+				}
+			case .episodes:
+				if !self.episodeIdentities.isEmpty {
+					sectionLayout = Layouts.episodesSection(section, columns: columns, layoutEnvironment: layoutEnvironment, maximumHeight: self.cellHeight(for: personDetailSection))
 					hasSectionHeader = true
 				}
 			case .literatures:

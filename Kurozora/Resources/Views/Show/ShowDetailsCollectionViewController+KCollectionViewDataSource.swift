@@ -37,6 +37,7 @@ extension ShowDetailsCollectionViewController {
 	override func configureDataSource() {
 		let seasonCellConfiguration = self.getConfiguredSeasonCell()
 		let castCellConfiguration = self.getConfiguredCastCell()
+		let staffCellConfiguration = self.getConfiguredStaffCell()
 		let studioShowCellConfiguration = self.getConfiguredStudioShowCell()
 		let studioCellConfiguration = self.getConfiguredStudioCell()
 		let relatedShowCellConfiguration = self.getConfiguredRelatedShowCell()
@@ -135,6 +136,8 @@ extension ShowDetailsCollectionViewController {
 				return collectionView.dequeueConfiguredReusableCell(using: seasonCellConfiguration, for: indexPath, item: itemKind)
 			case .castIdentity:
 				return collectionView.dequeueConfiguredReusableCell(using: castCellConfiguration, for: indexPath, item: itemKind)
+			case .staff:
+				return collectionView.dequeueConfiguredReusableCell(using: staffCellConfiguration, for: indexPath, item: itemKind)
 			case .showSong:
 				return collectionView.dequeueConfiguredReusableCell(using: musicCellConfiguration, for: indexPath, item: itemKind)
 			case .studioIdentity:
@@ -269,6 +272,14 @@ extension ShowDetailsCollectionViewController {
 						.castIdentity(castIdentity)
 					}
 					newSnapshot.appendItems(castIdentityItems, toSection: showDetailSection)
+				}
+			case .staff:
+				if !self.staff.isEmpty {
+					newSnapshot.appendSections([showDetailSection])
+					let staffItems: [ItemKind] = self.staff.map { staff in
+						.staff(staff)
+					}
+					newSnapshot.appendItems(staffItems, toSection: showDetailSection)
 				}
 			case .songs:
 				if !self.showSongs.isEmpty {

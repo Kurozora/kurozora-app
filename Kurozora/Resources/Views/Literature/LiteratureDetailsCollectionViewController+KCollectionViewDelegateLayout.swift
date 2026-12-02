@@ -47,6 +47,8 @@ extension LiteratureDetailsCollectionViewController {
 			return columnCount > 0 ? columnCount : 1
 		case .cast:
 			columnCount = Int((width / 140.0).rounded())
+		case .staff:
+			columnCount = Int((width / 140.0).rounded())
 		case .studios:
 			columnCount = Int(width >= 414 ? (width / 384).rounded() : (width / 284).rounded())
 			if columnCount > 5 {
@@ -141,6 +143,11 @@ extension LiteratureDetailsCollectionViewController {
 			case .cast:
 				if !self.castIdentities.isEmpty {
 					sectionLayout = Layouts.castSection(section, columns: columns, layoutEnvironment: layoutEnvironment, maximumHeight: self.cellHeight(for: literatureDetailSection))
+					hasSectionHeader = true
+				}
+			case .staff:
+				if !self.staff.isEmpty {
+					sectionLayout = Layouts.peopleSection(section, columns: columns, layoutEnvironment: layoutEnvironment, maximumHeight: self.cellHeight(for: literatureDetailSection))
 					hasSectionHeader = true
 				}
 			case .studios:

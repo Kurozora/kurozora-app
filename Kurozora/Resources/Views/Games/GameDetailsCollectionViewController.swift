@@ -64,6 +64,9 @@ class GameDetailsCollectionViewController: DetailsCollectionViewController, Sect
 	var relatedShows: [RelatedShow] = []
 	var relatedLiteratures: [RelatedLiterature] = []
 	var castIdentities: [CastIdentity] = []
+
+	/// The staff who worked on the game.
+	var staff: [Staff] = []
 	var studioIdentities: [StudioIdentity] = []
 	var studioGameIdentities: [GameIdentity] = []
 
@@ -234,6 +237,7 @@ class GameDetailsCollectionViewController: DetailsCollectionViewController, Sect
 		let reviewIdentityRequest = KService.reviews(for: gameIdentity).cursor(nil).limit(10)
 		let editorialRequest = KService.editorial(for: gameIdentity)
 		let castIdentityRequest = KService.cast(for: gameIdentity).limit(10)
+		let staffRequest = KService.staff(for: gameIdentity).limit(10)
 		let studioIdentityRequest = KService.studios(for: gameIdentity).limit(10)
 		let moreByStudioRequest = KService.moreByStudio(for: gameIdentity).limit(10)
 		let relatedGameRequest = KService.relatedGames(for: gameIdentity).limit(10)
@@ -243,6 +247,7 @@ class GameDetailsCollectionViewController: DetailsCollectionViewController, Sect
 		async let reviewIdentityResponse = reviewIdentityRequest.response()
 		async let editorialResponse = editorialRequest.response()
 		async let castIdentityResponse = castIdentityRequest.response()
+		async let staffResponse = staffRequest.response()
 		async let studioIdentityResponse = studioIdentityRequest.response()
 		async let moreByStudioResponse = moreByStudioRequest.response()
 		async let relatedGameResponse = relatedGameRequest.response()
@@ -295,6 +300,13 @@ class GameDetailsCollectionViewController: DetailsCollectionViewController, Sect
 
 		do {
 			self.castIdentities = try await castIdentityResponse.data
+			self.updateDataSource()
+		} catch {
+			print(error.localizedDescription)
+		}
+
+		do {
+			self.staff = try await staffResponse.data
 			self.updateDataSource()
 		} catch {
 			print(error.localizedDescription)
@@ -457,7 +469,7 @@ class GameDetailsCollectionViewController: DetailsCollectionViewController, Sect
 extension GameDetailsCollectionViewController {
 	func measuredItemWidth(for section: SectionLayoutKind, containerWidth: CGFloat) -> CGFloat? {
 		switch section {
-		case .reviews, .cast, .studios, .moreByStudio, .relatedGames, .relatedShows, .relatedLiteratures:
+		case .reviews, .cast, .staff, .studios, .moreByStudio, .relatedGames, .relatedShows, .relatedLiteratures:
 			let columns = self.columnCount(forSection: section, width: containerWidth)
 
 			return Layouts.itemWidth(columns: columns, containerWidth: containerWidth, isHorizontal: true)
@@ -474,6 +486,8 @@ extension GameDetailsCollectionViewController {
 			return EditorialCollectionViewCell.measurableItem(for: editorial)
 		case .castIdentity:
 			return self.castMeasurableItem(for: itemKind)
+		case .staff(let staff):
+			return ProfileLockupCollectionViewCell.measurableItem(for: staff)
 		case .studioIdentity:
 			return self.studioMeasurableItem(for: itemKind)
 		case .gameIdentity:
@@ -597,6 +611,16 @@ extension GameDetailsCollectionViewController {
 
 				castCollectionViewCell.delegate = self
 				castCollectionViewCell.configure(using: cast)
+			default: return
+			}
+		}
+	}
+
+	func getConfiguredStaffCell() -> UICollectionView.CellRegistration<ProfileLockupCollectionViewCell, ItemKind> {
+		return UICollectionView.CellRegistration<ProfileLockupCollectionViewCell, ItemKind>(cellNib: ProfileLockupCollectionViewCell.nib) { profileLockupCollectionViewCell, _, itemKind in
+			switch itemKind {
+			case .staff(let staff):
+				profileLockupCollectionViewCell.configure(using: staff.relationships.person.data.first, role: staff.attributes.role)
 			default: return
 			}
 		}

@@ -15,6 +15,9 @@ extension CharacterDetailsCollectionViewController {
 		case .shows:
 			guard let show = self.cachedItem(at: indexPath) as? Show else { return }
 			self.show(.showDetailsSegue, sender: show)
+		case .episodes:
+			guard let episode = self.cachedItem(at: indexPath) as? Episode else { return }
+			self.show(.episodeDetailsSegue, sender: episode)
 		case .literatures:
 			guard let literature = self.cachedItem(at: indexPath) as? Literature else { return }
 			self.show(.literatureDetailsSegue, sender: literature)
@@ -42,6 +45,9 @@ extension CharacterDetailsCollectionViewController {
 		case .shows:
 			guard let show = self.cachedItem(at: indexPath) as? Show else { return nil }
 			return show.contextMenuConfiguration(in: self, userInfo: ["indexPath": indexPath], sourceView: collectionViewCell?.contentView, barButtonItem: nil)
+		case .episodes:
+			guard let episode = self.cachedItem(at: indexPath) as? Episode else { return nil }
+			return episode.contextMenuConfiguration(in: self, userInfo: ["indexPath": indexPath], sourceView: collectionViewCell?.contentView, barButtonItem: nil)
 		case .literatures:
 			guard let literature = self.cachedItem(at: indexPath) as? Literature else { return nil }
 			return literature.contextMenuConfiguration(in: self, userInfo: ["indexPath": indexPath], sourceView: collectionViewCell?.contentView, barButtonItem: nil)

@@ -13,6 +13,7 @@ class EpisodeDetailsCollectionViewController: DetailsCollectionViewController, S
 	// MARK: Enums
 	enum SegueIdentifiers: String, SegueIdentifier {
 		case castListSegue
+		case staffListSegue
 		case reviewsListSegue
 		case showDetailsSegue
 		case seasonsListSegue
@@ -57,6 +58,9 @@ class EpisodeDetailsCollectionViewController: DetailsCollectionViewController, S
 
 	var cast: [IndexPath: Cast] = [:]
 	var castIdentities: [CastIdentity] = []
+
+	/// The staff who worked on the episode.
+	var staff: [Staff] = []
 
 	var suggestedEpisodes: [Episode] = []
 
@@ -156,9 +160,13 @@ class EpisodeDetailsCollectionViewController: DetailsCollectionViewController, S
 		guard let episodeIdentity = self.episodeIdentity else { return }
 
 		let reviewIdentityRequest = KService.reviews(for: episodeIdentity).cursor(nil).limit(10)
+		let castIdentityRequest = KService.cast(for: episodeIdentity).limit(10)
+		let staffRequest = KService.staff(for: episodeIdentity).limit(10)
 		let suggestionsRequest = KService.suggestions(for: episodeIdentity)
 
 		async let reviewIdentityResponse = reviewIdentityRequest.response()
+		async let castIdentityResponse = castIdentityRequest.response()
+		async let staffResponse = staffRequest.response()
 		async let suggestionsResponse = suggestionsRequest.response()
 
 		if self.episode == nil {
@@ -181,6 +189,20 @@ class EpisodeDetailsCollectionViewController: DetailsCollectionViewController, S
 
 		do {
 			self.reviews = try await reviewIdentityResponse.data
+			self.updateDataSource()
+		} catch {
+			print("-----", error.localizedDescription)
+		}
+
+		do {
+			self.castIdentities = try await castIdentityResponse.data
+			self.updateDataSource()
+		} catch {
+			print("-----", error.localizedDescription)
+		}
+
+		do {
+			self.staff = try await staffResponse.data
 			self.updateDataSource()
 		} catch {
 			print("-----", error.localizedDescription)
@@ -363,6 +385,7 @@ class EpisodeDetailsCollectionViewController: DetailsCollectionViewController, S
 		case .episodeDetailsSegue: return EpisodeDetailsCollectionViewController()
 		case .episodesListSegue: return EpisodesListCollectionViewController()
 		case .castListSegue: return CastListCollectionViewController()
+		case .staffListSegue: return StaffListCollectionViewController()
 		case .characterDetailsSegue: return CharacterDetailsCollectionViewController()
 		case .personDetailsSegue: return PersonDetailsCollectionViewController()
 		case .reviewDetailsSegue: return KNavigationController(rootViewController: ReviewDetailsCollectionViewController())
@@ -403,9 +426,36 @@ class EpisodeDetailsCollectionViewController: DetailsCollectionViewController, S
 			guard let seasonIdentity = sender as? SeasonIdentity else { return }
 			episodesListCollectionViewController.seasonIdentity = seasonIdentity
 			episodesListCollectionViewController.episodesListFetchType = .season
-		case .castListSegue: break
-		case .characterDetailsSegue: break
-		case .personDetailsSegue: break
+		case .castListSegue:
+			guard let castListCollectionViewController = destination as? CastListCollectionViewController else { return }
+			castListCollectionViewController.castKind = .episode
+			castListCollectionViewController.episodeIdentity = self.episodeIdentity
+		case .staffListSegue:
+			guard let staffListCollectionViewController = destination as? StaffListCollectionViewController else { return }
+			staffListCollectionViewController.staffKind = .episode
+			staffListCollectionViewController.episodeIdentity = self.episodeIdentity
+		case .characterDetailsSegue:
+			guard let characterDetailsCollectionViewController = destination as? CharacterDetailsCollectionViewController else { return }
+
+			if let character = sender as? Character {
+				characterDetailsCollectionViewController.character = character
+			} else if
+				let cell = sender as? CastCollectionViewCell,
+				let indexPath = self.collectionView.indexPath(for: cell),
+				let character = self.cast[indexPath]?.relationships.characters.data.first {
+				characterDetailsCollectionViewController.character = character
+			}
+		case .personDetailsSegue:
+			guard let personDetailsCollectionViewController = destination as? PersonDetailsCollectionViewController else { return }
+
+			if let person = sender as? Person {
+				personDetailsCollectionViewController.person = person
+			} else if
+				let cell = sender as? CastCollectionViewCell,
+				let indexPath = self.collectionView.indexPath(for: cell),
+				let person = self.cast[indexPath]?.relationships.people?.data.first {
+				personDetailsCollectionViewController.person = person
+			}
 		case .reviewDetailsSegue:
 			guard
 				let navigationController = destination as? KNavigationController,
@@ -429,7 +479,7 @@ extension EpisodeDetailsCollectionViewController {
 
 	func measuredItemWidth(for section: SectionLayoutKind, containerWidth: CGFloat) -> CGFloat? {
 		switch section {
-		case .reviews, .cast:
+		case .reviews, .cast, .staff:
 			let columns = self.columnCount(forSection: section, width: containerWidth)
 
 			return Layouts.itemWidth(columns: columns, containerWidth: containerWidth, isHorizontal: true)
@@ -444,6 +494,8 @@ extension EpisodeDetailsCollectionViewController {
 			return ReviewCollectionViewCell.measurableItem(for: self.reviews.first { $0.id == review.id } ?? review)
 		case .castIdentity:
 			return self.castMeasurableItem(for: itemKind)
+		case .staff(let staff):
+			return ProfileLockupCollectionViewCell.measurableItem(for: staff)
 		default:
 			return nil
 		}
@@ -578,6 +630,7 @@ extension EpisodeDetailsCollectionViewController {
 		case reviews
 		case information
 		case cast
+		case staff
 		case suggestedEpisodes
 		case sosumi
 
@@ -601,6 +654,8 @@ extension EpisodeDetailsCollectionViewController {
 				return L10n.information
 			case .cast:
 				return L10n.cast
+			case .staff:
+				return L10n.staff
 			case .suggestedEpisodes:
 				return L10n.seeAlso
 			case .sosumi:
@@ -617,6 +672,8 @@ extension EpisodeDetailsCollectionViewController {
 				return .reviewsListSegue
 			case .cast:
 				return .castListSegue
+			case .staff:
+				return .staffListSegue
 			}
 		}
 	}
@@ -647,6 +704,9 @@ extension EpisodeDetailsCollectionViewController {
 
 		/// An item kind that contains a `CastIdentity` object.
 		case castIdentity(_: CastIdentity)
+
+		/// An item kind that contains a `Staff` object.
+		case staff(_: Staff)
 
 		/// An item kind that contains a suggested `Episode` object.
 		case suggestedEpisode(_: Episode)
