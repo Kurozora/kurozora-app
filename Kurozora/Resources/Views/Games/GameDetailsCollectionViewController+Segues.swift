@@ -123,6 +123,11 @@ extension GameDetailsCollectionViewController {
 			studioDetailsCollectionViewController.studio = studio
 		case .characterDetailsSegue:
 			// Segue to character details
+			if let characterDetailsCollectionViewController = destination as? CharacterDetailsCollectionViewController, let character = sender as? Character {
+				characterDetailsCollectionViewController.character = character
+				return
+			}
+
 			guard
 				let characterDetailsCollectionViewController = destination as? CharacterDetailsCollectionViewController,
 				let cell = sender as? CastCollectionViewCell,
