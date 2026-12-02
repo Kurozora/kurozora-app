@@ -569,6 +569,19 @@ extension L10n {
 			)
 		}
 	}
+	/// The notice shown when marking an episode watched adds its show to the library.
+	///
+	/// - Tag: L10n-addedToLibrary
+	static var addedToLibrary: String {
+		L10n.resolve {
+			String(
+				localized: "Added to Library",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The notice shown when marking an episode watched adds its show to the library."
+			)
+		}
+	}
 	/// The section-header button that opens the full list.
 	///
 	/// - Tag: L10n-seeAll

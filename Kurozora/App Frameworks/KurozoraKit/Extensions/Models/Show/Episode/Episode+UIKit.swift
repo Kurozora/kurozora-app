@@ -11,6 +11,9 @@ import UIKit
 import WidgetKit
 
 @MainActor extension Episode {
+	/// The identifiers of the shows announced as added to the library.
+	private static var showIDsAddedToLibrary: Set<String> = []
+
 	/// The authenticated user's watch status for the episode.
 	@MainActor var watchStatus: WatchStatus? {
 		return WatchedStore.shared.status(forEpisodeID: self.id.rawValue)
@@ -102,10 +105,39 @@ import WidgetKit
 	func updateWatchStatus() async {
 		guard let slug = User.current?.attributes.slug else { return }
 
+		let addsShowToLibrary = self.watchStatus != .watched && self.addsShowToLibrary(userSlug: slug)
+
 		await LibraryOutbox.shared.enqueueEpisodeWatchToggle(episodeID: self.id.rawValue, userSlug: slug)
 
 		NotificationCenter.default.post(name: .KEpisodeWatchStatusDidUpdate, object: nil, userInfo: ["episodeID": self.id.rawValue])
 		WidgetCenter.shared.reloadTimelines(ofKind: "app.kurozora.tracker.upNextWidget")
+
+		if addsShowToLibrary {
+			self.presentAddedToLibraryNotice()
+		}
+	}
+
+	/// Whether watching the episode adds its show to the user's library.
+	///
+	/// - Parameter userSlug: The user's account slug.
+	///
+	/// - Returns: Whether the show joins the library.
+	func addsShowToLibrary(userSlug: String) -> Bool {
+		guard let showID = self.relationships?.shows?.data.first?.id.rawValue else { return false }
+		guard !Self.showIDsAddedToLibrary.contains(showID) else { return false }
+
+		return LibraryStore.shared.entry(forTrackableID: showID, userSlug: userSlug, kind: .shows) == nil
+	}
+
+	/// Shows the notice that the episode's show joined the library.
+	func presentAddedToLibraryNotice() {
+		if let showID = self.relationships?.shows?.data.first?.id.rawValue {
+			Self.showIDsAddedToLibrary.insert(showID)
+		}
+
+		guard let view = UIApplication.topViewController?.view else { return }
+
+		KAlert.show(image: UIImage(systemName: "checkmark"), title: L10n.addedToLibrary, from: view)
 	}
 
 	/// Present share sheet for the episode.

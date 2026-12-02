@@ -143,6 +143,7 @@ import WidgetKit
 		guard let slug = User.current?.attributes.slug, !seasonEpisodeIDs.isEmpty else { return }
 
 		let rawEpisodeIDs = seasonEpisodeIDs.map(\.rawValue)
+		let addsShowToLibrary = watchStatus == .watched && self.addsShowToLibrary(userSlug: slug)
 
 		await LibraryOutbox.shared.enqueueEpisodesWatchStatus(watchStatus, episodeIDs: rawEpisodeIDs, userSlug: slug)
 
@@ -150,6 +151,10 @@ import WidgetKit
 			NotificationCenter.default.post(name: .KEpisodeWatchStatusDidUpdate, object: nil, userInfo: ["episodeID": episodeID])
 		}
 		WidgetCenter.shared.reloadTimelines(ofKind: "app.kurozora.tracker.upNextWidget")
+
+		if addsShowToLibrary {
+			self.presentAddedToLibraryNotice()
+		}
 
 		await LibraryOutbox.shared.flush()
 	}
