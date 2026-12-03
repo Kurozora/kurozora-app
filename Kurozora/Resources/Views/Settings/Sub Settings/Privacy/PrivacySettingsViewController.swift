@@ -111,11 +111,11 @@ extension PrivacySettingsViewController {
 		guard let contentSection = self.contentSection(for: section) else { return nil }
 
 		switch Section.allCases[contentSection] {
-		case .inAppPrivacy:
-			return L10n.privacySettingsFooter
 		case .settingsPrivacy:
-			return nil
+			return L10n.privacySettingsFooter
 		case .accountPrivacy:
+			return nil
+		case .inAppPrivacy:
 			return nil
 		}
 	}
