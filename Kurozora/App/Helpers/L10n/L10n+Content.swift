@@ -8641,22 +8641,6 @@ extension L10n {
 		)
 	}
 
-	// MARK: - Cast
-	/// The label naming the character a cast member voices.
-	///
-	/// - Parameter name: The character name.
-	///
-	/// - Tag: L10n-castCharacterAs
-	static func castCharacterAs(_ name: String) -> String {
-		String(
-			localized: "as \(name)",
-			table: "Content",
-			bundle: LanguageManager.shared.bundle,
-			locale: LanguageManager.shared.locale,
-			comment: "The label naming the character a cast member voices."
-		)
-	}
-
 	// MARK: - ReCap
 	/// The milestone label for a user's top percentile in a category.
 	///

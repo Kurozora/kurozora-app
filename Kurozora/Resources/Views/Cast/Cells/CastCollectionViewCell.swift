@@ -19,9 +19,9 @@ class CastCollectionViewCell: KCollectionViewCell {
 	@IBOutlet weak var personContainerView: UIView!
 	@IBOutlet weak var personImageView: PosterImageView!
 	@IBOutlet weak var personBorderView: BorderView!
-	@IBOutlet weak var personNameLabel: KCopyableTintedLabel!
+	@IBOutlet weak var personNameLabel: KCopyableLabel!
 	@IBOutlet weak var personButton: UIButton!
-	@IBOutlet weak var voiceActorLabel: KSecondaryLabel!
+	@IBOutlet weak var languageLabel: KSecondaryLabel!
 
 	@IBOutlet weak var characterContainerView: UIView!
 	@IBOutlet weak var characterImageView: PosterImageView!
@@ -48,7 +48,9 @@ class CastCollectionViewCell: KCollectionViewCell {
 			self.characterImageView?.layer.borderWidth = 0
 			self.characterBorderView.cornerRadius = 22
 
-			self.voiceActorLabel.text = L10n.voiceActor
+			let trailingTextAlignment: NSTextAlignment = UIView.userInterfaceLayoutDirection(for: self.semanticContentAttribute) == .rightToLeft ? .left : .right
+			self.personNameLabel.textAlignment = trailingTextAlignment
+			self.languageLabel.textAlignment = trailingTextAlignment
 		}
 	}
 
@@ -68,11 +70,15 @@ class CastCollectionViewCell: KCollectionViewCell {
 		if let person = cast.relationships.people?.data.first {
 			self.personNameLabel.text = person.attributes.fullName
 			person.attributes.profileImage(imageView: self.personImageView)
+		} else {
+			self.personNameLabel.text = L10n.unknown
+			self.personImageView.setImage(with: "", placeholder: UIImage.Placeholders.userProfile)
 		}
+		self.languageLabel.text = cast.attributes.language ?? L10n.voiceActor
 
 		// Configure character
 		if let character = cast.relationships.characters.data.first {
-			self.characterNameLabel.text = L10n.castCharacterAs(character.attributes.name)
+			self.characterNameLabel.text = character.attributes.name
 			character.attributes.profileImage(imageView: self.characterImageView)
 		}
 		self.characterRoleLabel.text = cast.attributes.role.name
