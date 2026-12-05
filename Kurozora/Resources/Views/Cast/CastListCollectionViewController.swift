@@ -43,6 +43,12 @@ class CastListCollectionViewController: ListCollectionViewController, SectionFet
 	var castKind: CastKind = .show
 	var castIdentities: [CastIdentity] = []
 
+	/// The languages the cast is voiced in, original language first.
+	private var castLanguages: [Language] = []
+
+	/// The language the cast is shown in.
+	private var selectedCastLanguage: Language?
+
 	// MARK: - SectionFetchable
 	var cache: [ItemKind: KurozoraItem] = [:]
 	var isFetchingSection: Set<SectionLayoutKind> = []
@@ -66,6 +72,11 @@ class CastListCollectionViewController: ListCollectionViewController, SectionFet
 		#if !targetEnvironment(macCatalyst)
 		self.refreshControl?.attributedTitle = NSAttributedString(string: L10n.pullToRefreshItems(L10n.cast.lowercased(with: Locale.current)))
 		#endif
+
+		Task { [weak self] in
+			guard let self = self else { return }
+			await self.fetchCastLanguages()
+		}
 	}
 
 	override func fetchItems() async {
@@ -88,7 +99,7 @@ class CastListCollectionViewController: ListCollectionViewController, SectionFet
 			switch self.castKind {
 			case .show:
 				guard let showIdentity = self.showIdentity else { return }
-				let response = try await KService.cast(for: showIdentity).cursor(self.nextPageCursor).limit(self.nextPageCursor != nil ? 100 : 25).response()
+				let response = try await KService.cast(for: showIdentity).language(self.selectedCastLanguage).cursor(self.nextPageCursor).limit(self.nextPageCursor != nil ? 100 : 25).response()
 
 				if self.nextPageCursor == nil {
 					self.castIdentities = []
@@ -110,7 +121,7 @@ class CastListCollectionViewController: ListCollectionViewController, SectionFet
 				self.castIdentities.removeDuplicates()
 			case .game:
 				guard let gameIdentity = self.gameIdentity else { return }
-				let response = try await KService.cast(for: gameIdentity).cursor(self.nextPageCursor).limit(self.nextPageCursor != nil ? 100 : 25).response()
+				let response = try await KService.cast(for: gameIdentity).language(self.selectedCastLanguage).cursor(self.nextPageCursor).limit(self.nextPageCursor != nil ? 100 : 25).response()
 
 				if self.nextPageCursor == nil {
 					self.castIdentities = []
@@ -121,7 +132,7 @@ class CastListCollectionViewController: ListCollectionViewController, SectionFet
 				self.castIdentities.removeDuplicates()
 			case .episode:
 				guard let episodeIdentity = self.episodeIdentity else { return }
-				let response = try await KService.cast(for: episodeIdentity).cursor(self.nextPageCursor).limit(self.nextPageCursor != nil ? 100 : 25).response()
+				let response = try await KService.cast(for: episodeIdentity).language(self.selectedCastLanguage).cursor(self.nextPageCursor).limit(self.nextPageCursor != nil ? 100 : 25).response()
 
 				if self.nextPageCursor == nil {
 					self.castIdentities = []
@@ -133,6 +144,66 @@ class CastListCollectionViewController: ListCollectionViewController, SectionFet
 			}
 		} catch {
 			print(error.localizedDescription)
+		}
+	}
+
+	/// Fetches the languages the cast is voiced in.
+	private func fetchCastLanguages() async {
+		do {
+			let response: ResourceCollection<Language>
+
+			switch self.castKind {
+			case .show:
+				guard let showIdentity = self.showIdentity else { return }
+				response = try await KService.castLanguages(for: showIdentity).response()
+			case .game:
+				guard let gameIdentity = self.gameIdentity else { return }
+				response = try await KService.castLanguages(for: gameIdentity).response()
+			case .episode:
+				guard let episodeIdentity = self.episodeIdentity else { return }
+				response = try await KService.castLanguages(for: episodeIdentity).response()
+			case .literature:
+				return
+			}
+
+			self.castLanguages = response.data
+			self.configureNavBarButtons()
+		} catch {
+			print(error.localizedDescription)
+		}
+	}
+
+	/// Shows the language menu when the cast is voiced in more than one language.
+	private func configureNavBarButtons() {
+		guard self.castLanguages.count > 1 else {
+			self.navigationItem.rightBarButtonItem = nil
+			return
+		}
+
+		let shownLanguage = self.selectedCastLanguage ?? self.castLanguages.first
+		let languageActions: [UIMenuElement] = self.castLanguages.map { language in
+			UIAction(title: language.name, state: language == shownLanguage ? .on : .off) { [weak self] _ in
+				self?.applyCastLanguageSelection(language)
+			}
+		}
+
+		let languageMenu = UIMenu(title: "", options: .singleSelection, children: languageActions)
+		self.navigationItem.rightBarButtonItem = UIBarButtonItem(title: shownLanguage?.name, menu: languageMenu)
+	}
+
+	/// Shows the cast voiced in the given language.
+	///
+	/// - Parameter language: The language to show the cast in.
+	private func applyCastLanguageSelection(_ language: Language) {
+		guard (self.selectedCastLanguage ?? self.castLanguages.first) != language else { return }
+
+		self.selectedCastLanguage = language
+		self.nextPageCursor = nil
+		self.configureNavBarButtons()
+
+		Task { [weak self] in
+			guard let self = self else { return }
+			await self.fetchItems()
 		}
 	}
 
