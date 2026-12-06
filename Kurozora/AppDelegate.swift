@@ -314,22 +314,7 @@ extension AppDelegate {
 
 	/// User chose "Account Settings…" from the Account menu.
 	@objc func handleAccountSettings(_ sender: AnyObject) {
-		self.presentSettings(showing: .accountSegue)
-	}
-
-	/// Presents the settings interface with the given detail view visible.
-	///
-	/// - Parameter identifier: The identifier of the detail view to show.
-	private func presentSettings(showing identifier: SettingsTableViewController.SegueIdentifiers) {
-		let settingsSplitViewController = SettingsSplitViewController()
-		settingsSplitViewController.modalPresentationStyle = .fullScreen
-
-		let navigationController = settingsSplitViewController.viewController(for: .primary) as? KNavigationController
-		let settingsTableViewController = navigationController?.viewControllers.first as? SettingsTableViewController
-
-		UIApplication.topViewController?.present(settingsSplitViewController, animated: true) {
-			settingsTableViewController?.showSecondary(identifier, sender: nil)
-		}
+		NavigationManager.shared.presentSettings(showing: .accountSegue)
 	}
 
 	/// User chose "Username" from the Account menu.
@@ -360,7 +345,7 @@ extension AppDelegate {
 
 	/// User chose "Subscribe to Reminders…" from the Account menu.
 	@objc func handleSubscribeToReminders(_ sender: AnyObject) {
-		self.presentSettings(showing: .remindersSegue)
+		NavigationManager.shared.presentSettings(showing: .remindersSegue)
 	}
 
 	/// User chose "Redeem" from the Account menu.

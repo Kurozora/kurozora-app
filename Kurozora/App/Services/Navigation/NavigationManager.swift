@@ -76,53 +76,28 @@ final class NavigationManager: NSObject {
 
 		let parameters = url.queryParameters ?? [:]
 		let lastPathComponent = url.lastPathComponent
+		let pathComponents = url.pathComponents.filter { $0 != "/" }
 		guard let context = self.navigationContext(from: scene) else { return }
 
 		switch scheme {
 		case .anime, .show, .shows:
-			guard !lastPathComponent.isEmpty else { return }
-			let showID = KurozoraItemID(lastPathComponent)
-			let showDetailsCollectionViewController = ShowDetailsCollectionViewController()(with: showID)
-			context.show(showDetailsCollectionViewController)
+			await self.routeShow(pathComponents, context: context)
 		case .episode, .episodes:
-			guard !lastPathComponent.isEmpty else { return }
-			let episodeID = KurozoraItemID(lastPathComponent)
-			let episodeDetailsCollectionViewController = EpisodeDetailsCollectionViewController()(with: episodeID)
-			context.show(episodeDetailsCollectionViewController)
+			await self.routeEpisode(pathComponents, context: context)
 		case .game, .games:
-			guard !lastPathComponent.isEmpty else { return }
-			let gameID = KurozoraItemID(lastPathComponent)
-			let gameDetailsCollectionViewController = GameDetailsCollectionViewController()(with: gameID)
-			context.show(gameDetailsCollectionViewController)
+			await self.routeGame(pathComponents, context: context)
 		case .manga, .literature, .literatures:
-			guard !lastPathComponent.isEmpty else { return }
-			let literatureID = KurozoraItemID(lastPathComponent)
-			let literatureDetailsCollectionViewController = LiteratureDetailsCollectionViewController()(with: literatureID)
-			context.show(literatureDetailsCollectionViewController)
-		case .profile, .user:
-			guard let userID = lastPathComponent.isEmpty ? User.current?.id : KurozoraItemID(lastPathComponent) else { return }
-			let profileTableViewController = ProfileTableViewController()(with: userID)
-			context.show(profileTableViewController)
+			await self.routeLiterature(pathComponents, context: context)
+		case .profile, .user, .users:
+			await self.routeUser(pathComponents, parameters: parameters, context: context)
 		case .people, .person:
-			guard !lastPathComponent.isEmpty else { return }
-			let personID = KurozoraItemID(lastPathComponent)
-			let personDetailsCollectionViewController = PersonDetailsCollectionViewController()(with: personID)
-			context.show(personDetailsCollectionViewController)
+			await self.routePerson(pathComponents, context: context)
 		case .character, .characters:
-			guard !lastPathComponent.isEmpty else { return }
-			let characterID = KurozoraItemID(lastPathComponent)
-			let characterDetailsCollectionViewController = CharacterDetailsCollectionViewController()(with: characterID)
-			context.show(characterDetailsCollectionViewController)
+			await self.routeCharacter(pathComponents, context: context)
 		case .studio, .studios:
-			guard !lastPathComponent.isEmpty else { return }
-			let studioID = KurozoraItemID(lastPathComponent)
-			let studioDetailsCollectionViewController = StudioDetailsCollectionViewController()(with: studioID)
-			context.show(studioDetailsCollectionViewController)
+			await self.routeStudio(pathComponents, context: context)
 		case .song, .songs:
-			guard !lastPathComponent.isEmpty else { return }
-			let songID = KurozoraItemID(lastPathComponent)
-			let songDetailsCollectionViewController = SongDetailsCollectionViewController()(with: songID)
-			context.show(songDetailsCollectionViewController)
+			await self.routeSong(pathComponents, context: context)
 		case .home, .explore:
 			context.selectTab(.home)
 		case .schedule:
@@ -130,8 +105,8 @@ final class NavigationManager: NSObject {
 		case .season:
 			self.handleSeasonalBrowseDeeplink(url: url, context: context)
 		case .seasons:
-			guard !lastPathComponent.isEmpty else { return }
-			let seasonID = KurozoraItemID(lastPathComponent)
+			guard let seasonIDComponent = pathComponents.first else { return }
+			let seasonID = KurozoraItemID(seasonIDComponent)
 			let episodesListCollectionViewController = EpisodesListCollectionViewController()(with: seasonID)
 			context.show(episodesListCollectionViewController)
 		case .museum:
@@ -165,11 +140,11 @@ final class NavigationManager: NSObject {
 			await WhatsAppStickerInstaller.shared.install(on: context)
 		case .kotodama:
 			// Pushed rather than selected, since the tab is absent from the compact tab bar.
-			context.show(KotodamaHubCollectionViewController())
+			await self.routeKotodama(pathComponents, context: context)
 		case .genres:
-			context.show(GenresCollectionViewController())
+			await self.routeGenre(pathComponents, context: context)
 		case .themes:
-			context.show(ThemesCollectionViewController())
+			await self.routeTheme(pathComponents, context: context)
 		case .charts:
 			context.show(TopChartsCollectionViewController())
 		case .kurozoraPlus:
@@ -179,11 +154,11 @@ final class NavigationManager: NSObject {
 		case .digest:
 			context.show(DigestCollectionViewController())
 		case .leaderboards:
-			let usersListCollectionViewController = UsersListCollectionViewController()
-			usersListCollectionViewController.usersListFetchType = .reputation
-			context.show(usersListCollectionViewController)
+			self.showReputationLeaderboard(context: context)
 		case .themeStore:
 			context.show(ManageThemesCollectionViewController())
+		case .appIcon:
+			context.show(ManageIconTableViewController())
 		case .upNext:
 			guard let upNextCategory = try? await KService.explore().response().data.first(where: { $0.attributes.exploreCategoryType == .upNextEpisodes }) else { return }
 			let episodesListCollectionViewController = EpisodesListCollectionViewController()
@@ -209,11 +184,7 @@ final class NavigationManager: NSObject {
 			let season = SeasonOfYear(pathComponent: pathComponents[2])
 		else { return }
 
-		let seasonalCollectionViewController = SeasonalCollectionViewController()
-		seasonalCollectionViewController.kind = kind
-		seasonalCollectionViewController.year = year
-		seasonalCollectionViewController.season = season
-		context.show(seasonalCollectionViewController)
+		self.showSeasonalBrowse(of: kind, year: year, season: season, context: context)
 	}
 
 	/// Handles deeplinking to the museum view.

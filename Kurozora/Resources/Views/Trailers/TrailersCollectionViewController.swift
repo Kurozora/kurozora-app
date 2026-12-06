@@ -124,7 +124,7 @@ class TrailersCollectionViewController: ListCollectionViewController, SectionFet
 
 	// MARK: - Properties
 	/// The kind currently shown.
-	private var kind: Kind = .shows
+	var kind: Kind = .shows
 
 	/// The trailer the feed picked for each title, keyed by the title's identifier.
 	private var trailerURLs: [KurozoraItemID: String] = [:]

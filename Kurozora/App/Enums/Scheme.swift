@@ -33,7 +33,7 @@ enum Scheme: String, CaseIterable {
 	case episode, episodes
 	case game, games
 	case manga, literature, literatures
-	case profile, user
+	case profile, user, users
 	case people, person
 	case character, characters
 	case studio, studios
@@ -59,6 +59,7 @@ enum Scheme: String, CaseIterable {
 	case digest
 	case leaderboards
 	case themeStore = "theme-store"
+	case appIcon = "app-icon"
 	case upNext = "up-next"
 
 	// MARK: - Properties
