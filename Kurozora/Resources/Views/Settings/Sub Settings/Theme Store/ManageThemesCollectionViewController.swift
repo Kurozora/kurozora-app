@@ -24,6 +24,12 @@ class ManageThemesCollectionViewController: KCollectionViewController {
 	/// The theme stage the picked theme is set for.
 	var stage: ThemeStage?
 
+	/// The identifier of the theme picked for a library embed.
+	var libraryEmbedThemeIdentifier: String?
+
+	/// The action that saves the theme picked for a library embed.
+	var saveLibraryEmbedTheme: (@MainActor (String) async -> Bool)?
+
 	var appThemes: [AppTheme] = [] {
 		didSet {
 			self.updateDataSource()
@@ -144,6 +150,11 @@ class ManageThemesCollectionViewController: KCollectionViewController {
 // MARK: - ThemesCollectionViewCellDelegate
 extension ManageThemesCollectionViewController: ThemesCollectionViewCellDelegate {
 	func themesCollectionViewCell(_ cell: ThemesCollectionViewCell, didPressGetButton button: UIView) {
+		if self.saveLibraryEmbedTheme != nil {
+			self.useForLibraryEmbed(cell.kTheme)
+			return
+		}
+
 		switch cell.kTheme {
 		case .kurozora, .day, .night, .grass, .sky, .sakura, .straw:
 			let kTheme = cell.kTheme
@@ -180,6 +191,14 @@ extension ManageThemesCollectionViewController: ThemesCollectionViewCellDelegate
 	}
 
 	func themesCollectionViewCell(_ cell: ThemesCollectionViewCell, downloadStateFor appTheme: AppTheme) -> KDownloadButtonState {
+		if self.saveLibraryEmbedTheme != nil {
+			if self.libraryEmbedThemeIdentifier == appTheme.id.rawValue {
+				return .downloaded(title: L10n.themeButtonUsing, opensMenuOnTap: false)
+			}
+
+			return .start(title: L10n.themeButtonUse)
+		}
+
 		if let handle = self.downloads[appTheme.id] {
 			let dwellElapsed = Date().timeIntervalSince(handle.startedAt) >= self.minimumPendingDwell
 			if dwellElapsed && handle.progress > 0 {
@@ -204,7 +223,7 @@ extension ManageThemesCollectionViewController: ThemesCollectionViewCellDelegate
 	}
 
 	func themesCollectionViewCell(_ cell: ThemesCollectionViewCell, menuFor appTheme: AppTheme) -> UIMenu? {
-		guard KThemeStyle.themeExist(for: appTheme) else {
+		guard self.saveLibraryEmbedTheme == nil, KThemeStyle.themeExist(for: appTheme) else {
 			return nil
 		}
 
@@ -335,8 +354,41 @@ extension ManageThemesCollectionViewController: ThemesCollectionViewCellDelegate
 			KThemeStyle.apply(stage: stage)
 		}
 
+		self.reconfigureItems(forThemeIdentifiers: [previousThemeIdentifier, themeIdentifier])
+	}
+
+	/// Saves the given theme for the library embed being picked for.
+	///
+	/// - Parameter kTheme: The theme to save.
+	fileprivate func useForLibraryEmbed(_ kTheme: KTheme) {
+		guard let saveLibraryEmbedTheme = self.saveLibraryEmbedTheme else { return }
+
+		Task {
+			let themeIdentifier: String
+
+			switch kTheme {
+			case .kurozora, .day, .night, .grass, .sky, .sakura, .straw:
+				themeIdentifier = kTheme.stringValue
+			case .other(let appTheme):
+				guard await WorkflowController.shared.isProOrSubscribed(on: self) else { return }
+				themeIdentifier = appTheme.id.rawValue
+			}
+
+			let previousThemeIdentifier = self.libraryEmbedThemeIdentifier
+			guard themeIdentifier != previousThemeIdentifier else { return }
+			guard await saveLibraryEmbedTheme(themeIdentifier) else { return }
+
+			self.libraryEmbedThemeIdentifier = themeIdentifier
+			self.reconfigureItems(forThemeIdentifiers: [previousThemeIdentifier, themeIdentifier].compactMap { $0 })
+		}
+	}
+
+	/// Reconfigures the cells of the themes with the given identifiers.
+	///
+	/// - Parameter themeIdentifiers: The identifiers of the themes.
+	fileprivate func reconfigureItems(forThemeIdentifiers themeIdentifiers: [String]) {
 		var snapshot = self.dataSource.snapshot()
-		let itemIdentifiers = [previousThemeIdentifier, themeIdentifier]
+		let itemIdentifiers = themeIdentifiers
 			.compactMap { self.itemIdentifier(forThemeIdentifier: $0) }
 			.filter { snapshot.indexOfItem($0) != nil }
 		snapshot.reconfigureItems(itemIdentifiers)

@@ -25,7 +25,7 @@ extension ManageThemesCollectionViewController {
 			}
 
 			themesCollectionViewCell.delegate = self
-			themesCollectionViewCell.selectedThemeIdentifier = self.stage?.themeIdentifier
+			themesCollectionViewCell.selectedThemeIdentifier = self.libraryEmbedThemeIdentifier ?? self.stage?.themeIdentifier
 
 			if indexPath.section == 0 {
 				themesCollectionViewCell.kTheme = KTheme(rawValue: indexPath.item) ?? .kurozora

@@ -3226,4 +3226,476 @@ extension L10n {
 			)
 		}
 	}
+
+	// MARK: - Library Embeds
+	/// The header of the library embeds section.
+	static var embeds: String {
+		L10n.resolve {
+			String(
+				localized: "Embeds",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The header of the library embeds section."
+			)
+		}
+	}
+	/// The button that adds a library embed.
+	static var addEmbed: String {
+		L10n.resolve {
+			String(
+				localized: "Add Embed",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The button that adds a library embed."
+			)
+		}
+	}
+	/// The footer explaining library embeds.
+	static var libraryEmbedsFooter: String {
+		L10n.resolve {
+			String(
+				localized: "Show lists from your library on your own websites. Each embed has its own list and options.",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The footer explaining library embeds."
+			)
+		}
+	}
+	/// The detail of a library embed that no website can show.
+	static var noWebsites: String {
+		L10n.resolve {
+			String(
+				localized: "No Websites",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The detail of a library embed that no website can show."
+			)
+		}
+	}
+	/// The title of the library embed settings.
+	static var embed: String {
+		L10n.resolve {
+			String(
+				localized: "Embed",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title of the library embed settings, and the segment that shows the embed."
+			)
+		}
+	}
+	/// The segment that shows the image of a library embed.
+	static var image: String {
+		L10n.resolve {
+			String(
+				localized: "Image",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The segment that shows the image of a library embed."
+			)
+		}
+	}
+	/// The code that shows a library embed on a website.
+	static var embedCode: String {
+		L10n.resolve {
+			String(
+				localized: "Embed Code",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The code that shows a library embed on a website."
+			)
+		}
+	}
+	/// The link to a library embed.
+	static var link: String {
+		L10n.resolve {
+			String(
+				localized: "Link",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The link to a library embed."
+			)
+		}
+	}
+	/// The Markdown code of a library embed's image.
+	static var markdown: String {
+		L10n.resolve {
+			String(
+				localized: "Markdown",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The Markdown code of a library embed's image."
+			)
+		}
+	}
+	/// The HTML code of a library embed's image.
+	static var html: String {
+		L10n.resolve {
+			String(
+				localized: "HTML",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The HTML code of a library embed's image."
+			)
+		}
+	}
+	/// The BBCode code of a library embed's image.
+	static var bbCode: String {
+		L10n.resolve {
+			String(
+				localized: "BBCode",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The BBCode code of a library embed's image."
+			)
+		}
+	}
+	/// The JSON link of a library embed.
+	static var json: String {
+		L10n.resolve {
+			String(
+				localized: "JSON",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The JSON link of a library embed."
+			)
+		}
+	}
+	/// The footer explaining the JSON link of a library embed.
+	static var embedJSONFooter: String {
+		L10n.resolve {
+			String(
+				localized: "Load the JSON on your allowed websites to build your own design.",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The footer explaining the JSON link of a library embed."
+			)
+		}
+	}
+	/// The footer explaining the embed code and link.
+	static var embedFooter: String {
+		L10n.resolve {
+			String(
+				localized: "Paste the link into websites that turn links into embeds, like WordPress, or add the embed code to your own pages.",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The footer explaining the embed code and link."
+			)
+		}
+	}
+	/// The footer explaining the image of a library embed.
+	static var embedImageFooter: String {
+		L10n.resolve {
+			String(
+				localized: "An image of this list for places that can’t show embeds, like GitHub profiles and forums. Unlike the embed, the image can be shown on any website, and it can take up to 30 minutes to update.",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The footer explaining the image of a library embed."
+			)
+		}
+	}
+	/// The header of the section that picks the list a library embed shows.
+	static var listHeader: String {
+		L10n.resolve {
+			String(
+				localized: "List",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The header of the section that picks the list a library embed shows."
+			)
+		}
+	}
+	/// The library status a library embed shows.
+	static var status: String {
+		L10n.resolve {
+			String(
+				localized: "Status",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The library status a library embed shows."
+			)
+		}
+	}
+	/// The number of titles a library embed shows.
+	static var titles: String {
+		L10n.resolve {
+			String(
+				localized: "Titles",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The number of titles a library embed shows."
+			)
+		}
+	}
+	/// The header of the section that picks how a library embed looks.
+	static var display: String {
+		L10n.resolve {
+			String(
+				localized: "Display",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The header of the section that picks how a library embed looks."
+			)
+		}
+	}
+	/// The layout of the titles in a library embed.
+	static var layout: String {
+		L10n.resolve {
+			String(
+				localized: "Layout",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The layout of the titles in a library embed."
+			)
+		}
+	}
+	/// The layout that shows titles in a row that scrolls sideways.
+	static var row: String {
+		L10n.resolve {
+			String(
+				localized: "Row",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The layout that shows titles in a row that scrolls sideways."
+			)
+		}
+	}
+	/// The layout that shows titles in a column.
+	static var vertical: String {
+		L10n.resolve {
+			String(
+				localized: "Vertical",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The layout that shows titles in a column."
+			)
+		}
+	}
+	/// The layout that shows titles in a grid.
+	static var grid: String {
+		L10n.resolve {
+			String(
+				localized: "Grid",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The layout that shows titles in a grid."
+			)
+		}
+	}
+	/// The toggle that shows titles in full.
+	static var fullTitles: String {
+		L10n.resolve {
+			String(
+				localized: "Full Titles",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The toggle that shows titles in full."
+			)
+		}
+	}
+	/// The toggle that shows the user's progress.
+	static var progress: String {
+		L10n.resolve {
+			String(
+				localized: "Progress",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The toggle that shows the user's progress."
+			)
+		}
+	}
+	/// The toggle that shows the user's rating.
+	static var myRating: String {
+		L10n.resolve {
+			String(
+				localized: "My Rating",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The toggle that shows the user's rating."
+			)
+		}
+	}
+	/// The menu that picks the number of columns of a library embed's image.
+	static var columns: String {
+		L10n.resolve {
+			String(
+				localized: "Columns",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The menu that picks the number of columns of a library embed's image."
+			)
+		}
+	}
+	/// The option that picks the number of columns of a library embed's image automatically.
+	///
+	/// - Parameter count: The number of columns the image has when picked automatically.
+	static func automaticColumnCount(_ count: Int) -> String {
+		L10n.resolve {
+			String(
+				localized: "Automatic (\(count))",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The option that picks the number of columns of a library embed's image automatically. The argument is the number of columns it picks."
+			)
+		}
+	}
+	/// The toggle that grows a library embed to fit every title.
+	static var automaticHeight: String {
+		L10n.resolve {
+			String(
+				localized: "Automatic Height",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The toggle that grows a library embed to fit every title."
+			)
+		}
+	}
+	/// The footer explaining the height of a library embed.
+	static var automaticHeightFooter: String {
+		L10n.resolve {
+			String(
+				localized: "The embed scrolls within the height you give it. With Automatic Height, its code grows the embed to fit every title instead.",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The footer explaining the height of a library embed."
+			)
+		}
+	}
+	/// The toggle that removes the background of a library embed.
+	static var transparentBackground: String {
+		L10n.resolve {
+			String(
+				localized: "Transparent Background",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The toggle that removes the background of a library embed."
+			)
+		}
+	}
+	/// The footer explaining the themes of a library embed.
+	static var embedThemesFooter: String {
+		L10n.resolve {
+			String(
+				localized: "Choose any default theme for light and dark. Premium themes need Kurozora+.",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The footer explaining the themes of a library embed."
+			)
+		}
+	}
+	/// The sentence before the code that switches a library embed between light and dark.
+	static var embedAppearanceMessage: String {
+		L10n.resolve {
+			String(
+				localized: "If your website switches between light and dark itself, switch the embed with it:",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The sentence before the code that switches a library embed between light and dark."
+			)
+		}
+	}
+	/// The placeholder of the field that adds a website to a library embed.
+	static var addWebsite: String {
+		L10n.resolve {
+			String(
+				localized: "Add Website",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The placeholder of the field that adds a website to a library embed."
+			)
+		}
+	}
+	/// The footer of a library embed that no website can show.
+	static var addWebsiteFooter: String {
+		L10n.resolve {
+			String(
+				localized: "Add a website to show this embed on it.",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The footer of a library embed that no website can show."
+			)
+		}
+	}
+	/// The footer of a library embed that only its websites can show.
+	static var embedWebsitesFooter: String {
+		L10n.resolve {
+			String(
+				localized: "This embed only appears on these websites.",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The footer of a library embed that only its websites can show."
+			)
+		}
+	}
+	/// The button that removes a library embed.
+	static var removeEmbed: String {
+		L10n.resolve {
+			String(
+				localized: "Remove Embed",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The button that removes a library embed."
+			)
+		}
+	}
+	/// The title of the alert that confirms removing a library embed.
+	static var removeEmbedTitle: String {
+		L10n.resolve {
+			String(
+				localized: "Remove Embed?",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title of the alert that confirms removing a library embed."
+			)
+		}
+	}
+	/// The message of the alert that confirms removing a library embed.
+	static var removeEmbedMessage: String {
+		L10n.resolve {
+			String(
+				localized: "Websites showing this embed will stop showing your list.",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The message of the alert that confirms removing a library embed."
+			)
+		}
+	}
 }

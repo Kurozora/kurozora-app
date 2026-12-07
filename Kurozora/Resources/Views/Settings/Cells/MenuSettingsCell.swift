@@ -14,6 +14,7 @@ class MenuSettingsCell: SettingsCell {
 	func configure(title: String?, buttonTitle: String? = nil) {
 		super.configure(title: title)
 
+		self.selectionStyle = .none
 		self.secondaryLabel?.isHidden = true
 		self.detailLabel?.isHidden = true
 

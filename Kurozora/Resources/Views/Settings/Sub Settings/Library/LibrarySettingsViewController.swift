@@ -17,6 +17,9 @@ class LibrarySettingsViewController: SubSettingsViewController {
 	/// The most recent library sync timestamp for the signed-in user.
 	private var lastSyncDate: Date?
 
+	/// The signed-in user's library embeds.
+	private var libraryEmbeds: [LibraryEmbed] = []
+
 	// MARK: - Initializers
 	init() {
 		super.init(style: .insetGrouped)
@@ -35,9 +38,96 @@ class LibrarySettingsViewController: SubSettingsViewController {
 		super.viewDidLoad()
 
 		self.tableView.cellLayoutMarginsFollowReadableWidth = true
+		self.tableView.estimatedSectionHeaderHeight = 0
+		self.tableView.estimatedSectionFooterHeight = 0
 
 		self.refreshLastSyncDate()
 		NotificationCenter.default.addObserver(self, selector: #selector(self.handleLibrarySyncProgressDidChange), name: .KLibrarySyncProgressDidChange, object: nil)
+	}
+
+	override func viewWillAppear(_ animated: Bool) {
+		super.viewWillAppear(animated)
+
+		Task { [weak self] in
+			guard let self = self else { return }
+			await self.fetchLibraryEmbeds()
+		}
+	}
+
+	// MARK: - Embeds
+	/// Fetches the signed-in user's library embeds.
+	private func fetchLibraryEmbeds() async {
+		guard User.isSignedIn else { return }
+
+		do {
+			let libraryEmbeds = try await KService.libraryEmbeds().response().data
+			let rowContents: ([LibraryEmbed]) -> [[String]] = { libraryEmbeds in
+				libraryEmbeds.map { [$0.id.rawValue, $0.name, $0.websiteSummary] }
+			}
+			guard rowContents(libraryEmbeds) != rowContents(self.libraryEmbeds) else { return }
+
+			self.libraryEmbeds = libraryEmbeds
+			self.tableView.reloadSections(IndexSet([Section.embeds.rawValue + self.headerSectionOffset]), with: .none)
+		} catch {
+			print("----- Failed fetching library embeds: \(error.localizedDescription)")
+		}
+	}
+
+	/// Removes the given embed.
+	///
+	/// - Parameter libraryEmbed: The embed to remove.
+	///
+	/// - Returns: Whether the embed was removed.
+	private func removeEmbed(_ libraryEmbed: LibraryEmbed) async -> Bool {
+		do {
+			_ = try await KService.deleteLibraryEmbed(libraryEmbed).response()
+		} catch let error as APIError {
+			self.presentAlertController(title: L10n.error, message: error.message)
+			return false
+		} catch {
+			self.presentAlertController(title: L10n.error, message: error.localizedDescription)
+			return false
+		}
+
+		guard let index = self.libraryEmbeds.firstIndex(of: libraryEmbed) else { return true }
+
+		self.libraryEmbeds.remove(at: index)
+		self.tableView.deleteRows(at: [IndexPath(row: index, section: Section.embeds.rawValue + self.headerSectionOffset)], with: .automatic)
+		return true
+	}
+
+	/// Adds an embed and opens its settings.
+	private func addEmbed() {
+		Task { [weak self] in
+			guard let self = self else { return }
+			guard await WorkflowController.shared.isSignedIn(on: self) else { return }
+
+			do {
+				guard let libraryEmbed = try await KService.addLibraryEmbed().response().data.first else { return }
+				self.libraryEmbeds.append(libraryEmbed)
+				self.tableView.insertRows(at: [IndexPath(row: self.libraryEmbeds.count - 1, section: Section.embeds.rawValue + self.headerSectionOffset)], with: .automatic)
+				self.show(LibraryEmbedSettingsViewController(libraryEmbed: libraryEmbed), sender: nil)
+			} catch let error as APIError {
+				self.presentAlertController(title: L10n.error, message: error.message)
+			} catch {
+				self.presentAlertController(title: L10n.error, message: error.localizedDescription)
+			}
+		}
+	}
+
+	/// Returns the rows of the given section.
+	///
+	/// - Parameter section: The section whose rows to return.
+	///
+	/// - Returns: The rows of the section.
+	private func rows(for section: Section) -> [Row] {
+		switch section {
+		case .sync, .sorting:
+			return section.rows
+		case .embeds:
+			guard User.isSignedIn else { return [] }
+			return self.libraryEmbeds.indices.map { Row.libraryEmbed($0) } + [.addEmbed]
+		}
 	}
 
 	// MARK: - Sync
@@ -82,25 +172,7 @@ class LibrarySettingsViewController: SubSettingsViewController {
 	}
 
 	private func statusTitle(for status: LibraryStatus) -> String {
-		switch status {
-		case .inProgress:
-			switch self.libraryKind {
-			case .games:
-				return status.gameStringValue
-			case .literatures:
-				return status.literatureStringValue
-			case .shows:
-				return status.showStringValue
-			}
-		case .none,
-		     .planning,
-		     .completed,
-		     .dropped,
-		     .onHold,
-		     .interested,
-		     .ignored:
-			return status.stringValue
-		}
+		return status.stringValue(for: self.libraryKind)
 	}
 
 	private func configureSortTypeButton(_ button: UIButton, status: LibraryStatus) {
@@ -230,7 +302,7 @@ extension LibrarySettingsViewController {
 	override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
 		guard let contentSection = self.contentSection(for: section),
 			  let section = Section(rawValue: contentSection) else { return 1 }
-		return section.rows.count
+		return self.rows(for: section).count
 	}
 
 	override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
@@ -241,12 +313,28 @@ extension LibrarySettingsViewController {
 		guard
 			let contentSection = self.contentSection(for: indexPath.section),
 			let section = Section(rawValue: contentSection),
-			let row = section.rows[safe: indexPath.row]
+			let row = self.rows(for: section)[safe: indexPath.row]
 		else {
 			return UITableViewCell()
 		}
 
 		switch row {
+		case .libraryEmbed(let index):
+			guard let cell = tableView.dequeueReusableCell(withIdentifier: SettingsCell.self, for: indexPath) else {
+				fatalError("Cannot dequeue reusable cell with identifier \(SettingsCell.reuseID)")
+			}
+			let libraryEmbed = self.libraryEmbeds[safe: index]
+			cell.configure(title: libraryEmbed?.name, detail: libraryEmbed?.websiteSummary)
+			cell.chevronImageView?.isHidden = false
+			return cell
+		case .addEmbed:
+			guard let cell = tableView.dequeueReusableCell(withIdentifier: SettingsCell.self, for: indexPath) else {
+				fatalError("Cannot dequeue reusable cell with identifier \(SettingsCell.reuseID)")
+			}
+			cell.configure(title: L10n.addEmbed, isEnabled: KNetworkManager.isConnected)
+			cell.isTitleTinted = true
+			cell.chevronImageView?.isHidden = true
+			return cell
 		case .lastSyncDate:
 			guard let cell = tableView.dequeueReusableCell(withIdentifier: SettingsCell.self, for: indexPath) else {
 				fatalError("Cannot dequeue reusable cell with identifier \(SettingsCell.reuseID)")
@@ -299,6 +387,8 @@ extension LibrarySettingsViewController {
 			return L10n.sync
 		case .sorting:
 			return L10n.defaultSorting
+		case .embeds:
+			return User.isSignedIn ? L10n.embeds : nil
 		}
 	}
 
@@ -311,6 +401,8 @@ extension LibrarySettingsViewController {
 			return L10n.librarySyncFooterMessage
 		case .sorting:
 			return nil
+		case .embeds:
+			return User.isSignedIn ? L10n.libraryEmbedsFooter : nil
 		}
 	}
 }
@@ -323,7 +415,7 @@ extension LibrarySettingsViewController {
 		guard
 			let contentSection = self.contentSection(for: indexPath.section),
 			let section = Section(rawValue: contentSection),
-			let row = section.rows[safe: indexPath.row]
+			let row = self.rows(for: section)[safe: indexPath.row]
 		else { return }
 
 		switch row {
@@ -331,6 +423,41 @@ extension LibrarySettingsViewController {
 			return
 		case .syncNow:
 			self.syncNow()
+		case .libraryEmbed(let index):
+			guard let libraryEmbed = self.libraryEmbeds[safe: index] else { return }
+			self.show(LibraryEmbedSettingsViewController(libraryEmbed: libraryEmbed), sender: nil)
+		case .addEmbed:
+			guard KNetworkManager.isConnected else { return }
+			self.addEmbed()
+		}
+	}
+
+	override func tableView(_ tableView: UITableView, trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
+		guard
+			KNetworkManager.isConnected,
+			let contentSection = self.contentSection(for: indexPath.section),
+			let section = Section(rawValue: contentSection),
+			let row = self.rows(for: section)[safe: indexPath.row]
+		else { return nil }
+
+		switch row {
+		case .libraryEmbed(let index):
+			guard let libraryEmbed = self.libraryEmbeds[safe: index] else { return nil }
+
+			let removeAction = UIContextualAction(style: .destructive, title: L10n.remove) { [weak self] _, _, completionHandler in
+				guard let self = self else {
+					completionHandler(false)
+					return
+				}
+
+				Task {
+					completionHandler(await self.removeEmbed(libraryEmbed))
+				}
+			}
+
+			return UISwipeActionsConfiguration(actions: [removeAction])
+		case .lastSyncDate, .syncNow, .libraryKind, .status, .addEmbed:
+			return nil
 		}
 	}
 }
@@ -340,9 +467,12 @@ private extension LibrarySettingsViewController {
 	enum Section: Int, CaseIterable {
 		case sync = 0
 		case sorting = 1
+		case embeds = 2
 
 		var rows: [Row] {
 			switch self {
+			case .embeds:
+				return []
 			case .sync:
 				return [.lastSyncDate, .syncNow]
 			case .sorting:
@@ -365,5 +495,7 @@ private extension LibrarySettingsViewController {
 		case syncNow
 		case libraryKind
 		case status(LibraryStatus)
+		case libraryEmbed(Int)
+		case addEmbed
 	}
 }

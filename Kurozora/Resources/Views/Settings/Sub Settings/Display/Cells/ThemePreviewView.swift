@@ -85,6 +85,20 @@ final class ThemePreviewView: UIView {
 		self.reloadColors()
 	}
 
+	/// Shows a theme with the given colors.
+	///
+	/// - Parameters:
+	///    - backgroundColor: The background color of the theme.
+	///    - cellColor: The cell color of the theme.
+	///    - tintColor: The tint color of the theme.
+	func configure(backgroundColor: UIColor, cellColor: UIColor, tintColor: UIColor) {
+		self.themeIdentifier = nil
+		self.fillColor = backgroundColor
+		self.cellColor = cellColor
+		self.accentColor = tintColor
+		self.setNeedsDisplay()
+	}
+
 	/// Reads the colors of the previewed theme and redraws the view.
 	@objc private func reloadColors() {
 		guard let themeIdentifier = self.themeIdentifier else { return }

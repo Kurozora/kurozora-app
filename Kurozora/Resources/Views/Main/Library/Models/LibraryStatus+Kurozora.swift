@@ -39,6 +39,22 @@ extension LibraryStatus {
 		}
 	}
 
+	/// Returns the string value of the status in the given library.
+	///
+	/// - Parameter libraryKind: The type of library.
+	///
+	/// - Returns: The string value of the status in the given library.
+	func stringValue(for libraryKind: LibraryKind) -> String {
+		switch libraryKind {
+		case .shows:
+			return self.showStringValue
+		case .literatures:
+			return self.literatureStringValue
+		case .games:
+			return self.gameStringValue
+		}
+	}
+
 	/// An array containing all `LibraryStatus` key and value pairs.
 	///
 	/// - Parameters:

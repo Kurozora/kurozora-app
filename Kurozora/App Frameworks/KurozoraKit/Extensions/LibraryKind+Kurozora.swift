@@ -27,6 +27,18 @@ extension LibraryKind {
 		}
 	}
 
+	/// The localized name of a library kind.
+	var localizedName: String {
+		switch self {
+		case .shows:
+			return L10n.anime
+		case .literatures:
+			return L10n.manga
+		case .games:
+			return L10n.games
+		}
+	}
+
 	/// An array containing the string value of all library kinds.
 	static var allString: [String] {
 		return self.allCases.map { libraryKind in
