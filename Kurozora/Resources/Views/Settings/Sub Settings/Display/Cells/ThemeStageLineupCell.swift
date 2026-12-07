@@ -96,7 +96,6 @@ final class ThemeStageLineupCell: KTableViewCell {
 		for option in options {
 			let optionView = DisplayAppearanceOptionView()
 			optionView.configure(themeIdentifier: option.themeIdentifier, themeName: option.themeName, stageTitle: option.stageTitle, isSelected: option.identifier == selectedIdentifier)
-			optionView.isOptionEnabled = false
 			optionView.didTapTheme = { [weak self] in
 				guard let stage = ThemeStage(rawValue: option.identifier) else { return }
 				self?.didTapTheme?(stage)

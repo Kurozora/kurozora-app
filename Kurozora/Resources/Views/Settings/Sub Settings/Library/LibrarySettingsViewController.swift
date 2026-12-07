@@ -367,6 +367,7 @@ extension LibrarySettingsViewController {
 				self.libraryKindSegmentedControlDidChange(segmentedControl)
 			}
 			cell.configure(title: L10n.libraryType, segmentTitles: LibraryKind.allString, selectedSegmentIndex: self.libraryKind.rawValue, action: action)
+			cell.separatorInset = UITableViewCell.hiddenSeparatorInset
 			return cell
 		case .status(let status):
 			guard let cell = tableView.dequeueReusableCell(withIdentifier: MenuSettingsCell.self, for: indexPath) else {

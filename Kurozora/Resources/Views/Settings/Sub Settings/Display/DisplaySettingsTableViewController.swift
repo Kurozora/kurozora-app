@@ -15,7 +15,10 @@ class DisplaySettingsTableViewController: SubSettingsViewController, TypedSegueH
 	}
 
 	// MARK: - Properties
-	private var displayedAppAppearanceOption: AppAppearanceOption = AppAppearanceOption(rawValue: UserSettings.appearanceOption) ?? .light
+	/// The appearance option of the stage in use.
+	private var activeAppearanceOption: AppAppearanceOption {
+		return ThemeStage.active == .dark ? .dark : .light
+	}
 
 	/// The stages of the dynamic schedule with their themes and today's start times.
 	private var stageOptions: [DisplaySettingsCell.Option] {
@@ -55,7 +58,7 @@ class DisplaySettingsTableViewController: SubSettingsViewController, TypedSegueH
 		super.viewDidLoad()
 
 		NotificationCenter.default.addObserver(self, selector: #selector(self.handleAutomaticDarkThemeDidChange), name: .KSAutomaticDarkThemeDidChange, object: nil)
-		NotificationCenter.default.addObserver(self, selector: #selector(self.handleAppAppearanceDidChange(_:)), name: .KSAppAppearanceDidChange, object: nil)
+		NotificationCenter.default.addObserver(self, selector: #selector(self.handleAppAppearanceDidChange), name: .KSAppAppearanceDidChange, object: nil)
 
 		self.title = L10n.displayBlindness
 
@@ -104,17 +107,6 @@ class DisplaySettingsTableViewController: SubSettingsViewController, TypedSegueH
 
 			let endDate = UserSettings.darkThemeOptionEnd.convertToAMPM()
 			return L10n.lightUntil(endDate)
-		}
-	}
-
-	private func switchAppearanceIfNeeded(using option: AppAppearanceOption) {
-		guard !ThemeStage.isScheduled else { return }
-
-		switch option {
-		case .light:
-			KThemeStyle.apply(stage: .light)
-		case .dark:
-			KThemeStyle.apply(stage: .dark)
 		}
 	}
 
@@ -178,7 +170,7 @@ class DisplaySettingsTableViewController: SubSettingsViewController, TypedSegueH
 				let row = previousRows.firstIndex(of: .appAppearance),
 				let cell = self.tableView.cellForRow(at: IndexPath(row: row, section: Section.appearance.rawValue)) as? DisplaySettingsCell {
 				UIView.animate(withDuration: 0.3) {
-					cell.setOptionsEnabled(!sender.isOn)
+					cell.update(selectedIdentifier: self.activeAppearanceOption.rawValue, isEnabled: sender.isOn)
 				}
 			}
 
@@ -190,11 +182,8 @@ class DisplaySettingsTableViewController: SubSettingsViewController, TypedSegueH
 			KThemeStyle.stopAutomaticDarkThemeSchedule()
 			UserSettings.set(sender.isOn, forKey: .dynamicTheme)
 
-			self.animateAppearanceRows(from: previousRows) { [weak self] in
-				guard let self = self else { return }
-
+			self.animateAppearanceRows(from: previousRows) {
 				KThemeStyle.startAutomaticDarkThemeSchedule(true)
-				self.switchAppearanceIfNeeded(using: self.displayedAppAppearanceOption)
 
 				if UserSettings.dynamicTheme {
 					SolarLocationManager.shared.requestAuthorization()
@@ -277,11 +266,7 @@ class DisplaySettingsTableViewController: SubSettingsViewController, TypedSegueH
 		}
 	}
 
-	@objc private func handleAppAppearanceDidChange(_ notification: NSNotification) {
-		if let option = notification.userInfo?["option"] as? Int, let appAppearanceOption = AppAppearanceOption(rawValue: option) {
-			self.displayedAppAppearanceOption = appAppearanceOption
-		}
-
+	@objc private func handleAppAppearanceDidChange() {
 		self.tableView.reloadData()
 	}
 }
@@ -318,6 +303,7 @@ extension DisplaySettingsTableViewController {
 				fatalError("Cannot dequeue reusable cell with identifier \(ThemeStageLineupCell.reuseID)")
 			}
 			cell.configure(options: self.stageOptions, selectedIdentifier: ThemeStage.active.rawValue)
+			cell.separatorInset = UITableViewCell.hiddenSeparatorInset
 			cell.didTapTheme = { [weak self] stage in
 				self?.showThemeStore(for: stage)
 			}
@@ -327,7 +313,8 @@ extension DisplaySettingsTableViewController {
 				fatalError("Cannot dequeue reusable cell with identifier \(DisplaySettingsCell.reuseID)")
 			}
 			cell.delegate = self
-			cell.configure(options: self.appearanceOptions, selectedIdentifier: self.displayedAppAppearanceOption.rawValue, isEnabled: !UserSettings.automaticDarkTheme)
+			cell.configure(options: self.appearanceOptions, selectedIdentifier: self.activeAppearanceOption.rawValue, isEnabled: UserSettings.automaticDarkTheme)
+			cell.separatorInset = UITableViewCell.hiddenSeparatorInset
 			return cell
 		case .dynamicTheme:
 			guard let cell = tableView.dequeueReusableCell(withIdentifier: SwitchSettingsCell.self, for: indexPath) else {
@@ -421,15 +408,6 @@ extension DisplaySettingsTableViewController {
 
 // MARK: - DisplaySettingsCellDelegate
 extension DisplaySettingsTableViewController: DisplaySettingsCellDelegate {
-	func displaySettingsCell(_ cell: DisplaySettingsCell, didSelectOptionWithIdentifier identifier: Int) {
-		guard let option = AppAppearanceOption(rawValue: identifier) else { return }
-
-		UserSettings.set(identifier, forKey: .appearanceOption)
-		self.displayedAppAppearanceOption = option
-		cell.updateSelectedOption(identifier: identifier)
-		self.switchAppearanceIfNeeded(using: option)
-	}
-
 	func displaySettingsCell(_ cell: DisplaySettingsCell, didTapThemeOfOptionWithIdentifier identifier: Int) {
 		guard let option = AppAppearanceOption(rawValue: identifier) else { return }
 		self.showThemeStore(for: option == .light ? .light : .dark)

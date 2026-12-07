@@ -49,21 +49,15 @@ final class DisplayAppearanceOptionView: UIView {
 		imageView.theme_tintColor = KThemePicker.tintColor.rawValue
 		imageView.layer.theme_borderColor = KThemePicker.borderColor.cgColorPicker
 		imageView.layerCornerRadius = 15
+		imageView.alpha = 0.5
 		return imageView
 	}()
 
-	private let button: UIButton = {
-		let button = UIButton(type: .custom)
-		button.translatesAutoresizingMaskIntoConstraints = false
-		return button
-	}()
-
 	// MARK: - Properties
-	var didSelect: (() -> Void)?
-
 	/// The action performed when the theme name is tapped.
 	var didTapTheme: (() -> Void)?
 
+	/// Whether the option is in use, or dimmed with its theme locked.
 	var isOptionEnabled: Bool = true {
 		didSet {
 			self.updateEnabledState()
@@ -102,14 +96,12 @@ final class DisplayAppearanceOptionView: UIView {
 	private func sharedInit() {
 		self.directionalLayoutMargins = NSDirectionalEdgeInsets(top: 0, leading: 8, bottom: 0, trailing: 8)
 
-		self.button.addTarget(self, action: #selector(self.optionTapped), for: .touchUpInside)
 		self.themeButton.addTarget(self, action: #selector(self.themeTapped), for: .touchUpInside)
 
 		self.addSubview(self.previewView)
 		self.addSubview(self.themeButton)
 		self.addSubview(self.stageLabel)
 		self.addSubview(self.selectedImageView)
-		self.addSubview(self.button)
 
 		let twoLineHeight = (" \n " as NSString).boundingRect(with: CGSize(width: CGFloat.greatestFiniteMagnitude, height: .greatestFiniteMagnitude), options: .usesLineFragmentOrigin, attributes: [.font: self.stageLabel.font as Any], context: nil).height
 		let selectedImageViewTopConstraint = self.selectedImageView.topAnchor.constraint(equalTo: self.stageLabel.bottomAnchor, constant: 8)
@@ -141,27 +133,16 @@ final class DisplayAppearanceOptionView: UIView {
 			self.selectedImageView.widthAnchor.constraint(equalToConstant: 30),
 			self.selectedImageView.heightAnchor.constraint(equalToConstant: 30),
 			self.selectedImageView.centerXAnchor.constraint(equalTo: self.previewView.centerXAnchor),
-			self.bottomAnchor.constraint(equalTo: self.selectedImageView.bottomAnchor),
-
-			self.button.topAnchor.constraint(equalTo: self.topAnchor),
-			self.button.leadingAnchor.constraint(equalTo: self.previewView.leadingAnchor),
-			self.previewView.trailingAnchor.constraint(equalTo: self.button.trailingAnchor),
-			self.previewView.bottomAnchor.constraint(equalTo: self.button.bottomAnchor)
+			self.bottomAnchor.constraint(equalTo: self.selectedImageView.bottomAnchor)
 		])
-
-		self.updateEnabledState()
 	}
 
 	private func updateEnabledState() {
-		self.button.isUserInteractionEnabled = self.isOptionEnabled
-		self.selectedImageView.alpha = self.isOptionEnabled ? 1.0 : 0.5
+		self.themeButton.isEnabled = self.isOptionEnabled
+		self.alpha = self.isOptionEnabled ? 1.0 : 0.5
 	}
 
 	@objc private func themeTapped() {
 		self.didTapTheme?()
-	}
-
-	@objc private func optionTapped() {
-		self.didSelect?()
 	}
 }

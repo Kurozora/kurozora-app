@@ -350,7 +350,7 @@ extension ManageThemesCollectionViewController: ThemesCollectionViewCellDelegate
 		let previousThemeIdentifier = stage.themeIdentifier
 		stage.setThemeIdentifier(themeIdentifier)
 
-		if ThemeStage.active == stage {
+		if ThemeStage.isScheduled, ThemeStage.active == stage {
 			KThemeStyle.apply(stage: stage)
 		}
 

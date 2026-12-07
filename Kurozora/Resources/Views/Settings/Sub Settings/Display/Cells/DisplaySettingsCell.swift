@@ -9,7 +9,6 @@
 import UIKit
 
 protocol DisplaySettingsCellDelegate: AnyObject {
-	func displaySettingsCell(_ cell: DisplaySettingsCell, didSelectOptionWithIdentifier identifier: Int)
 	func displaySettingsCell(_ cell: DisplaySettingsCell, didTapThemeOfOptionWithIdentifier identifier: Int)
 }
 
@@ -31,18 +30,19 @@ class DisplaySettingsCell: SettingsCell {
 	// MARK: - Functions
 	func configure(options: [Option], selectedIdentifier: Int, isEnabled: Bool) {
 		self.rebuildOptions(using: options)
-		self.updateSelectedOption(identifier: selectedIdentifier)
-		self.setOptionsEnabled(isEnabled)
+		self.update(selectedIdentifier: selectedIdentifier, isEnabled: isEnabled)
 	}
 
-	func updateSelectedOption(identifier: Int) {
+	/// Updates the selected option and whether the options are enabled.
+	///
+	/// - Parameters:
+	///    - selectedIdentifier: The identifier of the option in use.
+	///    - isEnabled: Whether the options are in use.
+	func update(selectedIdentifier: Int, isEnabled: Bool) {
 		for (optionIdentifier, optionView) in self.optionViewsByIdentifier {
-			optionView.setSelected(optionIdentifier == identifier)
+			optionView.setSelected(isEnabled && optionIdentifier == selectedIdentifier)
+			optionView.isOptionEnabled = isEnabled
 		}
-	}
-
-	func setOptionsEnabled(_ isEnabled: Bool) {
-		self.optionViewsByIdentifier.values.forEach { $0.isOptionEnabled = isEnabled }
 	}
 
 	private func rebuildOptions(using options: [Option]) {
@@ -55,10 +55,6 @@ class DisplaySettingsCell: SettingsCell {
 		for option in options {
 			let optionView = DisplayAppearanceOptionView()
 			optionView.configure(themeIdentifier: option.themeIdentifier, themeName: option.themeName, stageTitle: option.stageTitle, isSelected: false)
-			optionView.didSelect = { [weak self] in
-				guard let self = self else { return }
-				self.delegate?.displaySettingsCell(self, didSelectOptionWithIdentifier: option.identifier)
-			}
 			optionView.didTapTheme = { [weak self] in
 				guard let self = self else { return }
 				self.delegate?.displaySettingsCell(self, didTapThemeOfOptionWithIdentifier: option.identifier)
