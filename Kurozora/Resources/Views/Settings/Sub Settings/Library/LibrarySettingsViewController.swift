@@ -127,6 +127,9 @@ class LibrarySettingsViewController: SubSettingsViewController {
 		case .embeds:
 			guard User.isSignedIn else { return [] }
 			return self.libraryEmbeds.indices.map { Row.libraryEmbed($0) } + [.addEmbed]
+		case .libraryData:
+			guard User.isSignedIn else { return [] }
+			return [.importLibrary, .deleteLibrary]
 		}
 	}
 
@@ -376,6 +379,17 @@ extension LibrarySettingsViewController {
 			cell.configure(title: self.statusTitle(for: status))
 			self.configureSortTypeButton(cell.menuActionButton, status: status)
 			return cell
+		case .importLibrary, .deleteLibrary:
+			guard let cell = tableView.dequeueReusableCell(withIdentifier: SettingsCell.self, for: indexPath) else {
+				fatalError("Cannot dequeue reusable cell with identifier \(SettingsCell.reuseID)")
+			}
+			cell.configure(
+				title: row == .importLibrary ? L10n.importLibrary : L10n.deleteLibrary,
+				icon: row == .importLibrary ? .Icons.libraryArrowDownDocument : .Icons.libraryTrash,
+				isEnabled: KNetworkManager.isConnected
+			)
+			cell.chevronImageView?.isHidden = false
+			return cell
 		}
 	}
 
@@ -390,6 +404,8 @@ extension LibrarySettingsViewController {
 			return L10n.defaultSorting
 		case .embeds:
 			return User.isSignedIn ? L10n.embeds : nil
+		case .libraryData:
+			return nil
 		}
 	}
 
@@ -404,6 +420,8 @@ extension LibrarySettingsViewController {
 			return nil
 		case .embeds:
 			return User.isSignedIn ? L10n.libraryEmbedsFooter : nil
+		case .libraryData:
+			return nil
 		}
 	}
 }
@@ -430,7 +448,39 @@ extension LibrarySettingsViewController {
 		case .addEmbed:
 			guard KNetworkManager.isConnected else { return }
 			self.addEmbed()
+		case .importLibrary:
+			guard KNetworkManager.isConnected else { return }
+			self.show(LibraryImportTableViewController(), sender: nil)
+		case .deleteLibrary:
+			guard KNetworkManager.isConnected else { return }
+			self.show(LibraryDeleteTableViewController(), sender: nil)
 		}
+	}
+
+	override func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
+		guard
+			let contentSection = self.contentSection(for: section),
+			let section = Section(rawValue: contentSection),
+			self.rows(for: section).isEmpty
+		else { return super.tableView(tableView, heightForHeaderInSection: section) }
+
+		return .leastNormalMagnitude
+	}
+
+	override func tableView(_ tableView: UITableView, heightForFooterInSection section: Int) -> CGFloat {
+		guard
+			let contentSection = self.contentSection(for: section),
+			let librarySection = Section(rawValue: contentSection)
+		else { return super.tableView(tableView, heightForFooterInSection: section) }
+
+		if self.rows(for: librarySection).isEmpty {
+			return .leastNormalMagnitude
+		}
+		if self.tableView(tableView, titleForFooterInSection: section) != nil {
+			return UITableView.automaticDimension
+		}
+
+		return super.tableView(tableView, heightForFooterInSection: section)
 	}
 
 	override func tableView(_ tableView: UITableView, trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
@@ -457,7 +507,7 @@ extension LibrarySettingsViewController {
 			}
 
 			return UISwipeActionsConfiguration(actions: [removeAction])
-		case .lastSyncDate, .syncNow, .libraryKind, .status, .addEmbed:
+		case .lastSyncDate, .syncNow, .libraryKind, .status, .addEmbed, .importLibrary, .deleteLibrary:
 			return nil
 		}
 	}
@@ -466,13 +516,14 @@ extension LibrarySettingsViewController {
 // MARK: - Sections and Rows
 private extension LibrarySettingsViewController {
 	enum Section: Int, CaseIterable {
-		case sync = 0
-		case sorting = 1
-		case embeds = 2
+		case libraryData = 0
+		case sync = 1
+		case sorting = 2
+		case embeds = 3
 
 		var rows: [Row] {
 			switch self {
-			case .embeds:
+			case .embeds, .libraryData:
 				return []
 			case .sync:
 				return [.lastSyncDate, .syncNow]
@@ -491,12 +542,14 @@ private extension LibrarySettingsViewController {
 		}
 	}
 
-	enum Row {
+	enum Row: Equatable {
 		case lastSyncDate
 		case syncNow
 		case libraryKind
 		case status(LibraryStatus)
 		case libraryEmbed(Int)
 		case addEmbed
+		case importLibrary
+		case deleteLibrary
 	}
 }

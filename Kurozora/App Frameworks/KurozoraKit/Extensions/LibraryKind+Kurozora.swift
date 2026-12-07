@@ -57,15 +57,6 @@ extension LibraryKind {
 			return "games"
 		}
 	}
-
-	/// An array containing all `LibraryKind` key and value pairs.
-	static var alertControllerItems: [(String, LibraryKind)] {
-		var items = [(String, LibraryKind)]()
-		for section in LibraryKind.allCases {
-			items.append((section.stringValue, section))
-		}
-		return items
-	}
 }
 
 // MARK: - Library preferences

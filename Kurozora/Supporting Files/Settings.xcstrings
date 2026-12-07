@@ -7514,6 +7514,239 @@
         }
       }
     },
+    "Behavior" : {
+      "comment" : "The title string for the row picking how an import treats the existing library.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "السلوك"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আচরণ"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chování"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adfærd"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verhalten"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Συμπεριφορά"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comportamiento"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comportamiento"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رفتار"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toiminto"
+          }
+        },
+        "fil" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pag-uugali"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comportement"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "התנהגות"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "व्यवहार"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viselkedés"
+          }
+        },
+        "hy" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Վարքագիծ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perilaku"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comportamento"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "動作"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "동작"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kelakuan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oppførsel"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gedrag"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zachowanie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comportamento"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comportamento"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comportament"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поведение"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beteende"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "செயல்பாடு"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ప్రవర్తన"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "พฤติกรรม"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Davranış"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поведінка"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رویہ"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hành vi"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "行为"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "行為"
+          }
+        }
+      }
+    },
     "Big" : {
       "comment" : "The big font size option.",
       "localizations" : {
@@ -25471,235 +25704,235 @@
         }
       }
     },
-    "Kurozora Account, Sign in with Apple & Library Import" : {
+    "Kurozora Account, Sign in with Apple & Passkeys" : {
       "comment" : "The sub-headline string for the account settings option when signed in.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "حساب Kurozora، وتسجيل الدخول باستخدام Apple، واستيراد المكتبة"
+            "value" : "حساب Kurozora، وتسجيل الدخول باستخدام Apple، ومفاتيح المرور"
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kurozora অ্যাকাউন্ট, Sign in with Apple ও লাইব্রেরি ইমপোর্ট"
+            "value" : "Kurozora অ্যাকাউন্ট, Sign in with Apple ও পাসকি"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Účet Kurozora, přihlášení přes Apple a import knihovny"
+            "value" : "Účet Kurozora, přihlášení přes Apple a přístupové klíče"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kurozora-konto, Log ind med Apple & biblioteksimport"
+            "value" : "Kurozora-konto, Log ind med Apple & loginnøgler"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kurozora-Account, Sign in with Apple & Bibliotheksimport"
+            "value" : "Kurozora-Account, Sign in with Apple & Passkeys"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Λογαριασμός Kurozora, Sign in with Apple & εισαγωγή βιβλιοθήκης"
+            "value" : "Λογαριασμός Kurozora, Sign in with Apple & κλειδιά πρόσβασης"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cuenta de Kurozora, iniciar sesión con Apple e importar biblioteca"
+            "value" : "Cuenta de Kurozora, iniciar sesión con Apple y llaves de acceso"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cuenta de Kurozora, Iniciar sesión con Apple e importación de biblioteca"
+            "value" : "Cuenta de Kurozora, Iniciar sesión con Apple y llaves de acceso"
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "حساب Kurozora، ورود با Apple و وارد کردن کتابخانه"
+            "value" : "حساب Kurozora، ورود با Apple و کلیدهای عبور"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kurozora-tili, Kirjaudu Applella ja kirjaston tuonti"
+            "value" : "Kurozora-tili, Kirjaudu Applella ja pääsyavaimet"
           }
         },
         "fil" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kurozora Account, Sign in with Apple at Library Import"
+            "value" : "Kurozora Account, Sign in with Apple at Mga Passkey"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Compte Kurozora, Sign in with Apple et import de bibliothèque"
+            "value" : "Compte Kurozora, Sign in with Apple et clés d’identification"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "חשבון Kurozora, התחברות עם Apple וייבוא ספרייה"
+            "value" : "חשבון Kurozora, התחברות עם Apple ומפתחות גישה"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kurozora खाता, Sign in with Apple और लाइब्रेरी इम्पोर्ट"
+            "value" : "Kurozora खाता, Sign in with Apple और पासकी"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kurozora-fiók, Bejelentkezés Apple-fiókkal és könyvtárimportálás"
+            "value" : "Kurozora-fiók, Bejelentkezés Apple-fiókkal és jelkulcsok"
           }
         },
         "hy" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kurozora հաշիվ, Sign in with Apple և գրադարանի ներմուծում"
+            "value" : "Kurozora հաշիվ, Sign in with Apple և անցաբանալիներ"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Akun Kurozora, Sign in with Apple & Impor Perpustakaan"
+            "value" : "Akun Kurozora, Sign in with Apple & Kunci Sandi"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Account Kurozora, Accedi con Apple e importazione libreria"
+            "value" : "Account Kurozora, Accedi con Apple e passkey"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kurozora アカウント、Sign in with Apple、ライブラリのインポート"
+            "value" : "Kurozora アカウント、Sign in with Apple、パスキー"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kurozora 계정, Apple로 로그인 및 라이브러리 가져오기"
+            "value" : "Kurozora 계정, Apple로 로그인 및 패스키"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Akaun Kurozora, Sign in with Apple & Import Pustaka"
+            "value" : "Akaun Kurozora, Sign in with Apple & Kunci Laluan"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kurozora-konto, Logg på med Apple og bibliotekimport"
+            "value" : "Kurozora-konto, Logg på med Apple og tilgangsnøkler"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kurozora-account, Log in met Apple en bibliotheekimport"
+            "value" : "Kurozora-account, Log in met Apple en toegangssleutels"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Konto Kurozora, Sign in with Apple i import biblioteki"
+            "value" : "Konto Kurozora, Sign in with Apple i klucze"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Conta Kurozora, login com a Apple e importação de biblioteca"
+            "value" : "Conta Kurozora, login com a Apple e chaves de acesso"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Conta Kurozora, Iniciar sessão com a Apple e importação de biblioteca"
+            "value" : "Conta Kurozora, Iniciar sessão com a Apple e chaves de acesso"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cont Kurozora, conectare cu Apple și import de bibliotecă"
+            "value" : "Cont Kurozora, conectare cu Apple și chei de acces"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Аккаунт Kurozora, вход с Apple и импорт библиотеки"
+            "value" : "Аккаунт Kurozora, вход с Apple и ключи доступа"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kurozora-konto, Logga in med Apple och biblioteksimport"
+            "value" : "Kurozora-konto, Logga in med Apple och nycklar"
           }
         },
         "ta" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kurozora கணக்கு, Sign in with Apple & நூலக இறக்குமதி"
+            "value" : "Kurozora கணக்கு, Sign in with Apple & கடவுச்சாவிகள்"
           }
         },
         "te" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kurozora ఖాతా, Sign in with Apple & లైబ్రరీ ఇంపోర్ట్"
+            "value" : "Kurozora ఖాతా, Sign in with Apple & పాస్‌కీలు"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "บัญชี Kurozora, การลงชื่อเข้าด้วย Apple และการนำเข้าคลัง"
+            "value" : "บัญชี Kurozora, การลงชื่อเข้าด้วย Apple และพาสคีย์"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kurozora Hesabı, Apple ile Giriş ve Kütüphane İçe Aktarımı"
+            "value" : "Kurozora Hesabı, Apple ile Giriş ve Geçiş Anahtarları"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Обліковий запис Kurozora, вхід через Apple та імпорт бібліотеки"
+            "value" : "Обліковий запис Kurozora, вхід через Apple та ключі допуску"
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kurozora اکاؤنٹ، Sign in with Apple اور لائبریری درآمد"
+            "value" : "Kurozora اکاؤنٹ، Sign in with Apple اور پاس کیز"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tài khoản Kurozora, Đăng nhập bằng Apple & Nhập thư viện"
+            "value" : "Tài khoản Kurozora, Đăng nhập bằng Apple & Mã khóa"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kurozora 账户、通过 Apple 登录与库导入"
+            "value" : "Kurozora 账户、通过 Apple 登录与通行密钥"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kurozora 帳號、Sign in with Apple 與收藏庫匯入"
+            "value" : "Kurozora 帳號、Sign in with Apple 與通行密鑰"
           }
         }
       }
@@ -43218,6 +43451,239 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "選擇收藏庫"
+          }
+        }
+      }
+    },
+    "Service" : {
+      "comment" : "The title string for the row picking the service a library is imported from.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الخدمة"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "সার্ভিস"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Služba"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tjeneste"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dienst"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Υπηρεσία"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servicio"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servicio"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سرویس"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Palvelu"
+          }
+        },
+        "fil" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serbisyo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Service"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שירות"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सेवा"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Szolgáltatás"
+          }
+        },
+        "hy" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ծառայություն"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Layanan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servizio"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サービス"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서비스"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perkhidmatan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tjeneste"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dienst"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usługa"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serviço"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serviço"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serviciu"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сервис"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tjänst"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "சேவை"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "సర్వీస్"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "บริการ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hizmet"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сервіс"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سروس"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dịch vụ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "服务"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "服務"
           }
         }
       }

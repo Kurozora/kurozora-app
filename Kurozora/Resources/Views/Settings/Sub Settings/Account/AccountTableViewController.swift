@@ -261,8 +261,6 @@ class AccountTableViewController: SubSettingsViewController {
 		switch section {
 		case .account:
 			return [.language, .tvRating, .timezone, .ratingStyle]
-		case .library:
-			return [.importLibrary, .deleteLibrary]
 		case .security:
 			var securityRows: [Rows] = [.password]
 			if #available(iOS 16.0, macCatalyst 16.0, *) {
@@ -309,18 +307,6 @@ class AccountTableViewController: SubSettingsViewController {
 				title: L10n.ratingStyle,
 				detail: UserSettings.ratingStyle.localizedName,
 				icon: .Icons.star
-			)
-		case .importLibrary:
-			self.configureSettingsCell(
-				cell,
-				title: L10n.importLibrary,
-				icon: .Icons.Brands.myAnimeList
-			)
-		case .deleteLibrary:
-			self.configureSettingsCell(
-				cell,
-				title: L10n.deleteLibrary,
-				icon: .Icons.libraryTrash
 			)
 		case .password:
 			self.configureSettingsCell(
@@ -456,12 +442,6 @@ extension AccountTableViewController {
 		case .ratingStyle:
 			let viewController = RatingStyleTableViewController()
 			self.show(viewController, sender: nil)
-		case .importLibrary:
-			let viewController = LibraryImportTableViewController()
-			self.show(viewController, sender: nil)
-		case .deleteLibrary:
-			let viewController = LibraryDeleteTableViewController()
-			self.show(viewController, sender: nil)
 		case .password:
 			let viewController = PasswordSettingsViewController()
 			self.show(viewController, sender: nil)
@@ -548,9 +528,6 @@ extension AccountTableViewController {
 		/// The section for account settings.
 		case account
 
-		/// The section for library settings.
-		case library
-
 		/// The section for sign-in and security settings.
 		case security
 
@@ -570,10 +547,6 @@ extension AccountTableViewController {
 		case timezone
 		/// The row for the rating style settings.
 		case ratingStyle
-		/// The row for the import library settings.
-		case importLibrary
-		/// The row for the delete library settings.
-		case deleteLibrary
 		/// The row for the password settings.
 		case password
 		/// The row for the passkeys settings.

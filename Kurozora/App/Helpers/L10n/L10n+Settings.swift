@@ -480,6 +480,34 @@ extension L10n {
 			)
 		}
 	}
+	/// The title string for the row picking the service a library is imported from.
+	///
+	/// - Tag: L10n-service
+	static var service: String {
+		L10n.resolve {
+			String(
+				localized: "Service",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title string for the row picking the service a library is imported from."
+			)
+		}
+	}
+	/// The title string for the row picking how an import treats the existing library.
+	///
+	/// - Tag: L10n-behavior
+	static var behavior: String {
+		L10n.resolve {
+			String(
+				localized: "Behavior",
+				table: "Settings",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title string for the row picking how an import treats the existing library."
+			)
+		}
+	}
 	/// The title string for the 'Delete Library' settings.
 	///
 	/// - Tag: L10n-deleteLibrary
@@ -568,7 +596,7 @@ extension L10n {
 	static var accountSignedInSubheadline: String {
 		L10n.resolve {
 			String(
-				localized: "Kurozora Account, Sign in with Apple & Library Import",
+				localized: "Kurozora Account, Sign in with Apple & Passkeys",
 				table: "Settings",
 				bundle: LanguageManager.shared.bundle,
 				locale: LanguageManager.shared.locale,

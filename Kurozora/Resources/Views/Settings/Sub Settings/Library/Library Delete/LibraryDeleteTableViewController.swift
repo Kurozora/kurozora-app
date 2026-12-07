@@ -9,24 +9,31 @@
 import KurozoraKit
 import UIKit
 
-class LibraryDeleteTableViewController: ServiceTableViewController {
+class LibraryDeleteTableViewController: SubSettingsViewController {
 	// MARK: - Views
 	private var rightNavigationBarButton: UIBarButtonItem!
 
+	// MARK: - Properties
+	/// The library to delete.
+	private var selectedLibraryKind: LibraryKind? {
+		didSet {
+			self.rightNavigationBarButton.isEnabled = self.selectedLibraryKind != nil
+			self.tableView.reconfigureRows(at: [IndexPath(row: 0, section: self.headerSectionOffset)])
+		}
+	}
+
 	// MARK: - Initializers
 	init() {
-		super.init(style: .grouped)
+		super.init(style: .insetGrouped)
+		self.headerImage = .Icons.libraryTrash
+		self.headerTitle = L10n.libraryDeleteHeadline
+		self.headerDescription = L10n.libraryDeleteSubheadline
+		self.keepsTitleVisible = true
 	}
 
+	@available(*, unavailable)
 	required init?(coder: NSCoder) {
-		super.init(coder: coder)
-	}
-
-	// MARK: - Properties
-	var selectedLibraryKind: LibraryKind? {
-		didSet {
-			self.tableView.reloadData()
-		}
+		fatalError("init(coder:) has not been implemented")
 	}
 
 	// MARK: - View
@@ -34,13 +41,11 @@ class LibraryDeleteTableViewController: ServiceTableViewController {
 		super.viewDidLoad()
 
 		self.title = L10n.libraryDeleteHeadline
+		self.tableView.cellLayoutMarginsFollowReadableWidth = true
+		self.tableView.estimatedSectionHeaderHeight = 0
+		self.tableView.estimatedSectionFooterHeight = 0
 
 		self.configureNavigationItems()
-
-		// Confgure properties
-		self.previewImage = .Promotional.libraryTrash
-		self.serviceType = .libraryDelete
-
 		self.rightNavigationBarButton.isEnabled = false
 	}
 
@@ -58,9 +63,20 @@ class LibraryDeleteTableViewController: ServiceTableViewController {
 		self.navigationItem.rightBarButtonItem = rightNavigationBarButton
 	}
 
-	/// Dismiss the view. Used by the dismiss button when presented modally.
+	/// Dismisses the view.
 	@objc func dismissButtonPressed() {
 		self.dismiss(animated: true, completion: nil)
+	}
+
+	/// Returns the menu of the libraries that can be deleted.
+	///
+	/// - Returns: The menu of the libraries.
+	private func libraryKindMenu() -> UIMenu {
+		return UIMenu(options: .singleSelection, children: LibraryKind.allCases.map { libraryKind in
+			UIAction(title: libraryKind.localizedName, state: libraryKind == self.selectedLibraryKind ? .on : .off) { [weak self] _ in
+				self?.selectedLibraryKind = libraryKind
+			}
+		})
 	}
 
 	// MARK: - IBActions
@@ -101,74 +117,40 @@ class LibraryDeleteTableViewController: ServiceTableViewController {
 	}
 }
 
+// MARK: - KTableViewDataSource
+extension LibraryDeleteTableViewController {
+	override func registerCells(for tableView: UITableView) -> [UITableViewCell.Type] {
+		return super.registerCells(for: tableView) + [
+			MenuSettingsCell.self
+		]
+	}
+}
+
 // MARK: - UITableViewDataSource
 extension LibraryDeleteTableViewController {
-	override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-		switch Section(rawValue: section) {
-		case .body:
-			return Row.allCases.count
-		default:
-			return 1
-		}
+	override func numberOfSections(in tableView: UITableView) -> Int {
+		return 1 + self.headerSectionOffset
 	}
 
-	override func registerCells(for tableView: UITableView) -> [UITableViewCell.Type] {
-		return [
-			ServicePreviewTableViewCell.self,
-			ServiceHeaderTableViewCell.self,
-			ServiceFooterTableViewCell.self,
-			SelectTableViewCell.self
-		]
+	override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+		return 1
 	}
 
 	override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-		switch Section(rawValue: indexPath.section) {
-		case .body:
-			switch Row(rawValue: indexPath.row) {
-			case .library:
-				guard let selectTableViewCell = tableView.dequeueReusableCell(withIdentifier: SelectTableViewCell.self, for: indexPath) else {
-					fatalError("Cannot dequeue reusable cell with identifier \(SelectTableViewCell.reuseID)")
-				}
-				selectTableViewCell.configureCell(using: "\(self.selectedLibraryKind?.stringValue ?? L10n.selectLibrary) ▾", buttonTag: indexPath.row)
-				selectTableViewCell.delegate = self
-				return selectTableViewCell
-			default:
-				return super.tableView(tableView, cellForRowAt: indexPath)
-			}
-		default:
-			return super.tableView(tableView, cellForRowAt: indexPath)
+		if let headerCell = self.settingsHeaderCell(for: tableView, at: indexPath) {
+			return headerCell
 		}
-	}
-}
 
-// MARK: - SelectTableViewCellDelegate
-extension LibraryDeleteTableViewController: SelectTableViewCellDelegate {
-	func selectTableViewCell(_ cell: SelectTableViewCell, didPressButton selectButton: UIButton) {
-		switch Row(rawValue: selectButton.tag) {
-		case .library:
-			let actionSheetAlertController = UIAlertController.actionSheetWithItems(items: LibraryKind.alertControllerItems, currentSelection: self.selectedLibraryKind, action: { [weak self] _, value in
-				guard let self = self else { return }
-				self.selectedLibraryKind = value
-				self.rightNavigationBarButton.isEnabled = true
-			})
-
-			// Present the controller
-			if let popoverController = actionSheetAlertController.popoverPresentationController {
-				popoverController.sourceView = selectButton
-				popoverController.sourceRect = selectButton.bounds
-			}
-
-			if (self.navigationController?.visibleViewController as? UIAlertController) == nil {
-				self.present(actionSheetAlertController, animated: true, completion: nil)
-			}
-		default:
-			break
+		guard let cell = tableView.dequeueReusableCell(withIdentifier: MenuSettingsCell.self, for: indexPath) else {
+			fatalError("Cannot dequeue reusable cell with identifier \(MenuSettingsCell.reuseID)")
 		}
+		cell.configure(title: L10n.library, buttonTitle: self.selectedLibraryKind?.localizedName ?? L10n.select)
+		cell.menuActionButton.menu = self.libraryKindMenu()
+		return cell
 	}
-}
 
-extension LibraryDeleteTableViewController {
-	enum Row: Int, CaseIterable {
-		case library
+	override func tableView(_ tableView: UITableView, titleForFooterInSection section: Int) -> String? {
+		guard self.contentSection(for: section) != nil else { return nil }
+		return L10n.libraryDeleteFooter
 	}
 }

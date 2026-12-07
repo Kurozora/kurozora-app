@@ -152,6 +152,34 @@ extension L10n {
 			)
 		}
 	}
+	/// The footer string for the file section of the Library Import view.
+	///
+	/// - Tag: L10n-libraryImportFileFooter
+	static var libraryImportFileFooter: String {
+		L10n.resolve {
+			String(
+				localized: "Kurozora does not guarantee all shows and mangas will be imported to your library. Once the request has been processed, a notification which contains the status of the import request will be sent. Furthermore, the uploaded file is deleted as soon as the import request has been processed.",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The footer string for the file section of the Library Import view."
+			)
+		}
+	}
+	/// The footer string for the service and behavior section of the Library Import view.
+	///
+	/// - Tag: L10n-libraryImportBehaviorFooter
+	static var libraryImportBehaviorFooter: String {
+		L10n.resolve {
+			String(
+				localized: "Selecting \"overwrite\" will replace your Kurozora library with the imported one from the file.\nSelecting \"merge\" will add missing items to your Kurozora library. If an item exists then the tracking information in your Kurozora library will be updated with the imported one from the file.",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The footer string for the service and behavior section of the Library Import view."
+			)
+		}
+	}
 
 	// MARK: - Episodes
 	/// The string for the 'Up Next' view title.

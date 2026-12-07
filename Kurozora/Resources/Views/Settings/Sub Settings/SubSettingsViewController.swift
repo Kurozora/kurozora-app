@@ -20,6 +20,9 @@ class SubSettingsViewController: KTableViewController {
 	/// The description displayed below the title in the settings header cell.
 	var headerDescription: String?
 
+	/// Whether the navigation title always shows.
+	var keepsTitleVisible = false
+
 	/// Whether this view controller has a settings header section.
 	var hasSettingsHeader: Bool {
 		return self.headerTitle != nil
@@ -153,7 +156,7 @@ extension SubSettingsViewController {
 // MARK: - UIScrollViewDelegate
 extension SubSettingsViewController {
 	override func scrollViewDidScroll(_ scrollView: UIScrollView) {
-		guard self.hasSettingsHeader else { return }
+		guard self.hasSettingsHeader, !self.keepsTitleVisible else { return }
 
 		// Lazily compute the threshold once the header cell is visible, laid out, and in a window.
 		if self.titleLabelBottomInContent == nil,
