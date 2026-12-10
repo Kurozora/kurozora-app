@@ -35,6 +35,28 @@ class SignUpTableViewController: AccountOnboardingTableViewController {
 	var isSIWA = false
 	var onSignUp: (() -> Void)?
 
+	/// The number of child accounts in the family the new account joins.
+	var familyChildCount: Int?
+
+	/// Called with the child account after it's created.
+	var onChildAccountCreated: ((User) -> Void)?
+
+	/// Whether the form creates a child account.
+	private var createsChildAccount: Bool {
+		return self.familyChildCount != nil
+	}
+
+	/// The number of people the family can still add.
+	private var familyCapacity: String {
+		let familyChildCount = self.familyChildCount ?? 0
+		let numberFormatter = NumberFormatter()
+		numberFormatter.numberStyle = .spellOut
+		numberFormatter.locale = LanguageManager.shared.locale
+		let count = numberFormatter.string(from: NSNumber(value: FamilySettingsViewController.maximumChildren - familyChildCount)) ?? ""
+
+		return familyChildCount == 0 ? L10n.familyCapacity(count) : L10n.familyCapacityRemaining(count)
+	}
+
 	// MARK: - View
 	override func viewDidLoad() {
 		super.viewDidLoad()
@@ -64,6 +86,11 @@ class SignUpTableViewController: AccountOnboardingTableViewController {
 	}
 
 	func signUp(withUsername username: String, emailAddress: String, password: String, profileImage: UIImage?) async {
+		if self.createsChildAccount {
+			await self.createChildAccount(username: username, emailAddress: emailAddress, password: password, profileImage: profileImage)
+			return
+		}
+
 		do {
 			_ = try await KService.signUp(username: username, emailAddress: emailAddress, password: password, profileImage: profileImage).response()
 
@@ -81,6 +108,34 @@ class SignUpTableViewController: AccountOnboardingTableViewController {
 		}
 
 		// Re-enable user interaction.
+		self.disableUserInteraction(false)
+	}
+
+	/// Creates a child account in the signed-in user's family.
+	///
+	/// - Parameters:
+	///    - username: The username of the child account.
+	///    - emailAddress: The email address of the child account.
+	///    - password: The password of the child account.
+	///    - profileImage: The profile image of the child account.
+	private func createChildAccount(username: String, emailAddress: String, password: String, profileImage: UIImage?) async {
+		do {
+			let child = try await KService.createChildAccount(username: username, emailAddress: emailAddress, password: password, profileImage: profileImage).response().data.first
+
+			self.presentAlertController(title: L10n.createChildAccount, message: L10n.childAccountCreatedMessage, defaultActionButtonTitle: L10n.done) { [weak self] _ in
+				guard let self = self else { return }
+
+				if let child {
+					self.onChildAccountCreated?(child)
+				}
+				self.navigationController?.popViewController(animated: true)
+			}
+		} catch let error as APIError {
+			self.presentAlertController(title: L10n.Onboarding.signUpErrorAlertHeadline, message: error.message)
+		} catch {
+			self.presentAlertController(title: L10n.Onboarding.signUpErrorAlertHeadline, message: error.localizedDescription)
+		}
+
 		self.disableUserInteraction(false)
 	}
 
@@ -115,7 +170,7 @@ class SignUpTableViewController: AccountOnboardingTableViewController {
 
 	/// Whether joining without a password creates a passkey.
 	private var joinsWithPasskey: Bool {
-		guard self.accountOnboardingType == .signUp, #available(iOS 16.0, macCatalyst 16.0, *) else { return false }
+		guard !self.createsChildAccount, self.accountOnboardingType == .signUp, #available(iOS 16.0, macCatalyst 16.0, *) else { return false }
 		return self.textFieldArray.last??.text?.isEmpty ?? true
 	}
 
@@ -127,7 +182,9 @@ class SignUpTableViewController: AccountOnboardingTableViewController {
 		let emailAddress = self.textFieldArray[safe: 1]??.text ?? ""
 
 		self.rightNavigationBarButton.title = self.joinsWithPasskey ? L10n.joinWithPasskey : self.accountOnboardingType.navigationBarButtonTitleValue
-		self.rightNavigationBarButton.isEnabled = !username.isEmpty && !emailAddress.isEmpty
+		let password = self.textFieldArray.last??.text ?? ""
+
+		self.rightNavigationBarButton.isEnabled = !username.isEmpty && !emailAddress.isEmpty && (!self.createsChildAccount || !password.isEmpty)
 	}
 
 	// MARK: - Actions
@@ -269,14 +326,14 @@ private extension SignUpTableViewController {
 
 	func configureTitleLabel() {
 		self.titleLabel.translatesAutoresizingMaskIntoConstraints = false
-		self.titleLabel.text = L10n.Onboarding.signUpHeadline
+		self.titleLabel.text = self.createsChildAccount ? L10n.inviteFamily : L10n.Onboarding.signUpHeadline
 		self.titleLabel.font = .preferredFont(forTextStyle: .title1)
 		self.titleLabel.textAlignment = .center
 	}
 
 	func configureSubtitleLabel() {
 		self.subtitleLabel.translatesAutoresizingMaskIntoConstraints = false
-		self.subtitleLabel.text = L10n.Onboarding.signUpSubheadline
+		self.subtitleLabel.text = self.createsChildAccount ? self.familyCapacity : L10n.Onboarding.signUpSubheadline
 		self.subtitleLabel.font = .preferredFont(forTextStyle: .subheadline)
 		self.subtitleLabel.textAlignment = .center
 		self.subtitleLabel.numberOfLines = 0

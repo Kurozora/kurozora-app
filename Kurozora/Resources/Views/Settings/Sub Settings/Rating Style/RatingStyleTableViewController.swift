@@ -16,12 +16,26 @@ class RatingStyleTableViewController: SubSettingsViewController {
 	/// The rating styles, in order of increasing detail.
 	private let ratingStyles: [RatingStyle] = [.quickReaction, .standard, .detailed]
 
+	/// Saves the chosen style to an account other than the signed-in user's.
+	private var saveRatingStyle: ((RatingStyle) async throws -> Void)?
+
 	// MARK: - Initializers
 	init() {
 		super.init(style: .insetGrouped)
 		self.headerImage = .Icons.star
 		self.headerTitle = L10n.ratingStyle
 		self.headerDescription = L10n.ratingStyleHeaderDescription
+	}
+
+	/// Creates the rating style settings of another account.
+	///
+	/// - Parameters:
+	///    - ratingStyle: The account's rating style.
+	///    - saveRatingStyle: Saves the chosen style to the account.
+	convenience init(ratingStyle: RatingStyle, saveRatingStyle: @escaping (RatingStyle) async throws -> Void) {
+		self.init()
+		self.selectedRatingStyle = ratingStyle
+		self.saveRatingStyle = saveRatingStyle
 	}
 
 	@available(*, unavailable)
@@ -50,9 +64,13 @@ class RatingStyleTableViewController: SubSettingsViewController {
 			guard let self = self else { return }
 
 			do {
-				_ = try await KService.updateSettings()
-					.ratingStyle(ratingStyle)
-					.response()
+				if let saveRatingStyle = self.saveRatingStyle {
+					try await saveRatingStyle(ratingStyle)
+				} else {
+					_ = try await KService.updateSettings()
+						.ratingStyle(ratingStyle)
+						.response()
+				}
 			} catch {
 				print(error.localizedDescription)
 
@@ -66,6 +84,8 @@ class RatingStyleTableViewController: SubSettingsViewController {
 
 	/// Writes the given rating style to the settings store and announces the change.
 	private func store(_ ratingStyle: RatingStyle) {
+		guard self.saveRatingStyle == nil else { return }
+
 		UserSettings.set(ratingStyle.rawValue, forKey: .ratingStyle)
 		NotificationCenter.default.post(name: .KSRatingStyleDidChange, object: nil)
 	}

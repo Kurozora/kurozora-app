@@ -3475,4 +3475,274 @@ extension L10n {
 			)
 		}
 	}
+
+	// MARK: - Family
+	/// The title of the family settings.
+	///
+	/// - Tag: L10n-family
+	static var family: String {
+		L10n.resolve {
+			String(
+				localized: "Family",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title of the family settings."
+			)
+		}
+	}
+	/// The description of the family settings.
+	///
+	/// - Tag: L10n-familyHeaderDescription
+	static var familyHeaderDescription: String {
+		L10n.resolve {
+			String(
+				localized: "Child accounts can be created by a parent or legal guardian for children 12 and younger.",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The description of the family settings."
+			)
+		}
+	}
+	/// The footer of the actions that add a child to the family.
+	///
+	/// - Tag: L10n-familyFooter
+	static var familyFooter: String {
+		L10n.resolve {
+			String(
+				localized: "Instead of sharing an account with your child, which can give them unwanted access to your personal data, invite them to join your family or create a Kurozora Account for them. Then you can easily set age-based parental controls, and they can use Family Sharing, and other Kurozora services.",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The footer of the actions that add a child to the family."
+			)
+		}
+	}
+	/// The title of the section that invites a child by email.
+	///
+	/// - Tag: L10n-inviteChild
+	static var inviteChild: String {
+		L10n.resolve {
+			String(
+				localized: "Invite Child",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title of the section that invites a child by email."
+			)
+		}
+	}
+	/// The title of the action that sends a family invitation.
+	///
+	/// - Tag: L10n-sendInvitation
+	static var sendInvitation: String {
+		L10n.resolve {
+			String(
+				localized: "Send Invitation",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title of the action that sends a family invitation."
+			)
+		}
+	}
+	/// The title shown after a family invitation is sent.
+	///
+	/// - Tag: L10n-invitationSent
+	static var invitationSent: String {
+		L10n.resolve {
+			String(
+				localized: "Invitation Sent",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title shown after a family invitation is sent."
+			)
+		}
+	}
+	/// The message shown after a family invitation is sent.
+	///
+	/// - Tag: L10n-invitationSentMessage
+	static var invitationSentMessage: String {
+		L10n.resolve {
+			String(
+				localized: "An invitation has been sent to the provided email address if an account exists.",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The message shown after a family invitation is sent."
+			)
+		}
+	}
+	/// The title of the action that creates a child account.
+	///
+	/// - Tag: L10n-createChildAccount
+	static var createChildAccount: String {
+		L10n.resolve {
+			String(
+				localized: "Create Child Account",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title of the action that creates a child account."
+			)
+		}
+	}
+	/// The message shown after a child account is created.
+	///
+	/// - Tag: L10n-childAccountCreatedMessage
+	static var childAccountCreatedMessage: String {
+		L10n.resolve {
+			String(
+				localized: "Account created successfully! Please check your child’s email for confirmation.",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The message shown after a child account is created."
+			)
+		}
+	}
+	/// The headline of the form that creates a child account.
+	///
+	/// - Tag: L10n-inviteFamily
+	static var inviteFamily: String {
+		L10n.resolve {
+			String(
+				localized: "Invite Family",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The headline of the form that creates a child account."
+			)
+		}
+	}
+	/// The number of people a family without children can add.
+	///
+	/// - Tag: L10n-familyCapacity
+	static func familyCapacity(_ count: String) -> String {
+		return String(
+			localized: "You can add up to \(count) people to your family.",
+			table: "Account",
+			bundle: LanguageManager.shared.bundle,
+			locale: LanguageManager.shared.locale,
+			comment: "The number of people a family without children can add, spelled out."
+		)
+	}
+	/// The number of people a family can still add.
+	///
+	/// - Tag: L10n-familyCapacityRemaining
+	static func familyCapacityRemaining(_ count: String) -> String {
+		return String(
+			localized: "You can add up to \(count) more people to your family.",
+			table: "Account",
+			bundle: LanguageManager.shared.bundle,
+			locale: LanguageManager.shared.locale,
+			comment: "The number of people a family can still add, spelled out."
+		)
+	}
+	/// The status of a child account whose email isn't verified.
+	///
+	/// - Tag: L10n-pendingVerification
+	static var pendingVerification: String {
+		L10n.resolve {
+			String(
+				localized: "Pending verification",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The status of a child account whose email isn't verified."
+			)
+		}
+	}
+	/// The parent who sets a child's TV rating.
+	///
+	/// - Tag: L10n-tvRatingSetBy
+	static func tvRatingSetBy(_ name: String) -> String {
+		return String(
+			localized: "Your TV rating is set by \(name).",
+			table: "Account",
+			bundle: LanguageManager.shared.bundle,
+			locale: LanguageManager.shared.locale,
+			comment: "The parent who sets a child's TV rating."
+		)
+	}
+	/// The title of the action that disconnects a child account.
+	///
+	/// - Tag: L10n-disconnectChildAccount
+	static var disconnectChildAccount: String {
+		L10n.resolve {
+			String(
+				localized: "Disconnect Child Account",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title of the action that disconnects a child account."
+			)
+		}
+	}
+	/// The footer of the action that disconnects a child account.
+	///
+	/// - Tag: L10n-disconnectChildAccountFooter
+	static var disconnectChildAccountFooter: String {
+		L10n.resolve {
+			String(
+				localized: "Once your child’s account is disconnected, you can no longer control it. To delete your child’s account instead, sign in to their account and use the account deletion form in the settings.",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The footer of the action that disconnects a child account."
+			)
+		}
+	}
+	/// The title of the alert action that disconnects a child account.
+	///
+	/// - Tag: L10n-disconnect
+	static var disconnect: String {
+		L10n.resolve {
+			String(
+				localized: "Disconnect",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title of the alert action that disconnects a child account."
+			)
+		}
+	}
+	/// The password confirmation for disconnecting a child account.
+	///
+	/// - Tag: L10n-disconnectChildAccountConfirmation
+	static func disconnectChildAccountConfirmation(_ name: String) -> String {
+		return String(
+			localized: "Are you sure you want to disconnect \(name)’s account? Enter your password to confirm.",
+			table: "Account",
+			bundle: LanguageManager.shared.bundle,
+			locale: LanguageManager.shared.locale,
+			comment: "The password confirmation for disconnecting a child account."
+		)
+	}
+	/// The Sign in with Apple confirmation for disconnecting a child account.
+	///
+	/// - Tag: L10n-disconnectChildAccountAppleConfirmation
+	static func disconnectChildAccountAppleConfirmation(_ name: String) -> String {
+		return String(
+			localized: "Are you sure you want to disconnect \(name)’s account? Sign in with Apple to confirm.",
+			table: "Account",
+			bundle: LanguageManager.shared.bundle,
+			locale: LanguageManager.shared.locale,
+			comment: "The Sign in with Apple confirmation for disconnecting a child account."
+		)
+	}
+	/// The passkey confirmation for disconnecting a child account.
+	///
+	/// - Tag: L10n-disconnectChildAccountPasskeyConfirmation
+	static func disconnectChildAccountPasskeyConfirmation(_ name: String) -> String {
+		return String(
+			localized: "Are you sure you want to disconnect \(name)’s account? Use your passkey to confirm.",
+			table: "Account",
+			bundle: LanguageManager.shared.bundle,
+			locale: LanguageManager.shared.locale,
+			comment: "The passkey confirmation for disconnecting a child account."
+		)
+	}
 }

@@ -56,6 +56,17 @@ class AccountTableViewController: SubSettingsViewController {
 	/// Whether the passkeys settings are about to open.
 	private var isOpeningPasskeys = false
 
+	/// The task that loads the child accounts shown in the family settings.
+	private var familyTask: Task<[User], Error>?
+
+	/// Whether the family settings are about to open.
+	private var isOpeningFamily = false
+
+	/// The parent who manages the user's account.
+	private var familyParent: User? {
+		return User.current?.relationships?.parent?.data.first
+	}
+
 	// MARK: - View
 	override func viewWillReload() {
 		super.viewWillReload()
@@ -70,8 +81,8 @@ class AccountTableViewController: SubSettingsViewController {
 
 		self.configureTableHeaderView()
 
-		self.languages = self.loadOptions(from: "App Languages")
-		self.tvRatings = self.loadOptions(from: "App TV Ratings")
+		self.languages = Self.loadOptions(from: "App Languages")
+		self.tvRatings = Self.loadOptions(from: "App TV Ratings")
 		// If the user doesn't have `R18+` already enabled, then hide it along with the `All` option,
 		// just to make sure underaged users, who are more likely to be using the app than the website,
 		// don't have access to those options. Adults will figure out how to change it on the website...
@@ -81,7 +92,7 @@ class AccountTableViewController: SubSettingsViewController {
 			self.tvRatings.removeValue(forKey: "-1") // All
 			self.tvRatings.removeValue(forKey: "5") // R18+
 		}
-		self.timezones = self.loadOptions(from: "App Timezones")
+		self.timezones = Self.loadOptions(from: "App Timezones")
 
 		self.configureUserDetails()
 
@@ -99,6 +110,7 @@ class AccountTableViewController: SubSettingsViewController {
 
 		self.configureUserDetails()
 		self.loadPasskeys()
+		self.loadFamily()
 	}
 
 	// MARK: - Functions
@@ -132,6 +144,38 @@ class AccountTableViewController: SubSettingsViewController {
 			self.presentAlertController(title: L10n.error, message: error.localizedDescription)
 		}
 	}
+
+	/// Starts loading the child accounts shown in the family settings.
+	private func loadFamily() {
+		guard User.current != nil, self.familyParent == nil else { return }
+
+		self.familyTask = Task {
+			try await KService.family().response().data
+		}
+	}
+
+	/// Opens the family settings once the child accounts have loaded.
+	private func openFamily() async {
+		guard !self.isOpeningFamily else { return }
+		self.isOpeningFamily = true
+		defer { self.isOpeningFamily = false }
+
+		if self.familyTask == nil {
+			self.loadFamily()
+		}
+
+		do {
+			let children = try await self.familyTask?.value ?? []
+			self.show(FamilySettingsViewController(children: children), sender: nil)
+		} catch let error as APIError {
+			self.familyTask = nil
+			self.presentAlertController(title: L10n.error, message: error.message)
+		} catch {
+			self.familyTask = nil
+			self.presentAlertController(title: L10n.error, message: error.localizedDescription)
+		}
+	}
+
 	/// Configures the view with the user's details.
 	func configureUserDetails() {
 		guard let user = User.current else { return }
@@ -158,7 +202,12 @@ class AccountTableViewController: SubSettingsViewController {
 		}
 	}
 
-	func loadOptions(from file: String) -> [String: String] {
+	/// Returns the options listed in the given property list.
+	///
+	/// - Parameter file: The name of the property list.
+	///
+	/// - Returns: The options' names by value.
+	static func loadOptions(from file: String) -> [String: String] {
 		if let path = Bundle.main.path(forResource: file, ofType: "plist"),
 		   let plist = FileManager.default.contents(atPath: path) {
 			return (try? PropertyListSerialization.propertyList(from: plist, format: nil) as? [String: String]) ?? [:]
@@ -259,6 +308,8 @@ class AccountTableViewController: SubSettingsViewController {
 
 	private func rows(for section: Section) -> [Rows] {
 		switch section {
+		case .family:
+			return self.familyParent == nil ? [.family] : []
 		case .account:
 			return [.language, .tvRating, .timezone, .ratingStyle]
 		case .security:
@@ -280,6 +331,12 @@ class AccountTableViewController: SubSettingsViewController {
 
 	private func configureSettingsCell(_ cell: SettingsCell, for row: Rows) {
 		switch row {
+		case .family:
+			self.configureSettingsCell(
+				cell,
+				title: L10n.family,
+				icon: .Icons.person3Fill
+			)
 		case .language:
 			self.configureSettingsCell(
 				cell,
@@ -292,7 +349,8 @@ class AccountTableViewController: SubSettingsViewController {
 				cell,
 				title: L10n.tvRating,
 				detail: self.selectedTVRating.value.replacingOccurrences(of: " - .*", with: "", options: .regularExpression),
-				icon: .Icons.tvPg
+				icon: .Icons.tvPg,
+				isEnabled: self.familyParent == nil
 			)
 		case .timezone:
 			self.configureSettingsCell(
@@ -344,12 +402,12 @@ class AccountTableViewController: SubSettingsViewController {
 		}
 	}
 
-	private func configureSettingsCell(_ cell: SettingsCell, title: String, subtitle: String? = nil, detail: String? = nil, icon: UIImage?) {
+	private func configureSettingsCell(_ cell: SettingsCell, title: String, subtitle: String? = nil, detail: String? = nil, icon: UIImage?, isEnabled: Bool = true) {
 		let hasDetail = !(detail?.isEmpty ?? true)
 
-		cell.configure(title: title, subtitle: subtitle, detail: detail, icon: icon, isEnabled: self.isConnected)
+		cell.configure(title: title, subtitle: subtitle, detail: detail, icon: icon, isEnabled: self.isConnected && isEnabled)
 		cell.detailLabel?.isHidden = !hasDetail
-		cell.chevronImageView?.isHidden = false
+		cell.chevronImageView?.isHidden = !isEnabled
 	}
 
 	@objc private func handleReachabilityDidChange() {
@@ -394,9 +452,16 @@ extension AccountTableViewController {
 	}
 
 	override func tableView(_ tableView: UITableView, titleForFooterInSection section: Int) -> String? {
-		guard Section(rawValue: section) == .danger, !self.isConnected else { return nil }
-
-		return L10n.accountActionsOfflineFooter(UIDevice.productName)
+		switch Section(rawValue: section) {
+		case .account:
+			guard let parent = self.familyParent else { return nil }
+			return L10n.tvRatingSetBy(parent.attributes.username)
+		case .danger:
+			guard !self.isConnected else { return nil }
+			return L10n.accountActionsOfflineFooter(UIDevice.productName)
+		default:
+			return nil
+		}
 	}
 
 	override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
@@ -406,6 +471,11 @@ extension AccountTableViewController {
 		let row = self.rows(for: section)[indexPath.row]
 
 		switch row {
+		case .family:
+			Task { [weak self] in
+				guard let self = self else { return }
+				await self.openFamily()
+			}
 		case .language:
 			self.selectedAccountSetting = .language
 
@@ -418,6 +488,7 @@ extension AccountTableViewController {
 			viewController.delegate = self
 			self.show(viewController, sender: nil)
 		case .tvRating:
+			guard self.familyParent == nil else { return }
 			self.selectedAccountSetting = .tvRating
 
 			let viewController = SettingsPickerTableViewController(
@@ -525,6 +596,9 @@ extension AccountTableViewController {
 extension AccountTableViewController {
 	/// List of account table section layout kind.
 	enum Section: Int, CaseIterable {
+		/// The section for the family settings.
+		case family
+
 		/// The section for account settings.
 		case account
 
@@ -539,6 +613,8 @@ extension AccountTableViewController {
 	}
 
 	enum Rows: Int, CaseIterable {
+		/// The row for the family settings.
+		case family
 		/// The row for the language settings.
 		case language
 		/// The row for the tv rating settings.

@@ -11131,6 +11131,9 @@
         }
       }
     },
+    "Account created successfully! Please check your child’s email for confirmation." : {
+      "comment" : "The message shown after a child account is created."
+    },
     "account.actionsOfflineFooter" : {
       "comment" : "The footer shown below the account actions while the device is offline.",
       "extractionState" : "extracted_with_value",
@@ -13235,6 +13238,9 @@
         }
       }
     },
+    "An invitation has been sent to the provided email address if an account exists." : {
+      "comment" : "The message shown after a family invitation is sent."
+    },
     "Are you sure you want to delete your account? Once your account is deleted, all of its resources and data will be permanently deleted. Please enter your password to confirm you would like to permanently delete your account." : {
       "comment" : "The confirmation message shown before permanently deleting an account.",
       "localizations" : {
@@ -13933,6 +13939,15 @@
           }
         }
       }
+    },
+    "Are you sure you want to disconnect %@’s account? Enter your password to confirm." : {
+      "comment" : "The password confirmation for disconnecting a child account."
+    },
+    "Are you sure you want to disconnect %@’s account? Sign in with Apple to confirm." : {
+      "comment" : "The Sign in with Apple confirmation for disconnecting a child account."
+    },
+    "Are you sure you want to disconnect %@’s account? Use your passkey to confirm." : {
+      "comment" : "The passkey confirmation for disconnecting a child account."
     },
     "Authentication could not continue because the user has been locked out of biometric authentication, due to failing authentication too many times." : {
       "comment" : "The error shown when the user is locked out of biometric authentication.",
@@ -18385,6 +18400,9 @@
         }
       }
     },
+    "Child accounts can be created by a parent or legal guardian for children 12 and younger." : {
+      "comment" : "The description of the family settings."
+    },
     "Choose from a range of themes to create a look that reflects your personality and style." : {
       "comment" : "The 'dynamic themes' product feature description.",
       "localizations" : {
@@ -19550,6 +19568,9 @@
         }
       }
     },
+    "Create Child Account" : {
+      "comment" : "The title of the action that creates a child account."
+    },
     "Current Session" : {
       "comment" : "The string for the 'current session' section.",
       "localizations" : {
@@ -20015,6 +20036,12 @@
           }
         }
       }
+    },
+    "Disconnect" : {
+      "comment" : "The title of the alert action that disconnects a child account."
+    },
+    "Disconnect Child Account" : {
+      "comment" : "The title of the action that disconnects a child account."
     },
     "Display Name" : {
       "comment" : "The section label above the display name field on the edit profile screen.",
@@ -23045,6 +23072,9 @@
         }
       }
     },
+    "Family" : {
+      "comment" : "The title of the family settings."
+    },
     "Found a Kurozora code in the wild? This is the place to redeem it!" : {
       "comment" : "The subheadline string for the Redeem view.",
       "localizations" : {
@@ -24676,6 +24706,9 @@
         }
       }
     },
+    "Instead of sharing an account with your child, which can give them unwanted access to your personal data, invite them to join your family or create a Kurozora Account for them. Then you can easily set age-based parental controls, and they can use Family Sharing, and other Kurozora services." : {
+      "comment" : "The footer of the actions that add a child to the family."
+    },
     "Integrate with Calendar" : {
       "comment" : "The 'integrate with calendar' product feature title.",
       "localizations" : {
@@ -25141,6 +25174,15 @@
           }
         }
       }
+    },
+    "Invitation Sent" : {
+      "comment" : "The title shown after a family invitation is sent."
+    },
+    "Invite Child" : {
+      "comment" : "The title of the section that invites a child by email."
+    },
+    "Invite Family" : {
+      "comment" : "The headline of the form that creates a child account."
     },
     "Join with Passkey" : {
       "comment" : "The title of the button that joins with a passkey.",
@@ -38032,6 +38074,9 @@
         }
       }
     },
+    "Once your child’s account is disconnected, you can no longer control it. To delete your child’s account instead, sign in to their account and use the account deletion form in the settings." : {
+      "comment" : "The footer of the action that disconnects a child account."
+    },
     "Once your library is deleted, all of its resources and data will be permanently deleted. This includes ratings, favorites, reminders, and watched episodes. Sign in with Apple to confirm." : {
       "comment" : "The confirmation message shown before deleting a library of an account that confirms with Apple.",
       "localizations" : {
@@ -41060,6 +41105,9 @@
           }
         }
       }
+    },
+    "Pending verification" : {
+      "comment" : "The status of a child account whose email isn't verified."
     },
     "period" : {
       "comment" : "The fallback word for an unknown subscription period unit.",
@@ -47407,6 +47455,9 @@
           }
         }
       }
+    },
+    "Send Invitation" : {
+      "comment" : "The title of the action that sends a family invitation."
     },
     "Set Up in Passwords" : {
       "comment" : "The title of the action that adds the setup key to the Passwords app.",
@@ -59997,6 +60048,12 @@
         }
       }
     },
+    "You can add up to %@ more people to your family." : {
+      "comment" : "The number of people a family can still add, spelled out."
+    },
+    "You can add up to %@ people to your family." : {
+      "comment" : "The number of people a family without children can add, spelled out."
+    },
     "You haven’t added any passkeys yet." : {
       "comment" : "The text shown when the user has no passkeys.",
       "localizations" : {
@@ -62093,6 +62150,9 @@
           }
         }
       }
+    },
+    "Your TV rating is set by %@." : {
+      "comment" : "The parent who sets a child's TV rating."
     },
     "Zoop, badoop, fruitloop!" : {
       "comment" : "The headline string for the redeem success pop-up.",
