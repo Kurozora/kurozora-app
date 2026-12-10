@@ -11,8 +11,6 @@ import UIKit
 
 /// TextFieldTag is used to identify the text fields in the EditProfileViewController.
 enum TextFieldTag: Int {
-	/// Indicates the username text field.
-	case username
 	/// Indicates the nickname text field.
 	case nickname
 }
@@ -48,9 +46,6 @@ class EditProfileViewController: KViewController {
 
 	private var formStackView: UIStackView!
 
-	private var usernameInputView: TitledTextField!
-	private var usernameTextField: KTextField { self.usernameInputView.textField }
-
 	private var displayNameInputView: TitledTextField!
 	private var displayNameTextField: KTextField { self.displayNameInputView.textField }
 
@@ -62,14 +57,6 @@ class EditProfileViewController: KViewController {
 
 	var imageEditKind: ImageEditKind = .none
 	var placeholderText = L10n.describeYourself
-
-	var originalUsernameText: String? {
-		didSet {
-			self.editedUsernameText = self.originalUsernameText
-		}
-	}
-
-	var editedUsernameText: String?
 
 	var originalNicknameText: String? {
 		didSet {
@@ -94,8 +81,7 @@ class EditProfileViewController: KViewController {
 	var bannerImageEdit: ProfileUpdateImageRequest?
 
 	var hasChanges: Bool {
-		return self.originalUsernameText != self.editedUsernameText
-			|| self.originalNicknameText != self.editedNicknameText
+		return self.originalNicknameText != self.editedNicknameText
 			|| self.originalBioText != self.editedBioText
 			|| self.profileImageEdit != nil
 			|| self.bannerImageEdit != nil
@@ -131,14 +117,6 @@ class EditProfileViewController: KViewController {
 		self.usernameLabel.text = user.attributes.username
 		self.usernameLabel.isHidden = false
 
-		let canEditUsername = user.attributes.canChangeUsername ?? (user.attributes.isPro || user.attributes.isSubscribed)
-		self.usernameTextField.text = user.attributes.slug
-		self.usernameTextField.placeholder = user.attributes.slug
-		self.usernameTextField.isEnabled = canEditUsername
-		self.usernameTextField.clearButtonMode = canEditUsername ? .always : .never
-		self.usernameTextField.alpha = canEditUsername ? 1.0 : 0.5
-		self.usernameTextField.delegate = self
-
 		self.displayNameTextField.text = user.attributes.username
 		self.displayNameTextField.placeholder = user.attributes.username
 		self.displayNameTextField.delegate = self
@@ -159,7 +137,6 @@ class EditProfileViewController: KViewController {
 		self.profileBadgeStackView.configure(for: user)
 
 		// Set the original values
-		self.originalUsernameText = self.usernameTextField.text
 		self.originalNicknameText = self.displayNameTextField.text
 		self.originalBioText = self.bioTextView.text
 	}
@@ -222,7 +199,6 @@ class EditProfileViewController: KViewController {
 	/// Sends an empty instance of the object to delete it.
 	/// Otherwise sends the data that should be updated.
 	func updateProfileDetails() {
-		let username = self.originalUsernameText == self.editedUsernameText ? nil : self.editedUsernameText
 		let nickname = self.originalNicknameText == self.editedNicknameText ? nil : self.editedNicknameText
 		let biography = self.originalBioText == self.editedBioText ? nil : self.editedBioText
 
@@ -232,7 +208,7 @@ class EditProfileViewController: KViewController {
 		Task {
 			do {
 				let profileUpdateRequest = ProfileUpdateRequest(
-					username: username,
+					username: nil,
 					nickname: nickname,
 					biography: biography,
 					profileImageRequest: profileImageRequest,
@@ -246,31 +222,10 @@ class EditProfileViewController: KViewController {
 				let userUpdateResponse = try await KService.updateProfile(profileUpdateRequest).response()
 				User.current?.attributes.update(using: userUpdateResponse.data)
 
-				// Sync keychain with updated profile metadata.
-				let oldSlug = self.originalUsernameText?.isEmpty == false ? self.originalUsernameText! : UserSettings.selectedAccount
-
-				if let username, !username.isEmpty, username != oldSlug {
-					// Slug changed — migrate keychain entry.
-					if let oldAccount = AccountManager.shared.account(forSlug: oldSlug) {
-						let newAccount = StoredAccount(
-							slug: username,
-							username: User.current?.attributes.username,
-							profileImageURL: User.current?.attributes.profile?.url,
-							authenticationToken: oldAccount.authenticationToken
-						)
-						AccountManager.shared.save(newAccount)
-						AccountManager.shared.remove(slug: oldSlug)
-						UserProfileCache.remove(forSlug: oldSlug)
-						UserSettings.set(username, forKey: .selectedAccount)
-						WatchSessionManager.shared.sendAuthState(slug: username, token: oldAccount.authenticationToken)
-					}
-				} else {
-					// Slug unchanged — update metadata in place.
-					if var account = AccountManager.shared.account(forSlug: oldSlug) {
-						account.username = User.current?.attributes.username
-						account.profileImageURL = User.current?.attributes.profile?.url
-						AccountManager.shared.save(account)
-					}
+				if var account = AccountManager.shared.account(forSlug: userUpdateResponse.data.username) {
+					account.username = User.current?.attributes.username
+					account.profileImageURL = User.current?.attributes.profile?.url
+					AccountManager.shared.save(account)
 				}
 
 				NotificationCenter.default.post(
@@ -502,12 +457,6 @@ private extension EditProfileViewController {
 		self.formStackView.spacing = UIStackView.spacingUseSystem
 		self.contentView.addSubview(self.formStackView)
 
-		self.usernameInputView = TitledTextField(title: L10n.editProfileUsernameLabel, placeholder: nil)
-		self.usernameInputView.translatesAutoresizingMaskIntoConstraints = false
-		self.usernameTextField.textContentType = .username
-		self.usernameTextField.tag = TextFieldTag.username.rawValue
-		self.formStackView.addArrangedSubview(self.usernameInputView)
-
 		self.displayNameInputView = TitledTextField(title: L10n.editProfileDisplayNameLabel, placeholder: nil)
 		self.displayNameInputView.translatesAutoresizingMaskIntoConstraints = false
 		self.displayNameTextField.clearButtonMode = .always
@@ -655,8 +604,6 @@ extension EditProfileViewController: UITextFieldDelegate {
 		guard let textFieldTag = TextFieldTag(rawValue: textField.tag) else { return }
 
 		switch textFieldTag {
-		case .username:
-			self.editedUsernameText = textField.text
 		case .nickname:
 			self.editedNicknameText = textField.text
 		}

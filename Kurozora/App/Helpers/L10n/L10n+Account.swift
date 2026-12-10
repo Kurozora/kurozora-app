@@ -3817,4 +3817,76 @@ extension L10n {
 			)
 		}
 	}
+
+	// MARK: - Personal Information
+	/// The title of the settings that change the username and email address.
+	///
+	/// - Tag: L10n-personalInformation
+	static var personalInformation: String {
+		L10n.resolve {
+			String(
+				localized: "Personal Information",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title of the settings that change the username and email address."
+			)
+		}
+	}
+	/// The description of the settings that change the username and email address.
+	///
+	/// - Tag: L10n-personalInformationHeaderDescription
+	static var personalInformationHeaderDescription: String {
+		L10n.resolve {
+			String(
+				localized: "Update your account’s information, such as username and email address.",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The description of the settings that change the username and email address."
+			)
+		}
+	}
+	/// The title of the email address section.
+	///
+	/// - Tag: L10n-email
+	static var email: String {
+		L10n.resolve {
+			String(
+				localized: "Email",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title of the email address section."
+			)
+		}
+	}
+	/// The title shown after an email address change is requested.
+	///
+	/// - Tag: L10n-checkYourEmail
+	static var checkYourEmail: String {
+		L10n.resolve {
+			String(
+				localized: "Check Your Email",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title shown after an email address change is requested."
+			)
+		}
+	}
+	/// The explanation of a pending email address change.
+	///
+	/// - Parameter email: The email address the user is changing to.
+	///
+	/// - Returns: The explanation of a pending email address change.
+	static func emailChangePending(_ email: String) -> String {
+		return String(
+			localized: "To change your email address to \(email), open the links sent to both your current and new email addresses.",
+			table: "Account",
+			bundle: LanguageManager.shared.bundle,
+			locale: LanguageManager.shared.locale,
+			comment: "The explanation of a pending email address change."
+		)
+	}
 }

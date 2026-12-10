@@ -308,6 +308,8 @@ class AccountTableViewController: SubSettingsViewController {
 
 	private func rows(for section: Section) -> [Rows] {
 		switch section {
+		case .personalInformation:
+			return [.personalInformation]
 		case .family:
 			return self.familyParent == nil ? [.family] : []
 		case .account:
@@ -331,6 +333,12 @@ class AccountTableViewController: SubSettingsViewController {
 
 	private func configureSettingsCell(_ cell: SettingsCell, for row: Rows) {
 		switch row {
+		case .personalInformation:
+			self.configureSettingsCell(
+				cell,
+				title: L10n.personalInformation,
+				icon: .Icons.personTextRectangleFill
+			)
 		case .family:
 			self.configureSettingsCell(
 				cell,
@@ -471,6 +479,8 @@ extension AccountTableViewController {
 		let row = self.rows(for: section)[indexPath.row]
 
 		switch row {
+		case .personalInformation:
+			self.show(PersonalInformationSettingsViewController(), sender: nil)
 		case .family:
 			Task { [weak self] in
 				guard let self = self else { return }
@@ -596,6 +606,9 @@ extension AccountTableViewController {
 extension AccountTableViewController {
 	/// List of account table section layout kind.
 	enum Section: Int, CaseIterable {
+		/// The section for the personal information settings.
+		case personalInformation
+
 		/// The section for the family settings.
 		case family
 
@@ -613,6 +626,8 @@ extension AccountTableViewController {
 	}
 
 	enum Rows: Int, CaseIterable {
+		/// The row for the personal information settings.
+		case personalInformation
 		/// The row for the family settings.
 		case family
 		/// The row for the language settings.

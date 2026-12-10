@@ -18403,6 +18403,9 @@
         }
       }
     },
+    "Check Your Email" : {
+      "comment" : "The title shown after an email address change is requested."
+    },
     "Child accounts can be created by a parent or legal guardian for children 12 and younger." : {
       "comment" : "The description of the family settings."
     },
@@ -20980,6 +20983,9 @@
           }
         }
       }
+    },
+    "Email" : {
+      "comment" : "The title of the email address section."
     },
     "Email Sent" : {
       "comment" : "The title shown after a new email verification link is sent."
@@ -41351,6 +41357,9 @@
         }
       }
     },
+    "Personal Information" : {
+      "comment" : "The title of the settings that change the username and email address."
+    },
     "Photo Access Denied" : {
       "comment" : "The empty-state title shown when photo access has been denied.",
       "localizations" : {
@@ -54461,6 +54470,9 @@
         }
       }
     },
+    "To change your email address to %@, open the links sent to both your current and new email addresses." : {
+      "comment" : "The explanation of a pending email address change."
+    },
     "Turn Off Two-Factor Authentication" : {
       "comment" : "The title of the action that turns off two-factor authentication.",
       "localizations" : {
@@ -56790,6 +56802,9 @@
           }
         }
       }
+    },
+    "Update your account’s information, such as username and email address." : {
+      "comment" : "The description of the settings that change the username and email address."
     },
     "Upgrade your profile with a gif image that captures your unique style." : {
       "comment" : "The 'get animated' product feature description.",
