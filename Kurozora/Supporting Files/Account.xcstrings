@@ -40655,8 +40655,15 @@
         }
       }
     },
+    "Payment will be charged to your Apple Account at the confirmation of purchase. Subscription automatically renews unless it is canceled at least 24 hours before the end of the current period. Your account will be charged for renewal within 24 hours prior to the end of the current period. You can manage and cancel your subscriptions by going to your account settings on the App Store after purchase." : {
+      "comment" : "The footer string for the Subscription view."
+    },
+    "Payment will be charged to your Apple Account at the confirmation of purchase. Unlike Kurozora+ subscription, tips are a one time purchase. Your account will be charged only once every time you tip." : {
+      "comment" : "The footer string for the Tip Jar view."
+    },
     "Payment will be charged to your Apple ID account at the confirmation of purchase. Subscription automatically renews unless it is canceled at least 24 hours before the end of the current period. Your account will be charged for renewal within 24 hours prior to the end of the current period. You can manage and cancel your subscriptions by going to your account settings on the App Store after purchase." : {
       "comment" : "The footer string for the Subscription view.",
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -40890,6 +40897,7 @@
     },
     "Payment will be charged to your Apple ID account at the confirmation of purchase. Unlike Kurozora+ subscription, tips are a one time purchase. Your account will be charged only once every time you tip." : {
       "comment" : "The footer string for the Tip Jar view.",
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -48412,8 +48420,12 @@
         }
       }
     },
+    "Sign in with Apple is the fast, easy way for you to sign in to Kurozora using the Apple Account you already have." : {
+      "comment" : "The subheadline string for the Sign in with Apple view."
+    },
     "Sign in with Apple is the fast, easy way for you to sign in to Kurozora using the Apple ID you already have." : {
       "comment" : "The subheadline string for the Sign in with Apple view.",
+      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {

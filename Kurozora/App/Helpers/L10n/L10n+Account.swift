@@ -856,7 +856,7 @@ extension L10n {
 	static var signInWithAppleSubheadline: String {
 		L10n.resolve {
 			String(
-				localized: "Sign in with Apple is the fast, easy way for you to sign in to Kurozora using the Apple ID you already have.",
+				localized: "Sign in with Apple is the fast, easy way for you to sign in to Kurozora using the Apple Account you already have.",
 				table: "Account",
 				bundle: LanguageManager.shared.bundle,
 				locale: LanguageManager.shared.locale,
@@ -1268,7 +1268,7 @@ extension L10n {
 	static var subscriptionFooter: String {
 		L10n.resolve {
 			String(
-				localized: "Payment will be charged to your Apple ID account at the confirmation of purchase. Subscription automatically renews unless it is canceled at least 24 hours before the end of the current period. Your account will be charged for renewal within 24 hours prior to the end of the current period. You can manage and cancel your subscriptions by going to your account settings on the App Store after purchase.",
+				localized: "Payment will be charged to your Apple Account at the confirmation of purchase. Subscription automatically renews unless it is canceled at least 24 hours before the end of the current period. Your account will be charged for renewal within 24 hours prior to the end of the current period. You can manage and cancel your subscriptions by going to your account settings on the App Store after purchase.",
 				table: "Account",
 				bundle: LanguageManager.shared.bundle,
 				locale: LanguageManager.shared.locale,
@@ -1298,7 +1298,7 @@ extension L10n {
 	static var tipJarFooter: String {
 		L10n.resolve {
 			String(
-				localized: "Payment will be charged to your Apple ID account at the confirmation of purchase. Unlike Kurozora+ subscription, tips are a one time purchase. Your account will be charged only once every time you tip.",
+				localized: "Payment will be charged to your Apple Account at the confirmation of purchase. Unlike Kurozora+ subscription, tips are a one time purchase. Your account will be charged only once every time you tip.",
 				table: "Account",
 				bundle: LanguageManager.shared.bundle,
 				locale: LanguageManager.shared.locale,
