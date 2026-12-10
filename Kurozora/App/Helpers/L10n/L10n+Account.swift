@@ -3745,4 +3745,76 @@ extension L10n {
 			comment: "The passkey confirmation for disconnecting a child account."
 		)
 	}
+
+	// MARK: - Email Verification
+	/// The title of the settings that confirm the user's email address.
+	///
+	/// - Tag: L10n-confirmEmailAddress
+	static var confirmEmailAddress: String {
+		L10n.resolve {
+			String(
+				localized: "Confirm Your Email Address",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title of the settings that confirm the user's email address."
+			)
+		}
+	}
+	/// The description of the settings that confirm the user's email address.
+	///
+	/// - Tag: L10n-confirmEmailAddressHeaderDescription
+	static var confirmEmailAddressHeaderDescription: String {
+		L10n.resolve {
+			String(
+				localized: "You have not confirmed your email address yet. Please check your email inbox or spam folder.",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The description of the settings that confirm the user's email address."
+			)
+		}
+	}
+	/// The title of the action that sends a new email verification link.
+	///
+	/// - Tag: L10n-resendEmail
+	static var resendEmail: String {
+		L10n.resolve {
+			String(
+				localized: "Resend Email",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title of the action that sends a new email verification link."
+			)
+		}
+	}
+	/// The title shown after a new email verification link is sent.
+	///
+	/// - Tag: L10n-emailVerificationSent
+	static var emailVerificationSent: String {
+		L10n.resolve {
+			String(
+				localized: "Email Sent",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title shown after a new email verification link is sent."
+			)
+		}
+	}
+	/// The message shown after a new email verification link is sent.
+	///
+	/// - Tag: L10n-emailVerificationSentMessage
+	static var emailVerificationSentMessage: String {
+		L10n.resolve {
+			String(
+				localized: "A new verification link has been sent to the email address you provided during the sign up.",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The message shown after a new email verification link is sent."
+			)
+		}
+	}
 }

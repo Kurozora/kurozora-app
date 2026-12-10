@@ -55,6 +55,7 @@ class FeedTableViewController: KTableViewController, ProfileNavigable, TypedSegu
 			guard let self = self else { return }
 			self.enableActions()
 			self.configureUserDetails()
+			self.updateSettingsBadge()
 			self.handleRefreshControl()
 		}
 	}
@@ -83,6 +84,7 @@ class FeedTableViewController: KTableViewController, ProfileNavigable, TypedSegu
 
 	override func viewWillAppear(_ animated: Bool) {
 		super.viewWillAppear(animated)
+		self.updateSettingsBadge()
 		NotificationCenter.default.addObserver(self, selector: #selector(self.updateFeedMessage(_:)), name: .KFMDidUpdate, object: nil)
 		NotificationCenter.default.addObserver(self, selector: #selector(self.deleteFeedMessage(_:)), name: .KFMDidDelete, object: nil)
 	}
@@ -113,7 +115,43 @@ class FeedTableViewController: KTableViewController, ProfileNavigable, TypedSegu
 			self.segueToSettings()
 		})
 		self.navigationItem.leftBarButtonItem = self.settingsBarButtonItem
+		self.updateSettingsBadge()
 	}
+
+	/// Shows a badge on the settings button while the user's email address isn't confirmed.
+	private func updateSettingsBadge() {
+		guard let settingsBarButtonItem = self.settingsBarButtonItem else { return }
+		let needsEmailConfirmation = User.current?.attributes.emailIsVerified == false
+
+		if #available(iOS 26.0, macCatalyst 26.0, *) {
+			settingsBarButtonItem.badge = needsEmailConfirmation ? .count(1) : nil
+		} else {
+			settingsBarButtonItem.customView = needsEmailConfirmation ? self.badgedSettingsButton : nil
+		}
+	}
+
+	/// The settings button with a badge on systems without bar button badges.
+	private lazy var badgedSettingsButton: UIButton = {
+		let button = UIButton(type: .system, primaryAction: UIAction { [weak self] _ in
+			guard let self = self else { return }
+			self.segueToSettings()
+		})
+		button.setImage(UIImage(systemName: "gear"), for: .normal)
+		button.accessibilityLabel = L10n.settings
+
+		let badgeLabel = BadgeLabel(fontSize: 11)
+		badgeLabel.text = 1.formatted()
+		badgeLabel.isUserInteractionEnabled = false
+		badgeLabel.translatesAutoresizingMaskIntoConstraints = false
+		button.addSubview(badgeLabel)
+
+		NSLayoutConstraint.activate([
+			badgeLabel.centerXAnchor.constraint(equalTo: button.trailingAnchor, constant: -2),
+			badgeLabel.centerYAnchor.constraint(equalTo: button.topAnchor, constant: 2)
+		])
+
+		return button
+	}()
 
 	/// Configures the post message bar button item.
 	private func configurePostMessageBarButtonItem() {

@@ -14,6 +14,7 @@ class SettingsTableViewController: KTableViewController, TypedSegueHandling {
 	enum SegueIdentifiers: String, SegueIdentifier {
 		case accountSegue
 		case switchAccountSegue
+		case emailVerificationSegue
 		case keysSegue
 		case syncScenariosSegue
 		case themeLabSegue
@@ -182,6 +183,7 @@ class SettingsTableViewController: KTableViewController, TypedSegueHandling {
 		switch identifier {
 		case .accountSegue: return AccountTableViewController()
 		case .switchAccountSegue: return SwitchAccountsTableViewController()
+		case .emailVerificationSegue: return EmailVerificationSettingsViewController()
 		case .keysSegue: return DebugSettingsTableViewController()
 		case .syncScenariosSegue:
 			#if DEBUG
@@ -221,7 +223,7 @@ class SettingsTableViewController: KTableViewController, TypedSegueHandling {
 		guard let identifier = identifier as? SegueIdentifiers else { return }
 
 		switch identifier {
-		case .accountSegue, .switchAccountSegue, .keysSegue, .syncScenariosSegue, .themeLabSegue,
+		case .accountSegue, .switchAccountSegue, .emailVerificationSegue, .keysSegue, .syncScenariosSegue, .themeLabSegue,
 		     .browserSegue, .displaySegue, .gesturesSegue, .iconSegue,
 		     .librarySegue, .mediaSegue, .musicSegue, .lowDataModeSegue, .motionSegue, .themeSegue,
 		     .notificationSegue, .remindersSegue, .soundSegue,
@@ -250,7 +252,7 @@ extension SettingsTableViewController {
 
 	override func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
 		let section = self.settingsSection[section]
-		return section == .about ? nil : section.stringValue
+		return section == .about || section == .emailVerification ? nil : section.stringValue
 	}
 
 	override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
@@ -376,7 +378,7 @@ extension SettingsTableViewController {
 		}
 
 		switch sectionRow {
-		case .switchAccount,
+		case .switchAccount, .confirmEmail,
 		     .keychain, .syncScenarios, .themeLab,
 		     .browser, .cache, .displayBlindness, .gestures, .icon, .library, .media, .music, .lowDataMode, .motion, .theme,
 		     .soundsAndHaptics, .reminder,

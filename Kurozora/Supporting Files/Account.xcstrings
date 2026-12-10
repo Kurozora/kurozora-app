@@ -10432,6 +10432,9 @@
         }
       }
     },
+    "A new verification link has been sent to the email address you provided during the sign up." : {
+      "comment" : "The message shown after a new email verification link is sent."
+    },
     "a week" : {
       "comment" : "The display phrase for a single-week subscription period.",
       "localizations" : {
@@ -18869,6 +18872,9 @@
         }
       }
     },
+    "Confirm Your Email Address" : {
+      "comment" : "The title of the settings that confirm the user's email address."
+    },
     "Continue your purchase?" : {
       "comment" : "The alert title prompting the user to resume a promoted purchase.",
       "localizations" : {
@@ -20974,6 +20980,9 @@
           }
         }
       }
+    },
+    "Email Sent" : {
+      "comment" : "The title shown after a new email verification link is sent."
     },
     "Email: we all forget our passwords 🙉" : {
       "comment" : "The email field placeholder during sign-up.",
@@ -46757,6 +46766,9 @@
         }
       }
     },
+    "Resend Email" : {
+      "comment" : "The title of the action that sends a new email verification link."
+    },
     "Resume the %@ purchase you started in the App Store." : {
       "comment" : "The alert message prompting the user to resume a promoted purchase.",
       "localizations" : {
@@ -60053,6 +60065,9 @@
     },
     "You can add up to %@ people to your family." : {
       "comment" : "The number of people a family without children can add, spelled out."
+    },
+    "You have not confirmed your email address yet. Please check your email inbox or spam folder." : {
+      "comment" : "The description of the settings that confirm the user's email address."
     },
     "You haven’t added any passkeys yet." : {
       "comment" : "The text shown when the user has no passkeys.",

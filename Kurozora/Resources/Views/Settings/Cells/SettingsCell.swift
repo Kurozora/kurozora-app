@@ -38,6 +38,9 @@ class SettingsCell: KTableViewCell {
 	/// Whether the cell can be selected.
 	private var isEnabled = true
 
+	/// The badge shown before the chevron.
+	private var badgeLabel: BadgeLabel?
+
 	/// Whether the title shows the tint color like a button.
 	var isTitleTinted = false {
 		didSet {
@@ -77,6 +80,21 @@ class SettingsCell: KTableViewCell {
 		self.isTitleTinted = false
 		self.contentView.alpha = isEnabled ? 1.0 : 0.5
 		self.selectionStyle = isEnabled ? .default : .none
+		self.badgeLabel?.isHidden = true
+	}
+
+	/// Shows the given count in a badge before the chevron.
+	///
+	/// - Parameter count: The count to show.
+	func setBadgeCount(_ count: Int) {
+		if self.badgeLabel == nil, let chevronImageView = self.chevronImageView, let stackView = chevronImageView.superview as? UIStackView {
+			let badgeLabel = BadgeLabel(fontSize: 15)
+			stackView.insertArrangedSubview(badgeLabel, at: stackView.arrangedSubviews.firstIndex(of: chevronImageView) ?? stackView.arrangedSubviews.count)
+			self.badgeLabel = badgeLabel
+		}
+
+		self.badgeLabel?.text = count.formatted()
+		self.badgeLabel?.isHidden = false
 	}
 
 	/// Configure the cell with the given details.
@@ -112,6 +130,10 @@ class SettingsCell: KTableViewCell {
 			NotificationCenter.default.addObserver(self, selector: #selector(self.updateAppTheme), name: .KSAppAppearanceDidChange, object: nil)
 		default:
 			break
+		}
+
+		if sectionRow == .confirmEmail {
+			self.setBadgeCount(1)
 		}
 
 		switch sectionRow?.accessoryValue ?? .none {

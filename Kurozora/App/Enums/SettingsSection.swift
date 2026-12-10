@@ -27,6 +27,9 @@ extension SettingsTableViewController {
 		/// The section representing the account group of cells.
 		case account
 
+		/// The section representing the email verification group of cells.
+		case emailVerification
+
 		/// The section representing the debug group of cells.
 		case debug
 
@@ -56,6 +59,10 @@ extension SettingsTableViewController {
 		static var all: [Section] {
 			var sections: [Section] = [.account]
 
+			if User.current?.attributes.emailIsVerified == false {
+				sections.append(.emailVerification)
+			}
+
 			#if DEBUG
 			sections.append(.debug)
 			#endif
@@ -69,6 +76,8 @@ extension SettingsTableViewController {
 			switch self {
 			case .account:
 				return Row.allAccount
+			case .emailVerification:
+				return Row.allEmailVerification
 			case .debug:
 				return Row.allDebug
 			case .alerts:
@@ -93,6 +102,8 @@ extension SettingsTableViewController {
 			switch self {
 			case .account:
 				return L10n.account
+			case .emailVerification:
+				return L10n.confirmEmailAddress
 			case .debug:
 				return L10n.debug
 			case .alerts:
@@ -121,6 +132,9 @@ extension SettingsTableViewController {
 
 		/// The row representing the switch account cell.
 		case switchAccount
+
+		/// The row representing the confirm email address cell.
+		case confirmEmail
 
 		/// The row representing the keychain cell.
 		case keychain
@@ -221,7 +235,7 @@ extension SettingsTableViewController {
 		#if DEBUG
 		/// An array containing all settings rows.
 		static let all: [Row] = [
-			.account, .switchAccount,
+			.account, .switchAccount, .confirmEmail,
 			.keychain, .syncScenarios, .themeLab,
 			.browser, .cache, .displayBlindness, .gestures, .icon, .library, .lowDataMode, .media, .motion, .music, .theme,
 			.notifications, .soundsAndHaptics, .reminder,
@@ -233,7 +247,7 @@ extension SettingsTableViewController {
 		#else
 		/// An array containing all normal user settings rows.
 		static let all: [Row] = [
-			.account, .switchAccount,
+			.account, .switchAccount, .confirmEmail,
 			.browser, .cache, .displayBlindness, .gestures, .icon, .library, .lowDataMode, .media, .motion, .music, .theme,
 			.notifications, .soundsAndHaptics, .reminder,
 			.biometrics, .privacy,
@@ -251,6 +265,9 @@ extension SettingsTableViewController {
 
 			return [.account]
 		}
+
+		/// An array containing all email verification section settings rows.
+		static let allEmailVerification: [Row] = [.confirmEmail]
 
 		/// An array containing all debug section settings rows.
 		static let allDebug: [Row] = [.keychain, .syncScenarios, .themeLab]
@@ -305,6 +322,8 @@ extension SettingsTableViewController {
 				return .accountSegue
 			case .switchAccount:
 				return .switchAccountSegue
+			case .confirmEmail:
+				return .emailVerificationSegue
 			case .keychain:
 				return .keysSegue
 			case .syncScenarios:
@@ -358,6 +377,8 @@ extension SettingsTableViewController {
 			case .account:
 				return User.isSignedIn ? .chevron : .none
 			case .switchAccount:
+				return .chevron
+			case .confirmEmail:
 				return .chevron
 			case .keychain:
 				return .chevron
@@ -433,6 +454,8 @@ extension SettingsTableViewController {
 				return User.current?.attributes.username ?? L10n.accountHeadline
 			case .switchAccount:
 				return L10n.switchAccount
+			case .confirmEmail:
+				return L10n.confirmEmailAddress
 			case .keychain:
 				return L10n.keysManager
 			case .syncScenarios:
@@ -529,6 +552,8 @@ extension SettingsTableViewController {
                 return .Placeholders.userProfile
 			case .switchAccount:
                 return .Icons.personArrow2Circlepath
+			case .confirmEmail:
+				return nil
 			case .keychain:
                 return .Icons.keyShield
 			case .syncScenarios:
