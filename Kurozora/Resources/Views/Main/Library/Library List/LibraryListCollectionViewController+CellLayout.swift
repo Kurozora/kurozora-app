@@ -102,6 +102,10 @@ extension LibraryListCollectionViewController: LibraryTableCollectionViewCellDel
 		guard let slug = User.current?.attributes.slug else { return }
 		let desired = !entry.isReminded
 		await LibraryOutbox.shared.enqueueSetReminder(desired, trackableID: entry.trackableID, userSlug: slug, kind: entry.kind)
+
+		if desired, entry.kind == .shows {
+			WorkflowController.shared.requestNotificationAuthorizationIfNeeded()
+		}
 	}
 
 	/// Enqueues a hidden-flag flip for the given entry.

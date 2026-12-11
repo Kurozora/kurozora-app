@@ -32,33 +32,27 @@ extension WorkflowController {
 		}
 	}
 
-	/// Returns a boolean value indicating whether the app should register the current device for push notifications.
-	///
-	/// A value of `true` is returned if the device has not been registered before or if the last registration date is an old week. For all other cases `false` is returned.
-	///
-	/// - Returns: a boolean value indicating whether the app should register the current device for push notifications.
-	fileprivate func shouldRegisterForPushNotifications() -> Bool {
-		print("----- Should register for push notifications")
-		if let lastDate = UserSettings.lastNotificationRegistrationRequest {
-			let weekFromLastDate = lastDate.addingTimeInterval(604800)
-			return Date() >= weekFromLastDate
-		}
-		return true
-	}
-
-	/// Asks the user for permission to register the device for push notifications.
+	/// Registers the notification actions, and the device for push notifications when the user allows them.
 	func registerForPushNotifications() {
 		print("----- Register for push notifications.")
-		if shouldRegisterForPushNotifications() {
-			UserSettings.set(Date(), forKey: .lastNotificationRegistrationRequest)
-			Task { [weak self] in
-				let granted = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge, .providesAppNotificationSettings])
-				guard let self = self, granted == true else { return }
-				self.getNotificationSettings()
-			}
-		}
-
 		self.setupCategoryActions()
+		self.getNotificationSettings()
+	}
+
+	/// Asks the user to allow notifications when they haven't been asked yet.
+	func requestNotificationAuthorizationIfNeeded() {
+		guard User.isSignedIn else { return }
+
+		Task { [weak self] in
+			let notificationCenter = UNUserNotificationCenter.current()
+			guard await notificationCenter.notificationSettings().authorizationStatus == .notDetermined else { return }
+
+			let granted = try? await notificationCenter.requestAuthorization(options: [.alert, .sound, .badge, .providesAppNotificationSettings])
+			guard let self = self, granted == true else { return }
+
+			self.getNotificationSettings()
+			await AiringNotificationScheduler.shared.refresh()
+		}
 	}
 
 	/// The identifier of the action that marks an episode watched.

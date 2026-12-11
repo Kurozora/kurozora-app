@@ -221,6 +221,10 @@ import UIKit
 		let desired = !(self.libraryAttributes?.isReminded ?? false)
 		await LibraryOutbox.shared.enqueueSetReminder(desired, trackableID: self.id.rawValue, userSlug: slug, kind: .shows)
 
+		if desired {
+			WorkflowController.shared.requestNotificationAuthorizationIfNeeded()
+		}
+
 		// The reminders list fetches from the network; refresh via notification.
 		NotificationCenter.default.post(name: .KReminderModelsListDidChange, object: nil)
 	}

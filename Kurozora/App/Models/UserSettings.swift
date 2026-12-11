@@ -331,15 +331,6 @@ extension UserSettings {
 	}
 }
 
-// MARK: - Notification registration
-extension UserSettings {
-	/// Returns a string indicating the currently used theme.
-	static var lastNotificationRegistrationRequest: Date? {
-		guard let lastNotificationRegistrationRequest = shared.date(forKey: #function) else { return nil }
-		return lastNotificationRegistrationRequest
-	}
-}
-
 // MARK: - Notification settings
 extension UserSettings {
 	/// Returns a boolean indicating if notifications are allowed.

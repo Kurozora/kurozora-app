@@ -146,7 +146,6 @@ class SignInTableViewController: AccountOnboardingTableViewController {
 		self.persistSignedInAccount(authToken: authToken)
 
 		self.dismiss(animated: true) {
-			UserSettings.shared.removeObject(forKey: UserSettingsKey.lastNotificationRegistrationRequest.rawValue)
 			WorkflowController.shared.registerForPushNotifications()
 			self.onSignIn?()
 		}

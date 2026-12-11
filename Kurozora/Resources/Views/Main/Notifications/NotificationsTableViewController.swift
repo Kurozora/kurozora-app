@@ -161,6 +161,12 @@ class NotificationsTableViewController: KTableViewController, ProfileNavigable, 
 		}
 	}
 
+	override func viewDidAppear(_ animated: Bool) {
+		super.viewDidAppear(animated)
+
+		WorkflowController.shared.requestNotificationAuthorizationIfNeeded()
+	}
+
 	override func viewWillDisappear(_ animated: Bool) {
 		super.viewWillDisappear(animated)
 		if User.isSignedIn {

@@ -33,6 +33,10 @@ extension LocalLibraryEntry: Libraryable {
 
 		let isReminded = self.libraryAttributes?.reminderStatus == .reminded
 		await LibraryOutbox.shared.enqueueSetReminder(!isReminded, trackableID: self.trackableID, userSlug: slug, kind: self.kind)
+
+		if !isReminded {
+			WorkflowController.shared.requestNotificationAuthorizationIfNeeded()
+		}
 	}
 
 	func toggleVisibility(on viewController: UIViewController?) async {

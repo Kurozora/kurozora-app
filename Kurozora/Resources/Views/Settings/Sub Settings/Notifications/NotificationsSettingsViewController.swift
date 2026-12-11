@@ -53,6 +53,12 @@ class NotificationsSettingsViewController: SubSettingsViewController, TypedSegue
 		}
 	}
 
+	override func viewDidAppear(_ animated: Bool) {
+		super.viewDidAppear(animated)
+
+		WorkflowController.shared.requestNotificationAuthorizationIfNeeded()
+	}
+
 	// MARK: - Functions
 	private func configureView() {
 		self.tableView.cellLayoutMarginsFollowReadableWidth = true

@@ -40,6 +40,12 @@ class RemindersSettingsViewController: SubSettingsViewController, TypedSegueHand
 		self.tableView.reloadData()
 	}
 
+	override func viewDidAppear(_ animated: Bool) {
+		super.viewDidAppear(animated)
+
+		WorkflowController.shared.requestNotificationAuthorizationIfNeeded()
+	}
+
 	// MARK: - Segue
 	override func makeDestination(for identifier: any SegueIdentifier) -> UIViewController? {
 		guard let identifier = identifier as? SegueIdentifiers else { return nil }
@@ -60,6 +66,10 @@ class RemindersSettingsViewController: SubSettingsViewController, TypedSegueHand
 
 			UserSettings.set(sender.isOn, forKey: .airingRemindersAllowed)
 			self.tableView.reloadData()
+
+			if sender.isOn {
+				WorkflowController.shared.requestNotificationAuthorizationIfNeeded()
+			}
 
 			Task {
 				await AiringNotificationScheduler.shared.refresh()

@@ -371,6 +371,10 @@ extension LibraryViewController {
 				await LibraryOutbox.shared.enqueueSetReminder(reminded, trackableID: trackableID, userSlug: slug, kind: self.libraryKind)
 			}
 
+			if reminded, self.libraryKind == .shows {
+				WorkflowController.shared.requestNotificationAuthorizationIfNeeded()
+			}
+
 			self.setEditing(false, animated: true)
 		}
 	}
