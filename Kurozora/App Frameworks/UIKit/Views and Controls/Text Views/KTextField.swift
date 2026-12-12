@@ -17,6 +17,26 @@ import SwiftTheme
 ///
 /// `KTextField` applys a rounded border style to the text field and applys colors according to the currently selected theme.
 class KTextField: UITextField {
+	// MARK: - Properties
+	/// Whether the text is being set again after password AutoFill.
+	private var isReapplyingText = false
+
+	override var text: String? {
+		didSet {
+			guard self.isSecureTextEntry, !self.isReapplyingText else { return }
+
+			// Password AutoFill draws the text it fills in black until the field is emptied and filled again.
+			Task { [weak self] in
+				guard let self else { return }
+				let text = self.text
+				self.isReapplyingText = true
+				self.text = nil
+				self.text = text
+				self.isReapplyingText = false
+			}
+		}
+	}
+
 	// MARK: - Initializers
 	override init(frame: CGRect) {
 		super.init(frame: frame)
