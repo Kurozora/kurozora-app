@@ -14,6 +14,9 @@ class KNavigationController: UINavigationController {
 	/// The coordinator that reopens screens the user navigated away from.
 	private(set) lazy var forwardNavigationCoordinator = ForwardNavigationCoordinator(navigationController: self)
 
+	/// The navigation item last given the root's style.
+	private weak var styledRootNavigationItem: UINavigationItem?
+
 	override var keyCommands: [UIKeyCommand]? {
 		var keyCommands = super.keyCommands ?? []
 		keyCommands.append(UIKeyCommand(title: L10n.back, action: #selector(self.navigateBack), input: "[", modifierFlags: .command))
@@ -48,6 +51,11 @@ class KNavigationController: UINavigationController {
 
 	override func didMove(toParent parent: UIViewController?) {
 		super.didMove(toParent: parent)
+		self.configureRootNavigationItemStyle()
+	}
+
+	override func setViewControllers(_ viewControllers: [UIViewController], animated: Bool) {
+		super.setViewControllers(viewControllers, animated: animated)
 		self.configureRootNavigationItemStyle()
 	}
 
@@ -109,6 +117,13 @@ class KNavigationController: UINavigationController {
 			self.tabBarController != nil,
 			let rootNavigationItem = self.viewControllers.first?.navigationItem
 		else { return }
+
+		// A screen that's no longer the root gets the default style back.
+		if let styledRootNavigationItem = self.styledRootNavigationItem, styledRootNavigationItem !== rootNavigationItem {
+			styledRootNavigationItem.style = .navigator
+			styledRootNavigationItem.largeTitleDisplayMode = .automatic
+		}
+		self.styledRootNavigationItem = rootNavigationItem
 
 		if self.traitCollection.horizontalSizeClass == .regular {
 			rootNavigationItem.style = .browser

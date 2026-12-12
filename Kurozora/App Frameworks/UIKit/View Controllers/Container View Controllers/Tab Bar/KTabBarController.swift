@@ -14,7 +14,15 @@ import UIKit
 class KTabBarController: UITabBarController {
 	// MARK: - Properties
 	private var subscriptions = Set<AnyCancellable>()
-	private var _previousTabs: NSObject?
+
+	/// The identifier of the tab to select again after the size class changes.
+	private var restoringTabIdentifier: String?
+
+	/// The identifier of the tab group holding Explore, Schedule, and Kotodama on iPad.
+	private static let exploreGroupIdentifier = "exploreGroup"
+
+	/// The tabs inside the Explore tab group.
+	private static let exploreGroupItems: [TabBarItem] = [.home, .schedule, .kotodama]
 
 	/// The now-playing accessory's content view, retained so its container can be sized across size-class changes.
 	private var musicAccessoryContentView: UIView?
@@ -27,20 +35,6 @@ class KTabBarController: UITabBarController {
 
 	/// The pending removal task for the sync-progress ring.
 	private var syncProgressRingRemovalTask: Task<Void, Never>?
-
-	@available(iOS 18.0, *)
-	private var previousTabs: [UITab] {
-		get {
-			if let tabs = self._previousTabs as? [UITab] {
-				return tabs
-			} else {
-				return []
-			}
-		}
-		set {
-			self._previousTabs = newValue as NSObject
-		}
-	}
 
 	// MARK: - Initializers
 	override init(nibName nibNameOrNil: String?, bundle nibBundleOrNil: Bundle?) {
@@ -62,6 +56,11 @@ class KTabBarController: UITabBarController {
 	// MARK: - View
 	override func viewDidLayoutSubviews() {
 		super.viewDidLayoutSubviews()
+
+		if #available(iOS 18.0, *) {
+			self.restoreSelectedTab()
+		}
+
 		#if !targetEnvironment(macCatalyst)
 		self.updateMusicAccessorySize()
 		#endif
@@ -86,16 +85,67 @@ class KTabBarController: UITabBarController {
 
 	@available(iOS 18.0, *)
 	@objc func handleHorizontalSizeClass() {
-		if self.traitCollection.horizontalSizeClass == .compact {
-			self.previousTabs = self.tabs
-			self.tabs = self.tabs.filter { tab in
-				tab.preferredPlacement == .fixed || tab.preferredPlacement == .pinned
+		self.selectExploreIfGroupedScreenClosed()
+		self.restoringTabIdentifier = self.selectedTab?.identifier
+		self.updateLibrarySyncIndicator()
+	}
+
+	/// Selects Explore when the user closed the Schedule or Kotodama screen shown on top of it.
+	@available(iOS 18.0, *)
+	private func selectExploreIfGroupedScreenClosed() {
+		guard
+			let selectedTab = self.selectedTab,
+			selectedTab.identifier != TabBarItem.home.rowIdentifierValue,
+			let exploreTabGroup = selectedTab.parent as? UITabGroup,
+			let navigationController = exploreTabGroup.managingNavigationController,
+			let selectedViewController = selectedTab.viewController,
+			!navigationController.viewControllers.contains(selectedViewController),
+			let exploreTab = exploreTabGroup.tab(forIdentifier: TabBarItem.home.rowIdentifierValue)
+		else { return }
+
+		self.selectedTab = exploreTab
+	}
+
+	/// Selects the tab that was selected before the size class changed.
+	@available(iOS 18.0, *)
+	private func restoreSelectedTab() {
+		guard let identifier = self.restoringTabIdentifier else { return }
+		self.restoringTabIdentifier = nil
+
+		// UIKit selects a neighboring tab after the size class changes.
+		if self.selectedTab?.identifier != identifier, let tab = self.tab(identifiedBy: identifier) {
+			self.selectedTab = tab
+		}
+	}
+
+	/// Returns the tab with the given identifier among the root tabs and the children of tab groups.
+	///
+	/// - Parameter identifier: The identifier of the tab.
+	///
+	/// - Returns: The tab with the identifier.
+	@available(iOS 18.0, *)
+	private func tab(identifiedBy identifier: String) -> UITab? {
+		for tab in self.tabs {
+			if tab.identifier == identifier {
+				return tab
 			}
-		} else if !self.previousTabs.isEmpty {
-			self.tabs = self.previousTabs
+
+			if let tabGroup = tab as? UITabGroup, let child = tabGroup.tab(forIdentifier: identifier) {
+				return child
+			}
 		}
 
-		self.updateLibrarySyncIndicator()
+		return nil
+	}
+
+	/// Returns the tab bar item a root tab stands for.
+	///
+	/// - Parameter tab: The root tab.
+	///
+	/// - Returns: The tab bar item of the tab.
+	@available(iOS 18.0, *)
+	private func tabBarItem(for tab: UITab) -> TabBarItem? {
+		tab.identifier == Self.exploreGroupIdentifier ? .home : TabBarItem(identifierValue: tab.identifier)
 	}
 
 	/// The tab currently selected.
@@ -112,9 +162,17 @@ class KTabBarController: UITabBarController {
 	private func updateTabAvailability() {
 		let isConnected = KNetworkManager.isConnected
 
-		self.viewControllers?.enumerated().forEach { index, viewController in
-			guard let tabBarItem = TabBarItem.tabBarCases[safe: index] else { return }
-			viewController.tabBarItem?.isEnabled = isConnected || tabBarItem.isAvailableOffline
+		if #available(iOS 18.0, *) {
+			self.viewControllers?.forEach { viewController in
+				let tab = viewController.tab ?? self.tabs.first { ($0 as? UITabGroup)?.managingNavigationController === viewController }
+				guard let tab, let tabBarItem = self.tabBarItem(for: tab) else { return }
+				viewController.tabBarItem?.isEnabled = isConnected || tabBarItem.isAvailableOffline
+			}
+		} else {
+			self.viewControllers?.enumerated().forEach { index, viewController in
+				guard let tabBarItem = TabBarItem.tabBarCases[safe: index] else { return }
+				viewController.tabBarItem?.isEnabled = isConnected || tabBarItem.isAvailableOffline
+			}
 		}
 
 		if let selectedTabBarItem = self.selectedTabBarItem, !isConnected, !selectedTabBarItem.isAvailableOffline {
@@ -333,9 +391,11 @@ class KTabBarController: UITabBarController {
 	func configureTabs() {
 		if #available(iOS 18.0, *) {
 			self.delegate = self
-			self.tabs = TabBarItem.tabBarCases.map { $0.tab }
+			self.tabs = self.makeTabs()
+			self.compactTabIdentifiers = TabBarItem.compactTabBarCases.map { tabBarItem in
+				tabBarItem == .home && self.tab(forIdentifier: Self.exploreGroupIdentifier) != nil ? Self.exploreGroupIdentifier : tabBarItem.rowIdentifierValue
+			}
 			self.selectTab(.home)
-			self.previousTabs = self.tabs
 		} else {
 			self.delegate = self
 			self.viewControllers = TabBarItem.tabBarCases.map {
@@ -357,14 +417,50 @@ class KTabBarController: UITabBarController {
 		}
 	}
 
+	/// Returns the root tabs of the sidebar and the tab bar.
+	///
+	/// - Returns: The root tabs.
+	@available(iOS 18.0, *)
+	private func makeTabs() -> [UITab] {
+		#if targetEnvironment(macCatalyst)
+		return TabBarItem.tabBarCases.map(\.tab)
+		#else
+		guard UIDevice.isPad else { return TabBarItem.tabBarCases.map(\.tab) }
+
+		let exploreTabGroup = UITabGroup(
+			title: TabBarItem.home.stringValue,
+			image: TabBarItem.home.imageValue,
+			identifier: Self.exploreGroupIdentifier,
+			children: Self.exploreGroupItems.map(\.groupedTab),
+			viewControllerProvider: nil
+		)
+		exploreTabGroup.preferredPlacement = TabBarItem.home.tabPlacement
+		exploreTabGroup.sidebarAppearance = .inline
+		exploreTabGroup.defaultChildIdentifier = TabBarItem.home.rowIdentifierValue
+		exploreTabGroup.managingNavigationController = KNavigationController()
+
+		return TabBarItem.tabBarCases.compactMap { tabBarItem in
+			switch tabBarItem {
+			case .home:
+				return exploreTabGroup
+			case .schedule, .kotodama:
+				return nil
+			case .library, .feed, .notifications, .search, .settings:
+				return tabBarItem.tab
+			}
+		}
+		#endif
+	}
+
 	// MARK: - Functions
-	/// Re-applies the localized tab titles in place, preserving each tab's navigation stack.
+	/// Re-applies the localized tab titles in place.
 	override func reloadLocalization() {
 		if #available(iOS 18.0, macCatalyst 18.0, *) {
-			for tab in self.tabs {
-				guard let tabBarItem = TabBarItem.tabBarCases.first(where: { $0.rowIdentifierValue == tab.identifier }) else { continue }
-				tab.title = tabBarItem.stringValue
+			for tabBarItem in TabBarItem.allCases {
+				self.tab(identifiedBy: tabBarItem.rowIdentifierValue)?.title = tabBarItem.stringValue
 			}
+
+			self.tab(forIdentifier: Self.exploreGroupIdentifier)?.title = TabBarItem.home.stringValue
 		} else {
 			self.viewControllers?.enumerated().forEach { index, viewController in
 				guard TabBarItem.tabBarCases.indices.contains(index) else { return }
@@ -375,7 +471,8 @@ class KTabBarController: UITabBarController {
 
 	func selectTab(_ tabItem: TabBarItem) {
 		if #available(iOS 18.0, *) {
-			self.selectedIndex = self.tabs.firstIndex(of: tabItem.tab) ?? 0
+			guard let tab = self.tab(identifiedBy: tabItem.rowIdentifierValue) else { return }
+			self.selectedTab = tab
 		} else {
 			self.selectedIndex = tabItem.rawValue
 		}
@@ -472,10 +569,7 @@ class KTabBarController: UITabBarController {
 		}
 
 		if #available(iOS 18.0, *) {
-			let tab = self.tabs.first {
-				$0.identifier == tabBarItem.rowIdentifierValue
-			}
-			tab?.badgeValue = badgeValue
+			self.tab(identifiedBy: tabBarItem.rowIdentifierValue)?.badgeValue = badgeValue
 		} else {
 			let tab = self.tabBar.items?.first(where: { item in
 				item.tag == tabBarItem.rawValue
@@ -503,6 +597,11 @@ class KTabBarController: UITabBarController {
 
 	/// Returns the loaded `NotificationsTableViewController` instance for the notifications tab, if any.
 	private func notificationsTableViewController() -> NotificationsTableViewController? {
+		if #available(iOS 18.0, *) {
+			let navigationController = self.tab(identifiedBy: TabBarItem.notifications.rowIdentifierValue)?.viewController as? KNavigationController
+			return navigationController?.viewControllers.first as? NotificationsTableViewController
+		}
+
 		guard let index = TabBarItem.tabBarCases.firstIndex(of: .notifications),
 			let viewControllers = self.viewControllers, viewControllers.indices.contains(index),
 			let navigationController = viewControllers[index] as? KNavigationController else {
@@ -520,6 +619,22 @@ extension KTabBarController: UITabBarControllerDelegate {
 		guard let tabBarItem = TabBarItem.tabBarCases[safe: index] else { return true }
 
 		return tabBarItem.isAvailableOffline || KNetworkManager.isConnected
+	}
+
+	@available(iOS 18.0, *)
+	func tabBarController(_ tabBarController: UITabBarController, displayedViewControllersFor tab: UITab, proposedViewControllers: [UIViewController]) -> [UIViewController] {
+		guard
+			tab.identifier != TabBarItem.home.rowIdentifierValue,
+			let exploreTabGroup = tab.parent as? UITabGroup,
+			let exploreViewController = exploreTabGroup.tab(forIdentifier: TabBarItem.home.rowIdentifierValue)?.viewController
+		else { return proposedViewControllers }
+
+		// The proposed screens include Explore when it was shown underneath.
+		let viewControllers = proposedViewControllers.filter { $0 !== exploreViewController }
+		guard !viewControllers.isEmpty else { return proposedViewControllers }
+
+		// A compact width shows Schedule and Kotodama on top of Explore.
+		return self.traitCollection.horizontalSizeClass == .compact ? [exploreViewController] + viewControllers : viewControllers
 	}
 
 	@available(iOS 18.0, *)

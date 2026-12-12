@@ -229,4 +229,18 @@ enum TabBarItem: Int, CaseIterable {
 			return tab
 		}
 	}
+
+	/// The tab value of the tab bar item inside a tab group.
+	@available(iOS 18.0, macCatalyst 18.0, *)
+	var groupedTab: UITab {
+		let tab = UITab(
+			title: self.stringValue,
+			image: self.imageValue,
+			identifier: self.rowIdentifierValue
+		) { _ in
+			self.viewControllerValue
+		}
+		tab.preferredPlacement = .optional
+		return tab
+	}
 }
