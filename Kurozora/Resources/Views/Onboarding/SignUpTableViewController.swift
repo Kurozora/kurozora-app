@@ -93,19 +93,28 @@ class SignUpTableViewController: AccountOnboardingTableViewController {
 
 		do {
 			_ = try await KService.signUp(username: username, emailAddress: emailAddress, password: password, profileImage: profileImage).response()
-
-			self.presentAlertController(title: L10n.Onboarding.signUpAlertHeadline, message: L10n.Onboarding.signUpAlertSubheadline, defaultActionButtonTitle: L10n.done) { [weak self] _ in
-				guard let self = self else { return }
-				self.dismiss(animated: true) {
-					self.onSignUp?()
-				}
-			}
 		} catch let error as APIError {
 			self.presentAlertController(title: L10n.Onboarding.signUpErrorAlertHeadline, message: error.message)
-			print(error.message)
+			self.disableUserInteraction(false)
+			return
+		} catch {
+			print(error.localizedDescription)
+			self.disableUserInteraction(false)
+			return
+		}
+
+		// Joining finishes even if signing in fails.
+		var authToken: String?
+
+		do {
+			if case .signedIn(let signInResponse) = try await KService.signIn(email: emailAddress, password: password).response() {
+				authToken = signInResponse.authenticationToken
+			}
 		} catch {
 			print(error.localizedDescription)
 		}
+
+		self.completeSignUp(authToken: authToken)
 
 		// Re-enable user interaction.
 		self.disableUserInteraction(false)
@@ -150,14 +159,8 @@ class SignUpTableViewController: AccountOnboardingTableViewController {
 			let options = try await KService.passkeySignUpOptions(username: username, emailAddress: emailAddress).response().data.first?.attributes
 
 			if let registration = try await PasskeyRegistrationRequester().registration(with: options, presentingFrom: self) {
-				_ = try await KService.signUp(withPasskey: registration, named: L10n.passkeyName, profileImage: profileImage).response()
-
-				self.presentAlertController(title: L10n.Onboarding.signUpAlertHeadline, message: L10n.Onboarding.signUpAlertSubheadline, defaultActionButtonTitle: L10n.done) { [weak self] _ in
-					guard let self = self else { return }
-					self.dismiss(animated: true) {
-						self.onSignUp?()
-					}
-				}
+				let signInResponse = try await KService.signUp(withPasskey: registration, named: L10n.passkeyName, profileImage: profileImage).response()
+				self.completeSignUp(authToken: signInResponse.authenticationToken)
 			}
 		} catch let error as APIError {
 			self.presentAlertController(title: L10n.Onboarding.signUpErrorAlertHeadline, message: error.message)
@@ -166,6 +169,25 @@ class SignUpTableViewController: AccountOnboardingTableViewController {
 		}
 
 		self.disableUserInteraction(false)
+	}
+
+	/// Finishes joining and signs in to the new account.
+	///
+	/// - Parameter authToken: The token of the new account's session.
+	private func completeSignUp(authToken: String?) {
+		if let authToken {
+			self.persistSignedInAccount(authToken: authToken)
+		}
+
+		self.presentAlertController(title: L10n.Onboarding.signUpAlertHeadline, message: L10n.Onboarding.signUpAlertSubheadline, defaultActionButtonTitle: L10n.done) { [weak self] _ in
+			guard let self = self else { return }
+			self.dismiss(animated: true) {
+				if authToken != nil {
+					WorkflowController.shared.registerForPushNotifications()
+				}
+				self.onSignUp?()
+			}
+		}
 	}
 
 	/// Whether joining without a password creates a passkey.
