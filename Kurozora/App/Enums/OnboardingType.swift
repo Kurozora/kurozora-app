@@ -27,12 +27,15 @@ extension AccountOnboarding {
 		/// One Time Code cell type.
 		case oneTimeCode = 4
 
+		/// Confirm new password cell type.
+		case confirmNewPassword = 5
+
 		// MARK: - Properties
 		/// An array containing all Sign in with Apple cell types.
 		static let siwaCases: [TextField] = [.username]
 
 		/// An array containing only sign up cell types.
-		static let signUpCases: [TextField] = [.username, .email, .newPassword]
+		static let signUpCases: [TextField] = [.username, .email, .newPassword, .confirmNewPassword]
 
 		/// An array containing only sign in cell types.
 		static let signInCases: [TextField] = [.email, .password]
@@ -50,7 +53,7 @@ extension AccountOnboarding {
 				return .username
 			case .email:
 				return .emailAddress
-			case .password, .newPassword:
+			case .password, .newPassword, .confirmNewPassword:
 				return .password
 			case .oneTimeCode:
 				return .oneTimeCode
@@ -64,10 +67,20 @@ extension AccountOnboarding {
 				return .username
 			case .password:
 				return .password
-			case .newPassword:
+			case .newPassword, .confirmNewPassword:
 				return .newPassword
 			case .oneTimeCode:
 				return .oneTimeCode
+			}
+		}
+
+		/// The rules a suggested strong password follows.
+		var passwordRules: UITextInputPasswordRules? {
+			switch self {
+			case .newPassword, .confirmNewPassword:
+				return UITextInputPasswordRules(descriptor: "minlength: 5; maxlength: 255; required: lower; required: upper; required: digit; required: special;")
+			default:
+				return nil
 			}
 		}
 	}

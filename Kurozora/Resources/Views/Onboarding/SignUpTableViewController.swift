@@ -171,20 +171,38 @@ class SignUpTableViewController: AccountOnboardingTableViewController {
 	/// Whether joining without a password creates a passkey.
 	private var joinsWithPasskey: Bool {
 		guard !self.createsChildAccount, self.accountOnboardingType == .signUp, #available(iOS 16.0, macCatalyst 16.0, *) else { return false }
-		return self.textFieldArray.last??.text?.isEmpty ?? true
+		return self.text(in: .newPassword).isEmpty && self.text(in: .confirmNewPassword).isEmpty
+	}
+
+	/// Whether the typed username, email address and password can create an account.
+	private var formIsValid: Bool {
+		let username = self.text(in: .username).trimmingCharacters(in: .whitespacesAndNewlines)
+		let emailAddress = self.text(in: .email).trimmingCharacters(in: .whitespacesAndNewlines)
+		let password = self.text(in: .newPassword)
+		let passwordIsValid = password.isValidPassword && password == self.text(in: .confirmNewPassword)
+
+		return !username.isEmpty && emailAddress.isValidEmail && (self.joinsWithPasskey || passwordIsValid)
+	}
+
+	/// The text typed into the field of the given type.
+	///
+	/// - Parameter field: The type of the field to read.
+	///
+	/// - Returns: The field's text, or an empty string when the form has no such field.
+	private func text(in field: AccountOnboarding.TextField) -> String {
+		guard let index = self.accountOnboardingType.textFieldTypes.firstIndex(of: field) else { return "" }
+		return self.textFieldArray[safe: index]??.text ?? ""
 	}
 
 	/// Updates the title and state of the join button.
 	private func updateJoinButton() {
-		guard self.accountOnboardingType == .signUp, #available(iOS 16.0, macCatalyst 16.0, *) else { return }
+		guard self.accountOnboardingType == .signUp else { return }
 
-		let username = self.textFieldArray.first??.text ?? ""
-		let emailAddress = self.textFieldArray[safe: 1]??.text ?? ""
+		if #available(iOS 16.0, macCatalyst 16.0, *) {
+			self.rightNavigationBarButton.title = self.joinsWithPasskey ? L10n.joinWithPasskey : self.accountOnboardingType.navigationBarButtonTitleValue
+		}
 
-		self.rightNavigationBarButton.title = self.joinsWithPasskey ? L10n.joinWithPasskey : self.accountOnboardingType.navigationBarButtonTitleValue
-		let password = self.textFieldArray.last??.text ?? ""
-
-		self.rightNavigationBarButton.isEnabled = !username.isEmpty && !emailAddress.isEmpty && (!self.createsChildAccount || !password.isEmpty)
+		self.rightNavigationBarButton.isEnabled = self.formIsValid
 	}
 
 	// MARK: - Actions
@@ -198,10 +216,15 @@ class SignUpTableViewController: AccountOnboardingTableViewController {
 
 		switch self.accountOnboardingType {
 		case .signUp:
-			guard let username = textFieldArray.first??.text?.trimmingCharacters(in: .whitespacesAndNewlines) else { return }
-			guard let emailAddress = textFieldArray[1]?.text?.trimmingCharacters(in: .whitespacesAndNewlines) else { return }
-			guard let password = textFieldArray.last??.text else { return }
+			let username = self.text(in: .username).trimmingCharacters(in: .whitespacesAndNewlines)
+			let emailAddress = self.text(in: .email).trimmingCharacters(in: .whitespacesAndNewlines)
+			let password = self.text(in: .newPassword)
 			let profileImage = !self.originalProfileImage.isEqual(to: self.editedProfileImage) ? self.editedProfileImage : nil
+
+			guard self.formIsValid else {
+				self.disableUserInteraction(false)
+				return
+			}
 
 			if self.joinsWithPasskey {
 				self.disableUserInteraction(true)
@@ -422,8 +445,25 @@ extension SignUpTableViewController {
 	override func registerCells(for tableView: UITableView) -> [UITableViewCell.Type] {
 		return [
 			OnboardingTextFieldTableViewCell.self,
+			OnboardingServicesTableViewCell.self,
 			OnboardingFooterTableViewCell.self
 		]
+	}
+}
+
+// MARK: - UITableViewDataSource
+extension SignUpTableViewController {
+	override func tableView(_ tableView: UITableView, titleForFooterInSection section: Int) -> String? {
+		guard self.accountOnboardingType == .signUp, self.accountOnboardingType.sections[section] == .textFields else { return nil }
+		return L10n.passwordRequirements
+	}
+}
+
+// MARK: - UITableViewDelegate
+extension SignUpTableViewController {
+	override func tableView(_ tableView: UITableView, willDisplayFooterView view: UIView, forSection section: Int) {
+		guard let footerView = view as? UITableViewHeaderFooterView else { return }
+		footerView.textLabel?.theme_textColor = KThemePicker.subTextColor.rawValue
 	}
 }
 

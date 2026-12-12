@@ -139,6 +139,8 @@ extension AccountOnboardingTableViewController {
 
 			(onboardingBaseTableViewCell as? OnboardingTextFieldTableViewCell)?.textField.textType = self.accountOnboardingType.textFieldTypes[indexPath.row].textType
 			(onboardingBaseTableViewCell as? OnboardingTextFieldTableViewCell)?.textField.textContentType = self.accountOnboardingType.textFieldTypes[indexPath.row].textContentType
+			(onboardingBaseTableViewCell as? OnboardingTextFieldTableViewCell)?.textField.passwordRules = self.accountOnboardingType.textFieldTypes[indexPath.row].passwordRules
+			(onboardingBaseTableViewCell as? OnboardingTextFieldTableViewCell)?.textFieldType = self.accountOnboardingType.textFieldTypes[indexPath.row]
 			(onboardingBaseTableViewCell as? OnboardingTextFieldTableViewCell)?.textField.tag = indexPath.row
 			(onboardingBaseTableViewCell as? OnboardingTextFieldTableViewCell)?.textField.delegate = self
 			(onboardingBaseTableViewCell as? OnboardingTextFieldTableViewCell)?.textField.addTarget(self, action: #selector(self.editingChanged), for: .editingChanged)
@@ -147,6 +149,9 @@ extension AccountOnboardingTableViewController {
 			onboardingBaseTableViewCell = tableView.dequeueReusableCell(withIdentifier: OnboardingOptionsTableViewCell.self, for: indexPath)
 			onboardingBaseTableViewCell?.accountOnboardingType = self.accountOnboardingType
 			(onboardingBaseTableViewCell as? OnboardingOptionsTableViewCell)?.delegate = self as? SignInTableViewController
+		case .services:
+			onboardingBaseTableViewCell = tableView.dequeueReusableCell(withIdentifier: OnboardingServicesTableViewCell.self, for: indexPath)
+			onboardingBaseTableViewCell?.accountOnboardingType = self.accountOnboardingType
 		case .footer:
 			if let onboardingFooterTableViewCell = tableView.dequeueReusableCell(withIdentifier: OnboardingFooterTableViewCell.self, for: indexPath) {
 				onboardingFooterTableViewCell.delegate = self

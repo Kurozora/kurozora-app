@@ -3360,6 +3360,36 @@ extension L10n {
 		}
 	}
 
+	/// The requirements a new password has to meet.
+	///
+	/// - Tag: L10n-passwordRequirements
+	static var passwordRequirements: String {
+		L10n.resolve {
+			String(
+				localized: "Your password needs at least 5 characters, including an uppercase letter, a number, and a symbol.",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The footer under the sign-up fields that lists the requirements a new password has to meet."
+			)
+		}
+	}
+
+	/// What a Kurozora Account gives access to.
+	///
+	/// - Tag: L10n-accountServicesDescription
+	static var accountServicesDescription: String {
+		L10n.resolve {
+			String(
+				localized: "Your Kurozora Account lets you access your library, favorites, reminders, reviews, and more on your devices, automatically.",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The text under the row of service icons on the sign-up page."
+			)
+		}
+	}
+
 	// MARK: - Onboarding Placeholders
 	/// The username field placeholder during sign-up.
 	///
@@ -3400,6 +3430,20 @@ extension L10n {
 				bundle: LanguageManager.shared.bundle,
 				locale: LanguageManager.shared.locale,
 				comment: "The password field placeholder during sign-up."
+			)
+		}
+	}
+	/// The confirm password field placeholder during sign-up.
+	///
+	/// - Tag: L10n-onboardingSignUpConfirmPasswordPlaceholder
+	static var onboardingSignUpConfirmPasswordPlaceholder: String {
+		L10n.resolve {
+			String(
+				localized: "Confirm password: but keep it memorable 🐵",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The confirm password field placeholder during sign-up."
 			)
 		}
 	}

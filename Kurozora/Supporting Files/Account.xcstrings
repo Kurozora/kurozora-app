@@ -18875,6 +18875,9 @@
         }
       }
     },
+    "Confirm password: but keep it memorable 🐵" : {
+      "comment" : "The confirm password field placeholder during sign-up."
+    },
     "Confirm Your Email Address" : {
       "comment" : "The title of the settings that confirm the user's email address."
     },
@@ -61727,6 +61730,9 @@
         }
       }
     },
+    "Your Kurozora Account lets you access your library, favorites, reminders, reviews, and more on your devices, automatically." : {
+      "comment" : "The text under the row of service icons on the sign-up page."
+    },
     "Your passkey can't be used right now. Choose another way to confirm it's you." : {
       "comment" : "The error shown when the passkey options can't be used.",
       "localizations" : {
@@ -61959,6 +61965,9 @@
           }
         }
       }
+    },
+    "Your password needs at least 5 characters, including an uppercase letter, a number, and a symbol." : {
+      "comment" : "The footer under the sign-up fields that lists the requirements a new password has to meet."
     },
     "Your super secret password 👀" : {
       "comment" : "The password field placeholder during sign-in.",

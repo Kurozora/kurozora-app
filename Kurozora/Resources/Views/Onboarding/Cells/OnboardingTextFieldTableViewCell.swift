@@ -12,6 +12,10 @@ class OnboardingTextFieldTableViewCell: OnboardingBaseTableViewCell {
 	// MARK: - IBOutlets
 	@IBOutlet weak var textField: KTextField!
 
+	// MARK: - Properties
+	/// The kind of text the field asks for.
+	var textFieldType: AccountOnboarding.TextField?
+
 	// MARK: - Functions
 	override func configureCell() {
 		super.configureCell()
@@ -27,7 +31,7 @@ class OnboardingTextFieldTableViewCell: OnboardingBaseTableViewCell {
 			case .emailAddress:
 				self.textField.placeholder = L10n.onboardingSignUpEmailPlaceholder
 			case .password:
-				self.textField.placeholder = L10n.onboardingSignUpPasswordPlaceholder
+				self.textField.placeholder = self.textFieldType == .confirmNewPassword ? L10n.onboardingSignUpConfirmPasswordPlaceholder : L10n.onboardingSignUpPasswordPlaceholder
 			default: break
 			}
 		case .siwa:

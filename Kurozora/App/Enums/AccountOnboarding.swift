@@ -122,9 +122,12 @@ enum AccountOnboarding: Int, CaseIterable {
 		/// Footer section.
 		case footer = 3
 
+		/// Services section.
+		case services = 4
+
 		// MARK: - Properties
 		/// An array containing all sign up section types.
-		static let signUpCases: [Sections] = [.textFields, .footer]
+		static let signUpCases: [Sections] = [.textFields, .services, .footer]
 
 		/// An array containing all Sign in with Apple section types.
 		static let siwaCases: [Sections] = [.textFields, .footer]

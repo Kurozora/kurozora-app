@@ -72,6 +72,15 @@ extension String {
 		return self.range(of: regex, options: .regularExpression, range: nil, locale: nil) != nil
 	}
 
+	/// Whether the string meets the password requirements of Kurozora accounts.
+	var isValidPassword: Bool {
+		guard (5...255).contains(self.count) else { return false }
+
+		return self != self.lowercased()
+			&& self.range(of: "[0-9]", options: .regularExpression) != nil
+			&& self.range(of: "[^A-Za-z0-9]", options: .regularExpression) != nil
+	}
+
 	// MARK: - Functions
 	/// Returns HTML string as `NSAttributedString`.
 	///
