@@ -264,7 +264,12 @@ class EpisodeDetailsCollectionViewController: DetailsCollectionViewController, S
 		}
 
 		await MainActor.run { [weak self] in
-			self?.updateDataSource()
+			guard let self = self else { return }
+			self.updateDataSource()
+
+			// Rows drawn before the overlays arrived keep their old state unless redrawn.
+			let rateAndReviewItems: [ItemKind] = EpisodeDetail.RateAndReview.allCases.map { .rateAndReview($0) }
+			self.setItemKindsNeedUpdate([.episode(self.episode)] + rateAndReviewItems)
 		}
 	}
 
