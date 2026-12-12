@@ -29,6 +29,7 @@ class OnboardingFooterTableViewCell: OnboardingBaseTableViewCell {
 			self.legalButton.addTarget(self, action: #selector(self.legalButtonTouched), for: [.touchDown, .touchDragExit, .touchDragInside, .touchCancel])
 		}
 	}
+	@IBOutlet weak var legalButtonTopConstraint: NSLayoutConstraint!
 
 	// MARK: - Properties
 	weak var delegate: OnboardingFooterTableViewCellDelegate?
@@ -36,12 +37,15 @@ class OnboardingFooterTableViewCell: OnboardingBaseTableViewCell {
 	// MARK: - Functions
 	/// Configure the cell with the given details.
 	override func configureCell() {
+		self.legalButtonTopConstraint?.constant = self.accountOnboardingType == .signUp ? 24 : 0
+
 		let paragraphStyle = NSMutableParagraphStyle()
 		paragraphStyle.alignment = .center
+		let font = UIFont.preferredFont(forTextStyle: .footnote)
 
 		// Normal state
-		let attributedString = NSMutableAttributedString(string: L10n.onboardingFooter + " \n", attributes: [.foregroundColor: KThemePicker.subTextColor.colorValue, .paragraphStyle: paragraphStyle])
-		attributedString.append(NSAttributedString(string: L10n.seeHowDataIsManaged, attributes: [.foregroundColor: KThemePicker.tintColor.colorValue, .paragraphStyle: paragraphStyle]))
+		let attributedString = NSMutableAttributedString(string: L10n.onboardingFooter + " \n", attributes: [.font: font, .foregroundColor: KThemePicker.subTextColor.colorValue, .paragraphStyle: paragraphStyle])
+		attributedString.append(NSAttributedString(string: L10n.seeHowDataIsManaged, attributes: [.font: font, .foregroundColor: KThemePicker.tintColor.colorValue, .paragraphStyle: paragraphStyle]))
 		self.legalButton?.setAttributedTitle(attributedString, for: .normal)
 	}
 

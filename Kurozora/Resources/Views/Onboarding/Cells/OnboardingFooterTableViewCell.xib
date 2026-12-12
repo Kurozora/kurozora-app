@@ -53,6 +53,7 @@
             <color key="tintColor" red="1" green="0.57647058819999997" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
             <connections>
                 <outlet property="legalButton" destination="9WA-GH-idz" id="siQ-Ps-GTi"/>
+                <outlet property="legalButtonTopConstraint" destination="Jiw-4O-Imu" id="kQ2-Tp-8Lb"/>
             </connections>
             <point key="canvasLocation" x="139" y="153"/>
         </tableViewCell>
