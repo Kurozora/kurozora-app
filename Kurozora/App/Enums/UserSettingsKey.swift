@@ -90,6 +90,10 @@ enum UserSettingsKey: String, CaseIterable {
 	/// The key indicating whether swiping in from the trailing screen edge reopens the previous screen.
 	case forwardNavigationEnabled
 
+	// Journal keys
+	/// The key to the selected Journal view mode.
+	case journalViewMode
+
 	// Library keys
 	/// The key to the last selected library page.
 	case libraryPage

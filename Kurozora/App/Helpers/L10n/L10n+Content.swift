@@ -196,6 +196,48 @@ extension L10n {
 			)
 		}
 	}
+	/// The title of the Up Next section listing the episodes the user watched last.
+	///
+	/// - Tag: L10n-recentlyWatched
+	static var recentlyWatched: String {
+		L10n.resolve {
+			String(
+				localized: "Recently Watched",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title of the Up Next section listing the episodes the user watched last."
+			)
+		}
+	}
+	/// The title shown in Up Next when the user has no unwatched episodes.
+	///
+	/// - Tag: L10n-upNextEmptyTitle
+	static var upNextEmptyTitle: String {
+		L10n.resolve {
+			String(
+				localized: "You watched them all!",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title shown in Up Next when the user has no unwatched episodes."
+			)
+		}
+	}
+	/// The message shown in Up Next when the user has no unwatched episodes.
+	///
+	/// - Tag: L10n-upNextEmptyDetail
+	static var upNextEmptyDetail: String {
+		L10n.resolve {
+			String(
+				localized: "You’re up to date with every episode. Start a new anime to see episodes appear here!",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The message shown in Up Next when the user has no unwatched episodes."
+			)
+		}
+	}
 	/// The string for the 'Go To' bar button item.
 	///
 	/// - Tag: L10n-goTo
@@ -688,6 +730,218 @@ extension L10n {
 				bundle: LanguageManager.shared.bundle,
 				locale: LanguageManager.shared.locale,
 				comment: "The empty state of an episode's viewing history."
+			)
+		}
+	}
+
+	// MARK: - Journal
+	/// The title of the screen listing the episodes the user watched.
+	///
+	/// - Tag: L10n-journal
+	static var journal: String {
+		L10n.resolve {
+			String(
+				localized: "Journal",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title of the screen listing the episodes the user watched."
+			)
+		}
+	}
+	/// The title of the menu choosing how the Journal presents the user's viewings.
+	///
+	/// - Tag: L10n-journalView
+	static var journalView: String {
+		L10n.resolve {
+			String(
+				localized: "View",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title of the menu choosing how the Journal presents the user's viewings."
+			)
+		}
+	}
+	/// The Journal view mode showing a lane per anime.
+	///
+	/// - Tag: L10n-journalGraph
+	static var journalGraph: String {
+		L10n.resolve {
+			String(
+				localized: "Graph",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The Journal view mode showing a lane per anime."
+			)
+		}
+	}
+	/// The Journal view mode showing every anime as a bar along a time axis.
+	///
+	/// - Tag: L10n-journalTimeline
+	static var journalTimeline: String {
+		L10n.resolve {
+			String(
+				localized: "Timeline",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The Journal view mode showing every anime as a bar along a time axis."
+			)
+		}
+	}
+	/// The title of the Journal page of viewings logged without a date.
+	///
+	/// - Tag: L10n-journalLoggedWithoutDate
+	static var journalLoggedWithoutDate: String {
+		L10n.resolve {
+			String(
+				localized: "Logged Without a Date",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The title of the Journal page of viewings logged without a date."
+			)
+		}
+	}
+	/// The Journal label of the entry the user started an anime in.
+	///
+	/// - Tag: L10n-journalStarted
+	static var journalStarted: String {
+		L10n.resolve {
+			String(
+				localized: "Started",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The Journal label of the entry the user started an anime in."
+			)
+		}
+	}
+	/// The Journal label of the entry the user finished an anime in.
+	///
+	/// - Tag: L10n-journalCompleted
+	static var journalCompleted: String {
+		L10n.resolve {
+			String(
+				localized: "Completed",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The Journal label of the entry the user finished an anime in."
+			)
+		}
+	}
+	/// The Journal timeline legend of the bar spanning the days an anime was watched.
+	///
+	/// - Tag: L10n-journalStartedToFinished
+	static var journalStartedToFinished: String {
+		L10n.resolve {
+			String(
+				localized: "Started to finished",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The Journal timeline legend of the bar spanning the days an anime was watched."
+			)
+		}
+	}
+	/// The Journal entry of episodes marked as watched together.
+	///
+	/// - Tag: L10n-journalMarkedEpisodes
+	static func journalMarkedEpisodes(_ count: Int) -> String {
+		L10n.resolve {
+			String(
+				localized: "Marked \(count) episodes as watched",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The Journal entry of episodes marked as watched together."
+			)
+		}
+	}
+	/// The Journal timeline legend for an anime watched again after finishing it.
+	///
+	/// - Tag: L10n-journalRewatched
+	static var journalRewatched: String {
+		L10n.resolve {
+			String(
+				localized: "Rewatched",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The Journal timeline legend for an anime watched again after finishing it."
+			)
+		}
+	}
+	/// The Journal calendar message for a day without viewings.
+	///
+	/// - Tag: L10n-journalNothingWatched
+	static var journalNothingWatched: String {
+		L10n.resolve {
+			String(
+				localized: "Nothing Watched",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The Journal calendar message for a day without viewings."
+			)
+		}
+	}
+	/// The empty state title of the Journal.
+	///
+	/// - Tag: L10n-noJournalEntries
+	static var noJournalEntries: String {
+		L10n.resolve {
+			String(
+				localized: "No Journal Entries",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The empty state title of the Journal."
+			)
+		}
+	}
+	/// The empty state message of the Journal.
+	///
+	/// - Tag: L10n-noJournalEntriesDetail
+	static var noJournalEntriesDetail: String {
+		L10n.resolve {
+			String(
+				localized: "Episodes you watch show up here.",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The empty state message of the Journal."
+			)
+		}
+	}
+	/// The empty state title of the Journal page of viewings logged without a date.
+	///
+	/// - Tag: L10n-noUndatedViewings
+	static var noUndatedViewings: String {
+		L10n.resolve {
+			String(
+				localized: "No Viewings Without a Date",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The empty state title of the Journal page of viewings logged without a date."
+			)
+		}
+	}
+	/// The empty state message of the Journal page of viewings logged without a date.
+	///
+	/// - Tag: L10n-noUndatedViewingsDetail
+	static var noUndatedViewingsDetail: String {
+		L10n.resolve {
+			String(
+				localized: "Episodes you log with “I don’t remember the date” show up here.",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The empty state message of the Journal page of viewings logged without a date. The quoted text is the option chosen when adding a past viewing."
 			)
 		}
 	}

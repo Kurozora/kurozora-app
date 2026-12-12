@@ -74,16 +74,21 @@ class EpisodesListCollectionViewController: ListCollectionViewController, Sectio
 		case showDetailsSegue
 		case episodeDetailsSegue
 		case episodesListSegue
+		case journalSegue
 	}
 
 	/// The section identifier.
 	enum SectionLayoutKind: Int, CaseIterable {
 		case main = 0
+		case upNextEmpty
+		case recentlyWatched
 	}
 
 	/// An item displayed in the list.
 	enum ItemKind: nonisolated Hashable {
 		case episodeIdentity(_: EpisodeIdentity)
+		case recentlyWatchedEpisodeIdentity(_: EpisodeIdentity)
+		case upNextEmpty
 	}
 
 	// MARK: - Views
@@ -110,6 +115,15 @@ class EpisodesListCollectionViewController: ListCollectionViewController, Sectio
 	var episodeIdentities: [EpisodeIdentity] = []
 	var searchQuery: String = ""
 	var episodesListFetchType: EpisodesListFetchType = .search
+
+	/// The episodes the user watched last, shown below the Up Next queue.
+	private var recentlyWatchedEpisodeIdentities: [EpisodeIdentity] = []
+
+	/// The number of episodes the Recently Watched section shows.
+	private static let recentlyWatchedEpisodeLimit = 12
+
+	/// Whether the Up Next queue was fetched at least once.
+	private var hasFetchedUpNext = false
 
 	/// Observes local library mutations so the Up Next queue reflects additions and removals.
 	private var libraryObserver: LocalLibraryEntryObserver?
@@ -368,7 +382,7 @@ class EpisodesListCollectionViewController: ListCollectionViewController, Sectio
 				self.episodeIdentities.removeDuplicates()
 
 				// Fetch the auth user's per-episode watched overlay in parallel with episode hydration.
-				await self.fetchWatchedOverlay()
+				await self.fetchWatchedOverlay(for: self.episodeIdentities)
 			case .search:
 				let searchResponse = try await KService.search(.kurozora, types: [.episodes], query: self.searchQuery).cursor(self.nextPageCursor).limit(self.nextPageCursor != nil ? 100 : 25).filter(nil).response()
 
@@ -391,7 +405,7 @@ class EpisodesListCollectionViewController: ListCollectionViewController, Sectio
 				self.episodeIdentities.append(contentsOf: response.data)
 				self.episodeIdentities.removeDuplicates()
 
-				await self.fetchWatchedOverlay()
+				await self.fetchWatchedOverlay(for: self.episodeIdentities)
 			case .person:
 				guard let personIdentity = self.personIdentity else { return }
 				let response = try await KService.episodes(for: personIdentity).cursor(self.nextPageCursor).limit(self.nextPageCursor != nil ? 100 : 25).response()
@@ -404,9 +418,13 @@ class EpisodesListCollectionViewController: ListCollectionViewController, Sectio
 				self.episodeIdentities.append(contentsOf: response.data)
 				self.episodeIdentities.removeDuplicates()
 
-				await self.fetchWatchedOverlay()
+				await self.fetchWatchedOverlay(for: self.episodeIdentities)
 			case .upNext(let exploreCategory):
 				let exploreCategoryIdentity = ExploreCategoryIdentity(id: exploreCategory.id)
+
+				// The first page also reloads the Recently Watched section.
+				async let recentlyWatchedEpisodeIdentities = self.nextPageCursor == nil ? self.fetchRecentlyWatchedEpisodeIdentities() : nil
+
 				let upNextResponse = try await KService.exploreCategory(exploreCategoryIdentity).cursor(self.nextPageCursor).limit(self.nextPageCursor != nil ? 100 : 25).response()
 
 				if self.nextPageCursor == nil {
@@ -419,17 +437,38 @@ class EpisodesListCollectionViewController: ListCollectionViewController, Sectio
 				self.nextPageCursor = episodeResponse?.relationships.episodes?.nextCursor
 				self.episodeIdentities.append(contentsOf: episodeResponse?.relationships.episodes?.data ?? [])
 				self.episodeIdentities.removeDuplicates()
+				self.hasFetchedUpNext = true
+
+				if let recentlyWatchedEpisodeIdentities = await recentlyWatchedEpisodeIdentities {
+					self.recentlyWatchedEpisodeIdentities = recentlyWatchedEpisodeIdentities
+
+					await self.fetchWatchedOverlay(for: recentlyWatchedEpisodeIdentities)
+				}
 			}
 		} catch {
 			print(error.localizedDescription)
 		}
 	}
 
-	/// Fetches the auth user's per-episode watched overlay for the current `episodeIdentities`.
-	private func fetchWatchedOverlay() async {
-		guard let userID = User.current?.id, !self.episodeIdentities.isEmpty else { return }
+	/// Fetches the episodes the user watched last.
+	///
+	/// - Returns: The identities of the episodes, most recently watched first.
+	private func fetchRecentlyWatchedEpisodeIdentities() async -> [EpisodeIdentity]? {
+		do {
+			return try await KService.watchedEpisodes().limit(Self.recentlyWatchedEpisodeLimit).response().data
+		} catch {
+			print("Recently Watched fetch failed: \(error.localizedDescription)")
+			return nil
+		}
+	}
+
+	/// Fetches the auth user's per-episode watched overlay for the given episodes.
+	///
+	/// - Parameter episodeIdentities: The episodes whose watch status is fetched.
+	private func fetchWatchedOverlay(for episodeIdentities: [EpisodeIdentity]) async {
+		guard let userID = User.current?.id, !episodeIdentities.isEmpty else { return }
 		let userIdentity = UserIdentity(id: userID)
-		let episodeIDs = self.episodeIdentities.map(\.id)
+		let episodeIDs = episodeIdentities.map(\.id)
 		var hasChanges = false
 
 		for startIndex in stride(from: 0, to: episodeIDs.count, by: WatchedOverlayRequest.maximumEpisodeCount) {
@@ -470,7 +509,7 @@ class EpisodesListCollectionViewController: ListCollectionViewController, Sectio
 
 			switch self.episodesListFetchType {
 			case .charts, .season, .search, .character, .person:
-				await self.fetchWatchedOverlay()
+				await self.fetchWatchedOverlay(for: self.episodeIdentities)
 			case .upNext:
 				self.nextPageCursor = nil
 				await self.fetchItems()
@@ -571,6 +610,8 @@ class EpisodesListCollectionViewController: ListCollectionViewController, Sectio
 			switch itemKind {
 			case .episodeIdentity(let episodeIdentity):
 				return WatchedStore.shared.status(forEpisodeID: episodeIdentity.id.rawValue) == .watched
+			case .recentlyWatchedEpisodeIdentity, .upNextEmpty:
+				return false
 			}
 		}
 
@@ -857,7 +898,8 @@ class EpisodesListCollectionViewController: ListCollectionViewController, Sectio
 	// MARK: - SectionFetchable
 	func extractIdentity<Element>(from item: ItemKind) -> Element? where Element: KurozoraItem {
 		switch item {
-		case .episodeIdentity(let id): return id as? Element
+		case .episodeIdentity(let id), .recentlyWatchedEpisodeIdentity(let id): return id as? Element
+		case .upNextEmpty: return nil
 		}
 	}
 
@@ -869,6 +911,7 @@ class EpisodesListCollectionViewController: ListCollectionViewController, Sectio
 		case .showDetailsSegue: return ShowDetailsCollectionViewController()
 		case .episodeDetailsSegue: return EpisodeDetailsCollectionViewController()
 		case .episodesListSegue: return EpisodesListCollectionViewController()
+		case .journalSegue: return JournalCollectionViewController()
 		}
 	}
 
@@ -892,17 +935,36 @@ class EpisodesListCollectionViewController: ListCollectionViewController, Sectio
 			guard let seasonIdentity = sender as? SeasonIdentity else { return }
 			destination.seasonIdentity = seasonIdentity
 			destination.episodesListFetchType = .season
+		case .journalSegue: break
 		}
 	}
 }
 
 // MARK: - KCollectionViewDataSource
 extension EpisodesListCollectionViewController {
+	override func registerNibs(for collectionView: UICollectionView) -> [UICollectionReusableView.Type] {
+		return [TitleHeaderCollectionReusableView.self]
+	}
+
 	override func configureDataSource() {
 		let episodeCellRegistration = self.getConfiguredEpisodeCell()
+		let emptyStateCellRegistration = UICollectionView.CellRegistration<EmptyStateCollectionViewCell, ItemKind> { cell, _, _ in
+			cell.configure(image: .Empty.libraryAnime, title: L10n.upNextEmptyTitle, detail: L10n.upNextEmptyDetail)
+		}
 
 		self.dataSource = UICollectionViewDiffableDataSource<SectionLayoutKind, ItemKind>(collectionView: collectionView) { collectionView, indexPath, itemKind in
-			return collectionView.dequeueConfiguredReusableCell(using: episodeCellRegistration, for: indexPath, item: itemKind)
+			switch itemKind {
+			case .episodeIdentity, .recentlyWatchedEpisodeIdentity:
+				return collectionView.dequeueConfiguredReusableCell(using: episodeCellRegistration, for: indexPath, item: itemKind)
+			case .upNextEmpty:
+				return collectionView.dequeueConfiguredReusableCell(using: emptyStateCellRegistration, for: indexPath, item: itemKind)
+			}
+		}
+		self.dataSource.supplementaryViewProvider = { [weak self] collectionView, kind, indexPath in
+			let titleHeaderCollectionReusableView = collectionView.dequeueReusableSupplementaryView(ofKind: kind, withClass: TitleHeaderCollectionReusableView.self, for: indexPath)
+			titleHeaderCollectionReusableView.delegate = self
+			titleHeaderCollectionReusableView.configure(withTitle: L10n.recentlyWatched, showsSeeAllButton: true)
+			return titleHeaderCollectionReusableView
 		}
 	}
 
@@ -929,6 +991,17 @@ extension EpisodesListCollectionViewController {
 		let items: [ItemKind] = visibleEpisodeIdentities.map { .episodeIdentity($0) }
 		self.snapshot.appendItems(items, toSection: .main)
 
+		if self.episodesListFetchType.isUpNext, self.hasFetchedUpNext, self.episodeIdentities.isEmpty {
+			self.snapshot.appendSections([.upNextEmpty])
+			self.snapshot.appendItems([.upNextEmpty], toSection: .upNextEmpty)
+		}
+
+		// Recently Watched follows the queue once every page of it is loaded.
+		if self.episodesListFetchType.isUpNext, self.nextPageCursor == nil, !self.recentlyWatchedEpisodeIdentities.isEmpty {
+			self.snapshot.appendSections([.recentlyWatched])
+			self.snapshot.appendItems(self.recentlyWatchedEpisodeIdentities.map { .recentlyWatchedEpisodeIdentity($0) }, toSection: .recentlyWatched)
+		}
+
 		self.dataSource.apply(self.snapshot)
 
 		self.visibleEpisodeCount = visibleEpisodeIdentities.count
@@ -939,19 +1012,24 @@ extension EpisodesListCollectionViewController {
 		return UICollectionView.CellRegistration<EpisodeLockupCollectionViewCell, ItemKind>(cellNib: EpisodeLockupCollectionViewCell.nib) { [weak self] cell, indexPath, itemKind in
 			guard let self = self else { return }
 
+			let episode: Episode? = self.fetchModel(at: indexPath)
+
+			if episode == nil, let section = self.snapshot.sectionIdentifier(containingItem: itemKind), !self.isFetchingSection.contains(section) {
+				Task {
+					await self.fetchSectionIfNeeded(ResourceCollection<Episode>.self, EpisodeIdentity.self, for: itemKind)
+				}
+			}
+
+			let rank: Int?
 			switch itemKind {
 			case .episodeIdentity:
-				let episode: Episode? = self.fetchModel(at: indexPath)
-
-				if episode == nil, let section = self.snapshot.sectionIdentifier(containingItem: itemKind), !self.isFetchingSection.contains(section) {
-					Task {
-						await self.fetchSectionIfNeeded(ResourceCollection<Episode>.self, EpisodeIdentity.self, for: itemKind)
-					}
-				}
-
-				cell.delegate = self
-				cell.configure(using: episode, rank: self.episodesListFetchType == .charts ? indexPath.item + 1 : nil, isWatchStatusPending: self.isEpisodeWatchStatusPending(for: itemKind))
+				rank = self.episodesListFetchType == .charts ? indexPath.item + 1 : nil
+			case .recentlyWatchedEpisodeIdentity, .upNextEmpty:
+				rank = nil
 			}
+
+			cell.delegate = self
+			cell.configure(using: episode, rank: rank, isWatchStatusPending: self.isEpisodeWatchStatusPending(for: itemKind))
 		}
 	}
 }
@@ -967,9 +1045,28 @@ extension EpisodesListCollectionViewController {
 	override func createLayout() -> UICollectionViewLayout? {
 		return UICollectionViewCompositionalLayout { [weak self] section, layoutEnvironment in
 			guard let self = self else { return nil }
-			let columns = self.columnCount(forSection: section, layout: layoutEnvironment)
+			let sectionLayoutKind = self.dataSource?.sectionIdentifier(for: section)
+			let layoutSection: NSCollectionLayoutSection
 
-			return Layouts.episodesSection(section, columns: columns, layoutEnvironment: layoutEnvironment, isHorizontal: false)
+			if sectionLayoutKind == .upNextEmpty {
+				let size = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1.0), heightDimension: .estimated(320.0))
+				let group = NSCollectionLayoutGroup.vertical(layoutSize: size, subitems: [NSCollectionLayoutItem(layoutSize: size)])
+				layoutSection = NSCollectionLayoutSection(group: group)
+				layoutSection.contentInsetsReference = .layoutMargins
+			} else {
+				let columns = self.columnCount(forSection: section, layout: layoutEnvironment)
+				layoutSection = Layouts.episodesSection(section, columns: columns, layoutEnvironment: layoutEnvironment, isHorizontal: false)
+			}
+
+			if sectionLayoutKind == .recentlyWatched {
+				let headerSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1.0), heightDimension: .estimated(50.0))
+				let sectionHeader = NSCollectionLayoutBoundarySupplementaryItem(layoutSize: headerSize, elementKind: UICollectionView.elementKindSectionHeader, alignment: .top)
+				layoutSection.boundarySupplementaryItems = [sectionHeader]
+			} else if self.dataSource?.sectionIdentifier(for: section + 1) == .recentlyWatched {
+				layoutSection.contentInsets.bottom = 40.0
+			}
+
+			return layoutSection
 		}
 	}
 }
@@ -983,6 +1080,8 @@ extension EpisodesListCollectionViewController {
 	}
 
 	override func collectionView(_ collectionView: UICollectionView, willDisplay cell: UICollectionViewCell, forItemAt indexPath: IndexPath) {
+		guard self.dataSource.sectionIdentifier(for: indexPath.section) == .main else { return }
+
 		self.paginateIfNeeded(at: indexPath, totalItems: self.episodeIdentities.count)
 	}
 
@@ -1000,6 +1099,13 @@ extension EpisodesListCollectionViewController {
 				await episode.updateWatchStatus()
 			}
 		}
+	}
+}
+
+// MARK: - TitleHeaderCollectionReusableViewDelegate
+extension EpisodesListCollectionViewController: TitleHeaderCollectionReusableViewDelegate {
+	func titleHeaderCollectionReusableView(_ reusableView: TitleHeaderCollectionReusableView, didPress button: UIButton) {
+		self.show(.journalSegue, sender: nil)
 	}
 }
 

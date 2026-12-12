@@ -492,6 +492,11 @@ import UIKit
 				self.openReminders(on: viewController)
 			}
 			otherMenuElements.append(remindersAction)
+
+			let journalAction = UIAction(title: L10n.journal, image: UIImage(systemName: "book.closed.circle")) { [weak viewController] _ in
+				viewController?.show(JournalCollectionViewController(), sender: nil)
+			}
+			otherMenuElements.append(journalAction)
 		}
 
 		// Create "Share" element

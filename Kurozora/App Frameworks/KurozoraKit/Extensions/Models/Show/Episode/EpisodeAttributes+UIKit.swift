@@ -30,6 +30,15 @@ import UIKit
 		return informationString
 	}
 
+	/// The season and episode numbers of the episode.
+	var seasonEpisodeString: String {
+		var seasonEpisodeString = "S\(self.seasonNumber) · E\(self.number)"
+		if self.numberTotal != self.number {
+			seasonEpisodeString += " (E\(self.numberTotal))"
+		}
+		return seasonEpisodeString
+	}
+
 	// MARK: - Functions
 	/// Set the poster.
 	///

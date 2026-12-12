@@ -36,9 +36,8 @@ import UIKit
 			case .games:
 				return GameDetailsCollectionViewController()(with: itemID)
 			}
-		}) { [weak self] _ in
-			guard let self = self else { return nil }
-			return self.makeContextMenu(in: viewController, userInfo: userInfo, sourceView: sourceView, barButtonItem: barButtonItem)
+		}) { _ in
+			self.makeContextMenu(in: viewController, userInfo: userInfo, sourceView: sourceView, barButtonItem: barButtonItem)
 		}
 	}
 

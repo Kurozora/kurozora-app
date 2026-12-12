@@ -116,11 +116,7 @@ class EpisodeLockupCollectionViewCell: KCollectionViewCell {
 		self.seasonButton.theme_setTitleColor(KThemePicker.subTextColor.rawValue, forState: .normal)
 		self.seasonButton.theme_tintColor = KThemePicker.subTextColor.rawValue
 		self.seasonButton.titleLabel?.font = UIFont.preferredFont(forTextStyle: .callout)
-		var seasonEpisodeLabel = "S\(episode.attributes.seasonNumber) · E\(episode.attributes.number)"
-		if episode.attributes.numberTotal != episode.attributes.number {
-			seasonEpisodeLabel += " (E\(episode.attributes.numberTotal))"
-		}
-		self.seasonButton.setTitle(seasonEpisodeLabel, for: .normal)
+		self.seasonButton.setTitle(episode.attributes.seasonEpisodeString, for: .normal)
 
 		self.watchStatusButton.setTitle(episode.watchStatusButtonTitle, for: .normal)
 		self.watchStatusButton.accessibilityLabel = episode.watchStatusButtonAccessibilityLabel
