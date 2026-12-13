@@ -44,6 +44,9 @@ final class KurozoraDelegate {
 		// Migrate UserDefaults to shared App Group suite for widget access
 		UserSettings.migrateToSharedSuiteIfNeeded()
 
+		// Count the launch
+		UserSettings.set(UserSettings.sessionActionsCount + 1, forKey: .sessionActionsCount)
+
 		// Restore selected API endpoint
 		#if DEBUG
 		if let savedEndpoint = UserSettings.apiEndpoint, let endpoint = APIEndpoints.first(where: { $0.baseURL == savedEndpoint.baseURL }) ?? APIEndpoints.first {
