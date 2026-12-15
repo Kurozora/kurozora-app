@@ -5093,6 +5093,22 @@ extension L10n {
 		}
 	}
 
+	// MARK: - List Footers
+	/// Message shown under a list after its last page loads.
+	///
+	/// - Tag: L10n-youveReachedTheEnd
+	static var youveReachedTheEnd: String {
+		L10n.resolve {
+			String(
+				localized: "You’ve reached the end",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "Message shown under a list after its last page loads."
+			)
+		}
+	}
+
 	// MARK: - Refresh Control Titles
 	/// Pull-to-refresh title for a list of the specified items.
 	///

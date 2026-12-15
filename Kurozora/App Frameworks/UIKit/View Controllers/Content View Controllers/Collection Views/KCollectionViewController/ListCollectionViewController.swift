@@ -16,7 +16,26 @@ class ListCollectionViewController: KCollectionViewController {
 	var nextPageCursor: PageCursor?
 
 	/// A Boolean value that indicates whether a fetch request is in progress.
-	var isRequestInProgress: Bool = false
+	var isRequestInProgress: Bool = false {
+		didSet {
+			if self.isRequestInProgress {
+				self.cursorAtFetchStart = self.nextPageCursor
+			}
+		}
+	}
+
+	/// The cursor the fetch in progress started from.
+	private var cursorAtFetchStart: PageCursor?
+
+	// End of list
+	/// The view shown under the list once its last page loads.
+	private let endOfListView = EndOfListView()
+
+	/// The bottom inset added to reveal the end-of-list view.
+	private var endOfListInset: CGFloat = 0
+
+	/// The observation that keeps the end-of-list view under the content.
+	private var contentSizeObservation: NSKeyValueObservation?
 
 	// Refresh control
 	var _prefersRefreshControlDisabled = false {
@@ -70,6 +89,7 @@ class ListCollectionViewController: KCollectionViewController {
 		self._prefersRefreshControlDisabled = true
 		#endif
 
+		self.configureEndOfListView()
 		self.configureDataSource()
 
 		if self.hasLoadedInitialData {
@@ -83,6 +103,12 @@ class ListCollectionViewController: KCollectionViewController {
 	}
 
 	// MARK: Functions
+	override func reloadLocalization() {
+		super.reloadLocalization()
+		self.endOfListView.reloadText()
+		self.layoutEndOfListView()
+	}
+
 	/// Fetches the next page of items.
 	func fetchItems() async {}
 
@@ -127,12 +153,54 @@ class ListCollectionViewController: KCollectionViewController {
 		self.updateDataSource()
 		self._prefersActivityIndicatorHidden = true
 		self.toggleEmptyDataView()
+		self.setEndOfListViewHidden(self.cursorAtFetchStart == nil || self.nextPageCursor != nil || self.collectionView.numberOfItems == 0)
 
 		#if DEBUG
 		#if !targetEnvironment(macCatalyst)
 		self.refreshControl?.endRefreshing()
 		#endif
 		#endif
+	}
+
+	// End of list
+	/// Adds the end-of-list view under the collection view's content.
+	private func configureEndOfListView() {
+		self.endOfListView.isHidden = true
+		self.collectionView.addSubview(self.endOfListView)
+		self.contentSizeObservation = self.collectionView.observe(\.contentSize, options: [.new]) { [weak self] _, _ in
+			MainActor.assumeIsolated {
+				self?.layoutEndOfListView()
+			}
+		}
+	}
+
+	/// Shows or hides the end-of-list view.
+	///
+	/// - Parameter isHidden: Whether the view is hidden.
+	private func setEndOfListViewHidden(_ isHidden: Bool) {
+		guard self.endOfListView.isHidden != isHidden else { return }
+
+		if !isHidden {
+			self.endOfListView.shuffleSticker()
+		}
+
+		self.endOfListView.isHidden = isHidden
+		self.layoutEndOfListView()
+	}
+
+	/// Places the end-of-list view under the content and insets the content to reveal it.
+	private func layoutEndOfListView() {
+		let width = self.collectionView.bounds.width
+		let height = self.endOfListView.isHidden ? 0 : self.endOfListView.fittingHeight(forWidth: width)
+
+		if height > 0 {
+			self.endOfListView.frame = CGRect(x: 0, y: self.collectionView.contentSize.height, width: width, height: height)
+		}
+
+		if self.endOfListInset != height {
+			self.collectionView.contentInset.bottom += height - self.endOfListInset
+			self.endOfListInset = height
+		}
 	}
 
 	// Pagination
