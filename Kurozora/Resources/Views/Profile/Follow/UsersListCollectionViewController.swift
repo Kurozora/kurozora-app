@@ -86,6 +86,22 @@ class UsersListCollectionViewController: ListCollectionViewController, SectionFe
 	/// `true` while the mention picker is animating away, used to suppress search-bar interactions.
 	var isDismissingMentionSearch = false
 
+	// MARK: Pinned row
+	/// The signed-in user's row pinned to the bottom of the reputation leaderboard.
+	var pinnedRowView: LeaderboardPinnedRowView?
+
+	/// The bottom content inset the pinned row adds.
+	var pinnedRowInset: CGFloat = 0.0
+
+	/// Whether the list has scrolled to the signed-in user's row.
+	var hasReachedOwnRow = false
+
+	/// Whether the list is loading pages to reach the signed-in user's row.
+	var isJumpingToOwnRow = false
+
+	/// The signed-in user's row to highlight once scrolling ends.
+	var pendingHighlightIndexPath: IndexPath?
+
 	// MARK: SectionFetchable
 	var cache: [ItemKind: KurozoraItem] = [:]
 	var isFetchingSection: Set<SectionLayoutKind> = []
@@ -157,6 +173,7 @@ class UsersListCollectionViewController: ListCollectionViewController, SectionFe
 		switch self.usersListFetchType {
 		case .reputation:
 			self.title = L10n.reputationLeaderboardTitle
+			self.configurePinnedRow()
 		case .follow, .search:
 			self.title = self.usersListType.localizedTitle
 		case .blocked:
@@ -191,6 +208,26 @@ class UsersListCollectionViewController: ListCollectionViewController, SectionFe
 				searchBar.becomeFirstResponder()
 			}
 		}
+	}
+
+	override func viewDidLayoutSubviews() {
+		super.viewDidLayoutSubviews()
+		self.updatePinnedRowInset()
+		self.updatePinnedRowVisibility()
+	}
+
+	override func scrollViewDidScroll(_ scrollView: UIScrollView) {
+		self.updatePinnedRowVisibility()
+	}
+
+	override func scrollViewWillBeginDragging(_ scrollView: UIScrollView) {
+		self.pendingHighlightIndexPath = nil
+	}
+
+	override func scrollViewDidEndScrollingAnimation(_ scrollView: UIScrollView) {
+		guard let indexPath = self.pendingHighlightIndexPath else { return }
+		self.pendingHighlightIndexPath = nil
+		self.highlightOwnRow(at: indexPath)
 	}
 
 	isolated deinit {
@@ -290,8 +327,7 @@ class UsersListCollectionViewController: ListCollectionViewController, SectionFe
 				self.userIdentities.append(contentsOf: searchResponse.data.users?.data ?? [])
 				self.userIdentities.removeDuplicates()
 			case .reputation:
-				let response = try await KService.userIndex()
-					.sort("reputation", direction: "most")
+				let response = try await KService.reputationLeaderboard()
 					.cursor(self.nextPageCursor)
 					.limit(self.nextPageCursor != nil ? 100 : 25)
 					.response()
@@ -502,7 +538,9 @@ extension UsersListCollectionViewController {
 			self.snapshot.appendItems(items, toSection: .main)
 		}
 
-		self.dataSource.apply(self.snapshot)
+		self.dataSource.apply(self.snapshot) { [weak self] in
+			self?.updatePinnedRow()
+		}
 	}
 
 	/// Returns the cell registration that renders standard user rows for the main section.

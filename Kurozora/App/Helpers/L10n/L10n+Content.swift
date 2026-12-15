@@ -5078,6 +5078,34 @@ extension L10n {
 			)
 		}
 	}
+	/// The message on the pinned leaderboard row of a user without reputation.
+	///
+	/// - Tag: L10n-leaderboardEarnReputation
+	static var leaderboardEarnReputation: String {
+		L10n.resolve {
+			String(
+				localized: "Track, rate and share to earn reputation.",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The message on the pinned leaderboard row of a user without reputation."
+			)
+		}
+	}
+	/// The button on the pinned leaderboard row of a user without reputation.
+	///
+	/// - Tag: L10n-leaderboardGetStarted
+	static var leaderboardGetStarted: String {
+		L10n.resolve {
+			String(
+				localized: "Get Started",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "The button on the pinned leaderboard row of a user without reputation."
+			)
+		}
+	}
 	/// The fallback for an unavailable display name.
 	///
 	/// - Tag: L10n-thisUser

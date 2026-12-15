@@ -40,7 +40,7 @@ enum Layouts {
 	private static let interItemSpacing: CGFloat = 20.0
 
 	/// The space between a section and its container's edges.
-	private static let horizontalInset: CGFloat = 10.0
+	static let horizontalInset: CGFloat = 10.0
 
 	static func badgeSection(_ section: Int, columns: Int, layoutEnvironment: NSCollectionLayoutEnvironment) -> NSCollectionLayoutSection {
 		let width = layoutEnvironment.container.effectiveContentSize.width

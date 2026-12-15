@@ -137,20 +137,38 @@ class UserLockupCollectionViewCell: KCollectionViewCell {
 	/// - Parameters:
 	///    - user: The user to display.
 	///    - rank: The user's 1-based rank in the leaderboard.
-	func configureForLeaderboard(using user: User?, rank: Int) {
+	func configureForLeaderboard(using user: User?, rank: Int?) {
+		self.setRankVisible(rank != nil, rank: rank)
+		self.followStatusLabel.isHidden = true
+		self.followButton.isHidden = true
+		self.followButton.isUserInteractionEnabled = false
+
 		guard let user = user else {
 			self.showSkeleton()
 			return
 		}
 
 		self.hideSkeleton()
-		self.setRankVisible(true, rank: rank)
 
 		self.primaryLabel.text = user.attributes.username
 		self.secondaryLabel.text = user.attributes.reputationCount.kkFormatted(precision: 0)
 
+		user.attributes.profileImage(imageView: self.profileImageView)
+	}
+
+	/// Configures the cell for the pinned leaderboard row of a user without reputation.
+	///
+	/// - Parameter user: The signed-in user.
+	func configureForLeaderboardInvitation(using user: User) {
+		self.hideSkeleton()
+		self.setRankVisible(false, rank: nil)
+
+		self.primaryLabel.text = user.attributes.username
+		self.secondaryLabel.text = L10n.leaderboardEarnReputation
+
 		self.followStatusLabel.isHidden = true
-		self.followButton.isHidden = true
+		self.followButton.setTitle(L10n.leaderboardGetStarted, for: .normal)
+		self.followButton.isHidden = false
 		self.followButton.isUserInteractionEnabled = false
 
 		user.attributes.profileImage(imageView: self.profileImageView)
