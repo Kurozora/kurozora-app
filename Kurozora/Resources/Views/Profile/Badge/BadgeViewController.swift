@@ -293,6 +293,8 @@ class BadgeViewController: KViewController {
 			self.goToSubscription()
 		case .verified:
 			self.goToDiscord()
+		case .contributor:
+			UIApplication.shared.kOpen(.contributingGuideURL)
 		default: break
 		}
 	}

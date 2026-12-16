@@ -97,6 +97,9 @@ class ProfileBadgeStackView: UIStackView {
 		if user.attributes.isStaff {
 			profileBadges.append(.staff(username: user.attributes.username))
 		}
+		if user.attributes.isContributor == true {
+			profileBadges.append(.contributor(username: user.attributes.username))
+		}
 		if user.attributes.isDeveloper {
 			profileBadges.append(.developer(username: user.attributes.username))
 		}

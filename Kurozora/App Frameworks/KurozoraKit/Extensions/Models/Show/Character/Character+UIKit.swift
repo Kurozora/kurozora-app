@@ -72,6 +72,10 @@ import UIKit
 		let shareMenu = UIMenu(title: "", options: .displayInline, children: shareMenuChildren)
 		menuElements.append(shareMenu)
 
+		if let suggestEditMenu = ContributionEntryKind.character.suggestEditMenu(entryID: self.id, in: viewController) {
+			menuElements.append(suggestEditMenu)
+		}
+
 		// Create and return a UIMenu with the share action
 		return UIMenu(title: "", children: menuElements)
 	}

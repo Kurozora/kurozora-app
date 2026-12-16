@@ -1,0 +1,742 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ contributes to the Kurozora catalog." : {
+      "comment" : "The contributor badge description. The placeholder is the user's display name."
+    },
+    "%lld to %lld" : {
+      "comment" : "The change of an episode's number in its season, like 3 to 4.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld to %2$lld"
+          }
+        }
+      }
+    },
+    "A field people change locks against importers on its own. Lock a field or the whole title by hand to also make changes from contributors wait for review." : {
+      "comment" : "The text under the options of a new lock."
+    },
+    "Accept" : {
+      "comment" : "The title of the swipe action that applies a value an importer found."
+    },
+    "Add a source. Only changes to synopses, taglines, and other names can go without one." : {
+      "comment" : "The footer under the field that links to where the changes come from."
+    },
+    "Add Lock" : {
+      "comment" : "The title of the button and screen that lock a field of an entry, or the whole entry."
+    },
+    "Add to %@" : {
+      "comment" : "The title of the row that adds an entry to a list. The placeholder is the list's name, like Genres or Cast."
+    },
+    "Added to %@" : {
+      "comment" : "The title of a change that adds a row to a list. The placeholder is the list's name, like Cast or Staff."
+    },
+    "Approve" : {
+      "comment" : "The title of the swipe action that approves a change waiting for review."
+    },
+    "Asked by %@" : {
+      "comment" : "The line naming the staff member who asked for a delete or merge."
+    },
+    "Background Color" : {
+      "comment" : "The title of the row with the background color recorded for an image."
+    },
+    "catalogEditor.airDate" : {
+      "comment" : "The choice that renumbers episodes in the order they aired.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Air Date"
+          }
+        }
+      }
+    },
+    "catalogEditor.apply" : {
+      "comment" : "The title of the button that runs an episode tool on a season.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Apply"
+          }
+        }
+      }
+    },
+    "catalogEditor.clear" : {
+      "comment" : "The title of the swipe action that removes a field's value.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Clear"
+          }
+        }
+      }
+    },
+    "catalogEditor.completedTier" : {
+      "comment" : "The label next to a contributor tier the user has already passed.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Done"
+          }
+        }
+      }
+    },
+    "catalogEditor.currentTier" : {
+      "comment" : "The label next to the contributor tier the user is in.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Current"
+          }
+        }
+      }
+    },
+    "catalogEditor.deleteEntry" : {
+      "comment" : "The title of the action and screen that delete an anime, manga, game, season, episode, person, or character.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Delete"
+          }
+        }
+      }
+    },
+    "catalogEditor.done" : {
+      "comment" : "The status shown on a change right after staff approve, reject, revert, accept, dismiss, release, or restore it.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Done"
+          }
+        }
+      }
+    },
+    "catalogEditor.empty" : {
+      "comment" : "The text shown when History, Locks, Review Queue, Suggestions, or Deleted Entries has nothing to list.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Nothing here yet."
+          }
+        }
+      }
+    },
+    "catalogEditor.history" : {
+      "comment" : "The title of the action and screen that list every change made to an anime, manga, game, season, episode, person, or character.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "History"
+          }
+        }
+      }
+    },
+    "catalogEditor.image" : {
+      "comment" : "The title of an image of an anime, manga, game, person or character whose size isn't known.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Image"
+          }
+        }
+      }
+    },
+    "catalogEditor.imageEdited" : {
+      "comment" : "The marker next to an image whose colors or size were changed in the editor.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Edited"
+          }
+        }
+      }
+    },
+    "catalogEditor.imageFileSize" : {
+      "comment" : "The title of the row with the file size of an image.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Size"
+          }
+        }
+      }
+    },
+    "catalogEditor.imageFileType" : {
+      "comment" : "The title of the row with the file type of an image, like WEBP.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Type"
+          }
+        }
+      }
+    },
+    "catalogEditor.lock" : {
+      "comment" : "The title of the button that adds a lock.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Lock"
+          }
+        }
+      }
+    },
+    "catalogEditor.lockedField" : {
+      "comment" : "The title of the row that picks the field a new lock covers.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Field"
+          }
+        }
+      }
+    },
+    "catalogEditor.locks" : {
+      "comment" : "The title of the action and screen that list the fields of an entry that importers or contributors can't change.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Locks"
+          }
+        }
+      }
+    },
+    "catalogEditor.mergeEntry" : {
+      "comment" : "The title of the action and screen that merge a duplicate entry into the one that stays.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Merge"
+          }
+        }
+      }
+    },
+    "catalogEditor.note" : {
+      "comment" : "The title of the field where people explain their changes.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Note"
+          }
+        }
+      }
+    },
+    "catalogEditor.noValue" : {
+      "comment" : "The text shown for a field without a value.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "None"
+          }
+        }
+      }
+    },
+    "catalogEditor.order" : {
+      "comment" : "The title of the row that picks whether episodes are renumbered in their current order or by air date.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Order"
+          }
+        }
+      }
+    },
+    "catalogEditor.reason" : {
+      "comment" : "The placeholder of the field that holds the reason for a revert or a rejection.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Reason"
+          }
+        }
+      }
+    },
+    "catalogEditor.releaseLock" : {
+      "comment" : "The title of the swipe action that releases a lock on a field.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Release"
+          }
+        }
+      }
+    },
+    "catalogEditor.remove" : {
+      "comment" : "The title of the swipe action that removes an entry from a list.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Remove"
+          }
+        }
+      }
+    },
+    "catalogEditor.reviewButton" : {
+      "comment" : "The title of the navigation bar button that opens the list of changes before submitting them.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Review"
+          }
+        }
+      }
+    },
+    "catalogEditor.saveRow" : {
+      "comment" : "The title of the navigation bar button that keeps a row being filled in, like a cast member.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Done"
+          }
+        }
+      }
+    },
+    "catalogEditor.search" : {
+      "comment" : "The placeholder of the field that searches the entries a list can pick, like genres or characters.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Search"
+          }
+        }
+      }
+    },
+    "catalogEditor.sections" : {
+      "comment" : "The title of the sidebar that lists the sections of the editor on iPad and Mac.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Sections"
+          }
+        }
+      }
+    },
+    "catalogEditor.showMore" : {
+      "comment" : "The title of the row that loads more rows of a list, like more cast.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Show More"
+          }
+        }
+      }
+    },
+    "catalogEditor.source" : {
+      "comment" : "The title of the field that links to where the changes come from.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Source"
+          }
+        }
+      }
+    },
+    "catalogEditor.submitButton" : {
+      "comment" : "The title of the navigation bar button that submits the changes.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Submit"
+          }
+        }
+      }
+    },
+    "catalogEditor.suggestions" : {
+      "comment" : "The title of the screen where staff accept or dismiss values importers found for locked fields.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Suggestions"
+          }
+        }
+      }
+    },
+    "catalogEditor.switchOff" : {
+      "comment" : "The text shown in the list of changes for a switch that's off, like NSFW.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "No"
+          }
+        }
+      }
+    },
+    "catalogEditor.switchOn" : {
+      "comment" : "The text shown in the list of changes for a switch that's on, like NSFW.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Yes"
+          }
+        }
+      }
+    },
+    "catalogEditor.tool" : {
+      "comment" : "The title of the row that picks which episode tool to use.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Tool"
+          }
+        }
+      }
+    },
+    "catalogEditor.undo" : {
+      "comment" : "The title of the swipe action that sets a field back to the value it had.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Undo"
+          }
+        }
+      }
+    },
+    "Changed in %@" : {
+      "comment" : "The title of a change to an item that stays in a list, like an image's colors."
+    },
+    "Choose a field" : {
+      "comment" : "The value of the Field row before a field is picked for a new lock."
+    },
+    "Colors" : {
+      "comment" : "The header of the section with the colors recorded for an image."
+    },
+    "communityReview.title" : {
+      "comment" : "The title of the screen where contributors approve or reject other people's changes to the catalog.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Review Changes"
+          }
+        }
+      }
+    },
+    "Contributor" : {
+      "comment" : "The title shown on the profile badge of someone whose change to the catalog was accepted."
+    },
+    "Current Order" : {
+      "comment" : "The choice that renumbers episodes in the order they're numbered now."
+    },
+    "Delete Now" : {
+      "comment" : "The title of the action that applies a delete waiting for the owner."
+    },
+    "Deleted Entries" : {
+      "comment" : "The title of the screen where staff see and restore deleted anime, manga, games, seasons, episodes, people, and characters."
+    },
+    "Deleting %@" : {
+      "comment" : "The line of a waiting delete with the date it happens."
+    },
+    "Dimensions" : {
+      "comment" : "The header of the section with the width and height recorded for an image."
+    },
+    "Discard your changes?" : {
+      "comment" : "The title of the alert that asks whether to close the editor without submitting the changes."
+    },
+    "Duplicates" : {
+      "comment" : "The title of the list of entries the deleted entry duplicates."
+    },
+    "Episode Tools" : {
+      "comment" : "The title of the action and screen that add, renumber, mark, or move many episodes of a season at once."
+    },
+    "Height" : {
+      "comment" : "The title of the row with the height recorded for an image."
+    },
+    "How Contributing Works" : {
+      "comment" : "The title of the row that opens the guide explaining contributor tiers, reviews, and sources."
+    },
+    "If it's missing from Kurozora, suggest it so everyone can find it." : {
+      "comment" : "The text shown under the title when a search of the catalog finds nothing, above the button that suggests a new entry."
+    },
+    "Image Details" : {
+      "comment" : "The title of the screen that changes the colors and size recorded for an image."
+    },
+    "It was added." : {
+      "comment" : "The message shown once a new anime, manga, game, season, episode, person, or character is added."
+    },
+    "It was sent for review. You can follow it in Your Contributions." : {
+      "comment" : "The message shown once a new anime, manga, game, season, episode, person, or character waits for review."
+    },
+    "Keep importers out" : {
+      "comment" : "The title of the switch that stops importers from changing a locked field."
+    },
+    "Lock Whole Title" : {
+      "comment" : "The title of the identity confirmation before every field of an entry is locked."
+    },
+    "Locked for contributors" : {
+      "comment" : "The line of a field lock that keeps contributors from changing the field."
+    },
+    "Locked for importers" : {
+      "comment" : "The line of a field lock that keeps importers from changing the field."
+    },
+    "Locked for importers and contributors" : {
+      "comment" : "The line of a field lock that keeps both importers and contributors from changing the field."
+    },
+    "Locking the whole title applies to every field, and the owner is told. Enter your password to confirm it's you." : {
+      "comment" : "The message of the password confirmation before every field of an entry is locked."
+    },
+    "Locking the whole title applies to every field, and the owner is told. Sign in with Apple to confirm it's you." : {
+      "comment" : "The message of the Sign in with Apple confirmation before every field of an entry is locked."
+    },
+    "Locking the whole title applies to every field, and the owner is told. Use your passkey to confirm it's you." : {
+      "comment" : "The message of the passkey confirmation before every field of an entry is locked."
+    },
+    "Make contributors' changes wait for review" : {
+      "comment" : "The title of the switch that makes changes from contributors to a locked field wait for staff review."
+    },
+    "Merge Now" : {
+      "comment" : "The title of the action that applies a merge waiting for the owner."
+    },
+    "Merging %@" : {
+      "comment" : "The line of a waiting merge with the date it happens."
+    },
+    "Name what it duplicates, or leave this empty and say why in the note. The entry is deleted after 48 hours, and it can be restored later." : {
+      "comment" : "The text under the list of duplicates when deleting an entry."
+    },
+    "Needs Review" : {
+      "comment" : "The label of a change that waits for staff or community review."
+    },
+    "New Anime" : {
+      "comment" : "The title of the editor of a new anime."
+    },
+    "New Character" : {
+      "comment" : "The title of the editor of a new character."
+    },
+    "New Episode" : {
+      "comment" : "The title of the editor of a new episode of a season."
+    },
+    "New Game" : {
+      "comment" : "The title of the editor of a new game."
+    },
+    "New Manga" : {
+      "comment" : "The title of the editor of a new manga."
+    },
+    "New order" : {
+      "comment" : "The line of a change that puts a list of images, like posters or banners, in a new order."
+    },
+    "New Person" : {
+      "comment" : "The title of the editor of a new person."
+    },
+    "New Season" : {
+      "comment" : "The title of the editor of a new season of an anime."
+    },
+    "No changes are waiting for your review right now." : {
+      "comment" : "The text shown on Review Changes when no change waits for review."
+    },
+    "No Results" : {
+      "comment" : "The title shown when a search of the catalog finds nothing."
+    },
+    "Number overall too, continuing from the earlier seasons" : {
+      "comment" : "The title of the switch that renumbers the episodes' overall numbers along with their numbers in the season."
+    },
+    "overall %lld to %lld" : {
+      "comment" : "The change of an episode's overall number, shown after the change of its number in the season.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "overall %1$lld to %2$lld"
+          }
+        }
+      }
+    },
+    "Pick the One That Stays" : {
+      "comment" : "The title of the row that opens the search for the entry a merge keeps."
+    },
+    "Reason: %@" : {
+      "comment" : "The reviewer's reason for approving or rejecting a change. The placeholder is the reason."
+    },
+    "Reject" : {
+      "comment" : "The title of the swipe action that rejects a change waiting for review."
+    },
+    "Removed from %@" : {
+      "comment" : "The title of a change that removes a row from a list. The placeholder is the list's name, like Cast or Staff."
+    },
+    "Renumber" : {
+      "comment" : "The title of the button that renumbers a season's episodes."
+    },
+    "Renumber Episodes" : {
+      "comment" : "The title of the action and screen that number a season's episodes 1, 2, 3 and on with no gaps."
+    },
+    "Restore" : {
+      "comment" : "The title of the swipe action that restores a deleted entry."
+    },
+    "Revert" : {
+      "comment" : "The title of the swipe action that sets a field back to the value a change replaced."
+    },
+    "Review Changes" : {
+      "comment" : "The title of the screen that lists the changes before submitting them."
+    },
+    "Review Queue" : {
+      "comment" : "The title of the screen where staff approve or reject changes waiting for review."
+    },
+    "Some of your changes are live, and the rest were sent for review." : {
+      "comment" : "The message shown once some changes are live and the rest wait for review."
+    },
+    "Start Contributing" : {
+      "comment" : "The button on the contributor badge that opens the guide explaining how to contribute to the catalog."
+    },
+    "Suggest a New Anime" : {
+      "comment" : "The title of the action that opens the editor of a new anime."
+    },
+    "Suggest a New Character" : {
+      "comment" : "The title of the action that opens the editor of a new character."
+    },
+    "Suggest a New Episode" : {
+      "comment" : "The title of the action that opens the editor of a new episode of a season."
+    },
+    "Suggest a New Game" : {
+      "comment" : "The title of the action that opens the editor of a new game."
+    },
+    "Suggest a New Manga" : {
+      "comment" : "The title of the action that opens the editor of a new manga."
+    },
+    "Suggest a New Person" : {
+      "comment" : "The title of the action that opens the editor of a new person."
+    },
+    "Suggest a New Season" : {
+      "comment" : "The title of the action that opens the editor of a new season of an anime."
+    },
+    "Suggest an Edit" : {
+      "comment" : "The title of the action that opens the editor of an anime, manga, game, season, episode, person, or character."
+    },
+    "Suggest an edit from the ⋯ menu of any anime, manga, game, season, episode, person, or character, and follow it here." : {
+      "comment" : "The text shown on Your Contributions before the user has suggested any change."
+    },
+    "Suggest Something New" : {
+      "comment" : "The title of the button that opens a menu of new anime, manga, games, people and characters to suggest."
+    },
+    "Swipe right to approve a change or left to reject it. A change goes live or is rejected once enough reviewers agree." : {
+      "comment" : "The text under a change on Review Changes, explaining the swipe actions."
+    },
+    "Text Color %lld" : {
+      "comment" : "The title of the row with one of the four text colors recorded for an image."
+    },
+    "The episodes are already numbered this way." : {
+      "comment" : "The text shown on Renumber Episodes when no number changes."
+    },
+    "The episodes are numbered 1, 2, 3 and on with no gaps. Each change shows in the episode's history and locks its numbers against importers." : {
+      "comment" : "The text under the options of Renumber Episodes."
+    },
+    "The One That Stays" : {
+      "comment" : "The title of the section that picks the entry a merge keeps."
+    },
+    "Undo Merge" : {
+      "comment" : "The title of the action that puts a merged entry back with everything the merge moved."
+    },
+    "Uploading…" : {
+      "comment" : "The title of the row that adds an image to a list while an image is uploading."
+    },
+    "Waits for the owner" : {
+      "comment" : "The line of a delete or merge that waits for the owner's approval."
+    },
+    "What Moves" : {
+      "comment" : "The title of the list of library entries, ratings, and more that move when an entry is merged."
+    },
+    "What you changed, and why" : {
+      "comment" : "The placeholder of the field where people explain their changes."
+    },
+    "Why are you rejecting this change?" : {
+      "comment" : "The title of the prompt that asks staff for the reason of a rejection. The author sees the reason."
+    },
+    "Why are you restoring this entry?" : {
+      "comment" : "The title of the prompt that asks staff for the reason of restoring a deleted entry."
+    },
+    "Why are you reverting this change?" : {
+      "comment" : "The title of the prompt that asks staff for the reason of a revert."
+    },
+    "Why are you undoing this merge?" : {
+      "comment" : "The title of the prompt that asks for the reason before a merge is undone."
+    },
+    "Width" : {
+      "comment" : "The title of the row with the width recorded for an image."
+    },
+    "Withdraw" : {
+      "comment" : "The title of the swipe action that withdraws a change while it waits for review."
+    },
+    "Withdrawn" : {
+      "comment" : "The status of a change the user withdrew before it was reviewed."
+    },
+    "Your changes were saved." : {
+      "comment" : "The message shown once every change is live."
+    },
+    "Your changes were sent for review." : {
+      "comment" : "The message shown once every change waits for review."
+    },
+    "Your Contributions" : {
+      "comment" : "The title of the screen that lists the changes the user suggested to the catalog."
+    }
+  },
+  "version" : "1.0"
+}

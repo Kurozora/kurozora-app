@@ -71,6 +71,8 @@ import UIKit
 				}
 			case .newDigest:
 				return DigestCollectionViewController()
+			case .contributionReviewed:
+				return YourContributionsViewController()
 			default: break
 			}
 

@@ -149,6 +149,21 @@ extension UIColor {
 		self.init(red: red, green: green, blue: blue, transparency: trans)
 	}
 
+	// MARK: - Properties
+	/// The color as an uppercase sRGB hexadecimal string.
+	var hexString: String {
+		guard
+			let sRGBColorSpace = CGColorSpace(name: CGColorSpace.sRGB),
+			let components = self.cgColor.converted(to: sRGBColorSpace, intent: .defaultIntent, options: nil)?.components,
+			components.count >= 3
+		else { return "#000000" }
+
+		let red = Int((min(max(components[0], 0), 1) * 255).rounded())
+		let green = Int((min(max(components[1], 0), 1) * 255).rounded())
+		let blue = Int((min(max(components[2], 0), 1) * 255).rounded())
+		return String(format: "#%02X%02X%02X", red, green, blue)
+	}
+
 	// MARK: - Functions
 	/// Lighten a color.
 	///

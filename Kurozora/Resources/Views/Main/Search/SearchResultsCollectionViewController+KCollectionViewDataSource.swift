@@ -155,7 +155,7 @@ extension SearchResultsCollectionViewController {
 		case .single, .library:
 			break
 		case .multiple:
-			if self.snapshot.numberOfSections == 0 {
+			if self.snapshot.numberOfSections == 0, !self.isOfferingNewEntry {
 				if self.discoverSuggestions.count != 0 {
 					let discoverSuggestionItems: [SearchResults.Item] = self.discoverSuggestions.map { discoverSuggestion in
 						.discoverSuggestion(discoverSuggestion)

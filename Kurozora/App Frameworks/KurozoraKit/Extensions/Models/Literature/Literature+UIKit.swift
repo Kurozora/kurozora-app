@@ -91,6 +91,10 @@ import UIKit
 		let shareMenu = UIMenu(title: "", options: .displayInline, children: shareMenuChildren)
 		menuElements.append(shareMenu)
 
+		if let suggestEditMenu = ContributionEntryKind.literature.suggestEditMenu(entryID: self.id, in: viewController) {
+			menuElements.append(suggestEditMenu)
+		}
+
 		// Create "remove from library" menu
 		if User.isSignedIn {
 			if libraryStatus != .none {

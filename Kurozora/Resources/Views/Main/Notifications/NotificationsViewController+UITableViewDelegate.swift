@@ -46,6 +46,8 @@ extension NotificationsTableViewController {
 			self.show(EpisodeDetailsCollectionViewController()(with: episodeID), sender: nil)
 		case .newDigest:
 			WorkflowController.shared.openDigest(in: self)
+		case .contributionReviewed:
+			self.show(YourContributionsViewController(), sender: nil)
 		default: break
 		}
 	}

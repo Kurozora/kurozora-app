@@ -133,6 +133,9 @@ extension SettingsTableViewController {
 		/// The row representing the switch account cell.
 		case switchAccount
 
+		/// The row representing the contributions cell.
+		case contributions
+
 		/// The row representing the confirm email address cell.
 		case confirmEmail
 
@@ -235,7 +238,7 @@ extension SettingsTableViewController {
 		#if DEBUG
 		/// An array containing all settings rows.
 		static let all: [Row] = [
-			.account, .switchAccount, .confirmEmail,
+			.account, .switchAccount, .contributions, .confirmEmail,
 			.keychain, .syncScenarios, .themeLab,
 			.browser, .cache, .displayBlindness, .gestures, .icon, .library, .lowDataMode, .media, .motion, .music, .theme,
 			.notifications, .soundsAndHaptics, .reminder,
@@ -247,7 +250,7 @@ extension SettingsTableViewController {
 		#else
 		/// An array containing all normal user settings rows.
 		static let all: [Row] = [
-			.account, .switchAccount, .confirmEmail,
+			.account, .switchAccount, .contributions, .confirmEmail,
 			.browser, .cache, .displayBlindness, .gestures, .icon, .library, .lowDataMode, .media, .motion, .music, .theme,
 			.notifications, .soundsAndHaptics, .reminder,
 			.biometrics, .privacy,
@@ -259,6 +262,10 @@ extension SettingsTableViewController {
 
 		/// An array containing all account section settings rows.
 		static var allAccount: [Row] {
+			if User.current?.attributes.canContribute == true {
+				return [.account, .switchAccount, .contributions]
+			}
+
 			if User.isSignedIn || !AccountManager.shared.allAccounts().isEmpty {
 				return [.account, .switchAccount]
 			}
@@ -322,6 +329,8 @@ extension SettingsTableViewController {
 				return .accountSegue
 			case .switchAccount:
 				return .switchAccountSegue
+			case .contributions:
+				return .contributionsSegue
 			case .confirmEmail:
 				return .emailVerificationSegue
 			case .keychain:
@@ -376,7 +385,7 @@ extension SettingsTableViewController {
 			switch self {
 			case .account:
 				return User.isSignedIn ? .chevron : .none
-			case .switchAccount:
+			case .switchAccount, .contributions:
 				return .chevron
 			case .confirmEmail:
 				return .chevron
@@ -454,6 +463,8 @@ extension SettingsTableViewController {
 				return User.current?.attributes.username ?? L10n.accountHeadline
 			case .switchAccount:
 				return L10n.switchAccount
+			case .contributions:
+				return ContributionsViewController.hasMoreThanYourContributions ? L10n.contributions : L10n.yourContributions
 			case .confirmEmail:
 				return L10n.confirmEmailAddress
 			case .keychain:
@@ -552,6 +563,8 @@ extension SettingsTableViewController {
                 return .Placeholders.userProfile
 			case .switchAccount:
                 return .Icons.personArrow2Circlepath
+			case .contributions:
+				return .Icons.checkmarkSeal
 			case .confirmEmail:
 				return nil
 			case .keychain:

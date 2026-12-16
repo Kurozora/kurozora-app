@@ -14,6 +14,7 @@ class SettingsTableViewController: KTableViewController, TypedSegueHandling {
 	enum SegueIdentifiers: String, SegueIdentifier {
 		case accountSegue
 		case switchAccountSegue
+		case contributionsSegue
 		case emailVerificationSegue
 		case keysSegue
 		case syncScenariosSegue
@@ -183,6 +184,7 @@ class SettingsTableViewController: KTableViewController, TypedSegueHandling {
 		switch identifier {
 		case .accountSegue: return AccountTableViewController()
 		case .switchAccountSegue: return SwitchAccountsTableViewController()
+		case .contributionsSegue: return ContributionsViewController.hasMoreThanYourContributions ? ContributionsViewController() : YourContributionsViewController()
 		case .emailVerificationSegue: return EmailVerificationSettingsViewController()
 		case .keysSegue: return DebugSettingsTableViewController()
 		case .syncScenariosSegue:
@@ -223,7 +225,7 @@ class SettingsTableViewController: KTableViewController, TypedSegueHandling {
 		guard let identifier = identifier as? SegueIdentifiers else { return }
 
 		switch identifier {
-		case .accountSegue, .switchAccountSegue, .emailVerificationSegue, .keysSegue, .syncScenariosSegue, .themeLabSegue,
+		case .accountSegue, .switchAccountSegue, .contributionsSegue, .emailVerificationSegue, .keysSegue, .syncScenariosSegue, .themeLabSegue,
 		     .browserSegue, .displaySegue, .gesturesSegue, .iconSegue,
 		     .librarySegue, .mediaSegue, .musicSegue, .lowDataModeSegue, .motionSegue, .themeSegue,
 		     .notificationSegue, .remindersSegue, .soundSegue,
@@ -378,7 +380,7 @@ extension SettingsTableViewController {
 		}
 
 		switch sectionRow {
-		case .switchAccount, .confirmEmail,
+		case .switchAccount, .contributions, .confirmEmail,
 		     .keychain, .syncScenarios, .themeLab,
 		     .browser, .cache, .displayBlindness, .gestures, .icon, .library, .media, .music, .lowDataMode, .motion, .theme,
 		     .soundsAndHaptics, .reminder,

@@ -18,6 +18,7 @@ enum ProfileBadge {
 	case pro(username: String)
 	case subscriber(username: String, subscribedAt: Date)
 	case verified(username: String)
+	case contributor(username: String)
 
 	// MARK: - Properties
 	/// The title value of a profile badge.
@@ -37,6 +38,8 @@ enum ProfileBadge {
 			return "Kurozora+"
 		case .verified:
 			return L10n.badgeVerifiedTitle
+		case .contributor:
+			return L10n.badgeContributorTitle
 		}
 	}
 
@@ -57,6 +60,8 @@ enum ProfileBadge {
 			return L10n.badgeSubscriberDescription(username, since: subscribedAt.formatted(date: .abbreviated, time: .omitted))
 		case .verified(let username):
 			return L10n.badgeVerifiedDescription(username)
+		case .contributor(let username):
+			return L10n.badgeContributorDescription(username)
 		}
 	}
 
@@ -77,6 +82,8 @@ enum ProfileBadge {
 			return L10n.becomeASubscriber
 		case .verified:
 			return L10n.badgeGetVerified
+		case .contributor:
+			return L10n.badgeStartContributing
 		}
 	}
 
@@ -117,6 +124,8 @@ enum ProfileBadge {
 			}
 		case .verified:
             return .Badges.checkmarkSeal
+		case .contributor:
+			return UIImage(systemName: "pencil.circle.fill")?.withTintColor(.systemOrange, renderingMode: .alwaysOriginal)
 		}
 	}
 }

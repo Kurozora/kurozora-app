@@ -32,6 +32,8 @@ extension UserNotificationType {
 			return L10n.moderation
 		case .newDigest:
 			return L10n.digest
+		case .contributionReviewed:
+			return L10n.yourContributions
 		case .other:
 			return L10n.other
 		}
@@ -56,6 +58,8 @@ extension UserNotificationType {
             return .Icons.shieldCheckered
 		case .newDigest:
             return .Icons.libraryChartBarXaxisAscendingBadgeClock
+		case .contributionReviewed:
+			return .Icons.checkmarkSeal
 		case .other:
             return .Icons.appBadge
 		}

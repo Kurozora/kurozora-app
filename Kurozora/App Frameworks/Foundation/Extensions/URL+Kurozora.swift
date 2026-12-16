@@ -47,6 +47,9 @@ extension URL {
 	/// The Community Guidelines page URL of Kurozora.
 	static let communityGuidelinesURL = URL(string: "https://kurozora.app/kb/guidelines")
 
+	/// The page URL of Kurozora that explains contributing to the catalog.
+	static let contributingGuideURL = URL(string: "https://kurozora.app/kb/contributing")
+
 	/// The user's home folder.
 	static var userHome: URL {
 		#if targetEnvironment(macCatalyst)

@@ -719,8 +719,8 @@ class SearchResultsCollectionViewController: KCollectionViewController, SectionF
 				}
 			}
 
-			// Update data source.
 			self.updateDataSource()
+			self.updateNewEntryView(for: scope)
 
 			await self.prefetchCurrentSections()
 		} catch {
