@@ -136,6 +136,60 @@ extension L10n {
 		}
 	}
 
+	/// The title of the action that suggests a new entry of a catalog list.
+	///
+	/// - Tag: L10n-suggestNewCatalogEntry
+	static var suggestNewCatalogEntry: String {
+		L10n.resolve {
+			String(localized: "Suggest a New Entry", table: "Contributions", bundle: LanguageManager.shared.bundle, locale: LanguageManager.shared.locale, comment: "The title of the action that suggests a new studio, song, tag, or other catalog list entry.")
+		}
+	}
+
+	/// The title of the editor of a new entry of a catalog list.
+	///
+	/// - Tag: L10n-newEntryEditorTitle
+	static var newEntryEditorTitle: String {
+		L10n.resolve {
+			String(localized: "New Entry", table: "Contributions", bundle: LanguageManager.shared.bundle, locale: LanguageManager.shared.locale, comment: "The title of the editor that adds a new studio, song, tag, or other catalog list entry.")
+		}
+	}
+
+	/// The title of the action and screen that refresh an entry from its sources.
+	///
+	/// - Tag: L10n-refreshFromSources
+	static var refreshFromSources: String {
+		L10n.resolve {
+			String(localized: "Refresh from Sources", table: "Contributions", bundle: LanguageManager.shared.bundle, locale: LanguageManager.shared.locale, comment: "The title of the action and screen where staff update an anime, manga, game, person, or character from MyAnimeList, TVDB, and other sources.")
+		}
+	}
+
+	/// The title of the button that starts refreshing an entry.
+	///
+	/// - Tag: L10n-refreshEntry
+	static var refreshEntry: String {
+		L10n.resolve {
+			String(localized: "catalogEditor.refresh", defaultValue: "Refresh", table: "Contributions", bundle: LanguageManager.shared.bundle, locale: LanguageManager.shared.locale, comment: "The title of the button that starts updating an entry from the picked sources.")
+		}
+	}
+
+	/// The explanation at the top of the refresh screen.
+	///
+	/// - Tag: L10n-refreshSourcesFooter
+	static var refreshSourcesFooter: String {
+		L10n.resolve {
+			String(localized: "The sources run in the background and update the fields nobody locked. Every change shows in History.", table: "Contributions", bundle: LanguageManager.shared.bundle, locale: LanguageManager.shared.locale, comment: "The explanation on the screen where staff refresh an entry from its sources.")
+		}
+	}
+
+	/// The message shown once a refresh started.
+	///
+	/// - Tag: L10n-refreshStartedMessage
+	static var refreshStartedMessage: String {
+		L10n.resolve {
+			String(localized: "It’s refreshing in the background. The changes show in History as they arrive.", table: "Contributions", bundle: LanguageManager.shared.bundle, locale: LanguageManager.shared.locale, comment: "The message shown after staff start refreshing an entry from its sources.")
+		}
+	}
+
 	/// The title of the screen that lists contributions waiting for staff review.
 	///
 	/// - Tag: L10n-reviewQueue

@@ -30,6 +30,18 @@ extension ContributionEntryKind {
 			return L10n.suggestNewSeason
 		case .episode:
 			return L10n.suggestNewEpisode
+		case .studio, .song, .franchise, .tag, .genre, .theme, .staffRole, .language, .platform, .player, .provider:
+			return L10n.suggestNewCatalogEntry
+		}
+	}
+
+	/// Whether staff can delete and merge entries of the kind.
+	var isRemovable: Bool {
+		switch self {
+		case .show, .literature, .game, .season, .episode, .person, .character:
+			return true
+		case .studio, .song, .franchise, .tag, .genre, .theme, .staffRole, .language, .platform, .player, .provider:
+			return false
 		}
 	}
 
@@ -50,6 +62,8 @@ extension ContributionEntryKind {
 			return L10n.newSeasonEditorTitle
 		case .episode:
 			return L10n.newEpisodeEditorTitle
+		case .studio, .song, .franchise, .tag, .genre, .theme, .staffRole, .language, .platform, .player, .provider:
+			return L10n.newEntryEditorTitle
 		}
 	}
 
@@ -116,13 +130,22 @@ extension ContributionEntryKind {
 			entryActions.append(UIAction(title: L10n.entryLocks, image: UIImage(systemName: "lock")) { [weak viewController] _ in
 				viewController?.show(EntryLocksViewController(kind: self, entryID: entryID), sender: nil)
 			})
+
+			switch self {
+			case .show, .literature, .game, .person, .character, .studio:
+				entryActions.append(UIAction(title: L10n.refreshFromSources, image: UIImage(systemName: "arrow.clockwise")) { [weak viewController] _ in
+					viewController?.show(RefreshSourcesViewController(kind: self, entryID: entryID), sender: nil)
+				})
+			default:
+				break
+			}
 		} else {
 			entryActions.append(UIAction(title: L10n.yourContributions, image: UIImage(systemName: "checkmark.seal")) { [weak viewController] _ in
 				viewController?.show(YourContributionsViewController(), sender: nil)
 			})
 		}
 
-		if User.current?.attributes.canAdminister == true {
+		if User.current?.attributes.canAdminister == true, self.isRemovable {
 			removalActions.append(UIAction(title: L10n.mergeEntry, image: UIImage(systemName: "arrow.triangle.merge")) { [weak viewController] _ in
 				viewController?.show(EntryRemovalViewController(action: .merge, kind: self, entryID: entryID), sender: nil)
 			})
