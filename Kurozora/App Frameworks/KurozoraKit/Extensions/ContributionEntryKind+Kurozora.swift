@@ -30,8 +30,18 @@ extension ContributionEntryKind {
 			return L10n.suggestNewSeason
 		case .episode:
 			return L10n.suggestNewEpisode
-		case .studio, .song, .franchise, .tag, .genre, .theme, .staffRole, .language, .platform, .player, .provider:
+		case .studio, .song, .franchise, .tag, .genre, .theme, .platform, .player, .provider:
 			return L10n.suggestNewCatalogEntry
+		}
+	}
+
+	/// Whether only editors can edit entries of the kind.
+	var isEditorOnly: Bool {
+		switch self {
+		case .genre, .theme, .platform, .player, .provider:
+			return true
+		case .show, .literature, .game, .season, .episode, .person, .character, .studio, .song, .franchise, .tag:
+			return false
 		}
 	}
 
@@ -40,7 +50,7 @@ extension ContributionEntryKind {
 		switch self {
 		case .show, .literature, .game, .season, .episode, .person, .character:
 			return true
-		case .studio, .song, .franchise, .tag, .genre, .theme, .staffRole, .language, .platform, .player, .provider:
+		case .studio, .song, .franchise, .tag, .genre, .theme, .platform, .player, .provider:
 			return false
 		}
 	}
@@ -62,7 +72,7 @@ extension ContributionEntryKind {
 			return L10n.newSeasonEditorTitle
 		case .episode:
 			return L10n.newEpisodeEditorTitle
-		case .studio, .song, .franchise, .tag, .genre, .theme, .staffRole, .language, .platform, .player, .provider:
+		case .studio, .song, .franchise, .tag, .genre, .theme, .platform, .player, .provider:
 			return L10n.newEntryEditorTitle
 		}
 	}
@@ -75,7 +85,7 @@ extension ContributionEntryKind {
 	///
 	/// - Returns: The menu when the signed in user can suggest changes.
 	func suggestEditMenu(entryID: KurozoraItemID, in viewController: UIViewController) -> UIMenu? {
-		guard User.current?.attributes.canContribute == true else { return nil }
+		guard self.isEditorOnly ? User.current?.attributes.canEditCatalog == true : User.current?.attributes.canContribute == true else { return nil }
 
 		let suggestEditAction = UIAction(title: L10n.suggestAnEdit, image: .Symbols.personAndPencilAndRulerFill) { _ in
 			Self.presentCatalogEditor(for: .entry(self, entryID.rawValue), title: L10n.suggestAnEdit, in: viewController)

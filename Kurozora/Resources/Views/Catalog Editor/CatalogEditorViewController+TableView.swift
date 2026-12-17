@@ -414,6 +414,14 @@ extension CatalogEditorViewController {
 			cell?.configure(title: field.name, help: field.help)
 			cell?.showSwitch(isOn: value.boolValue ?? false)
 			return cell ?? UITableViewCell()
+		case .color:
+			let hexString = value.stringValue
+			let cell = self.tableView.dequeueReusableCell(withIdentifier: CatalogEditorFieldCell.self, for: indexPath)
+			cell?.delegate = self
+			cell?.configure(title: field.name, help: field.help)
+			cell?.showDetail(hexString ?? L10n.noValue)
+			cell?.showColorWell(color: hexString.flatMap { UIColor(hexString: $0) }, title: field.name)
+			return cell ?? UITableViewCell()
 		case .date, .dateTime, .time:
 			let cell = self.tableView.dequeueReusableCell(withIdentifier: CatalogEditorFieldCell.self, for: indexPath)
 			cell?.delegate = self
@@ -753,6 +761,21 @@ extension CatalogEditorViewController: CatalogEditorFieldCellDelegate {
 		switch row {
 		case .field(let key):
 			self.setValue(.string(self.dateFormatter(for: field.kind).string(from: date)), for: key)
+		default:
+			break
+		}
+	}
+
+	func catalogEditorFieldCell(_ cell: CatalogEditorFieldCell, didPickColor color: UIColor?) {
+		guard
+			let indexPath = self.tableView.indexPath(for: cell),
+			let (row, _) = self.row(at: indexPath)
+		else { return }
+
+		switch row {
+		case .field(let key):
+			self.setValue(color.map { .string($0.hexString) } ?? .null, for: key)
+			cell.showDetail(color?.hexString ?? L10n.noValue)
 		default:
 			break
 		}
