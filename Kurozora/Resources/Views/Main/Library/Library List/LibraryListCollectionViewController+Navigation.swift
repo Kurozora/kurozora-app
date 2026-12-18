@@ -21,15 +21,27 @@ extension LibraryListCollectionViewController {
 extension LibraryListCollectionViewController: UICollectionViewDragDelegate {
 	func collectionView(_ collectionView: UICollectionView, itemsForBeginning session: UIDragSession, at indexPath: IndexPath) -> [UIDragItem] {
 		guard let libraryBaseCollectionViewCell = collectionView.cellForItem(at: indexPath) as? LibraryBaseCollectionViewCell else { return [] }
-		guard let selectedEntry = self.entries[safe: indexPath.row] else { return [] }
+		guard let item = self.dataSource.itemIdentifier(for: indexPath) else { return [] }
 
-		let userActivity = selectedEntry.openDetailUserActivity
+		let userActivity: NSUserActivity
+		var localObject: LocalLibraryEntry?
+
+		switch item {
+		case .entry(let objectID):
+			guard let selectedEntry = LibraryStore.shared.entry(for: objectID) else { return [] }
+			userActivity = selectedEntry.openDetailUserActivity
+			localObject = selectedEntry
+		case .indexEntry:
+			guard let selectedEntry = self.projection(for: item, at: indexPath) else { return [] }
+			userActivity = selectedEntry.openDetailUserActivity
+		}
+
 		let itemProvider = NSItemProvider(object: (libraryBaseCollectionViewCell as? LibraryDetailedCollectionViewCell)?.episodeImageView?.image ?? libraryBaseCollectionViewCell.posterImageView.image ?? .Placeholders.showPoster)
 		itemProvider.suggestedName = libraryBaseCollectionViewCell.primaryLabel.text
 		itemProvider.registerObject(userActivity, visibility: .all)
 
 		let dragItem = UIDragItem(itemProvider: itemProvider)
-		dragItem.localObject = selectedEntry
+		dragItem.localObject = localObject
 
 		return [dragItem]
 	}

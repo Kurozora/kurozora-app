@@ -23,17 +23,17 @@ class LibraryCompactCollectionViewCell: LibraryBaseCollectionViewCell {
 	}
 
 	// MARK: - Functions
-	/// Configures the cell with the given local library entry.
+	/// Configures the cell with the given library entry.
 	///
 	/// - Parameters:
-	///    - entry: The local library entry to render.
+	///    - entry: The library entry to render.
 	///    - showSelectionIcon: A boolean value that indicates whether the selection icon is visible.
 	///    - titleVisibility: The compact-layout title visibility to apply.
-	func configure(using entry: LocalLibraryEntry, showSelectionIcon: Bool, titleVisibility: LibraryCompactTitleVisibility) {
+	func configure(using entry: LibraryEntryProjection, showSelectionIcon: Bool, titleVisibility: LibraryCompactTitleVisibility) {
 		super.configure(using: entry, showSelectionIcon: showSelectionIcon)
 
-		let hasRealPoster = !(entry.trackable?.poster?.url.isEmpty ?? true)
-		self.applyTitleVisibility(titleVisibility, hasRealPoster: hasRealPoster, title: entry.trackable?.title)
+		let hasRealPoster = !(entry.poster?.url.isEmpty ?? true)
+		self.applyTitleVisibility(titleVisibility, hasRealPoster: hasRealPoster, title: entry.title)
 	}
 
 	// MARK: - Helpers

@@ -191,8 +191,9 @@ class BaseLockupCollectionViewCell: KCollectionViewCell {
 
 		self.configureRank(nil)
 
-		entry.bannerImage(imageView: self.bannerImageView)
-		entry.posterImage(imageView: self.posterImageView)
+		let projection = LibraryEntryProjection(entry: entry)
+		projection.bannerImage(imageView: self.bannerImageView)
+		projection.posterImage(imageView: self.posterImageView)
 
 		let library = LibraryStore.shared.effectiveLibrary(forTrackableID: entry.trackableID, kind: entry.kind)
 		self.configureLibraryStatus(with: library?.status)

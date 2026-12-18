@@ -236,7 +236,8 @@ extension LibraryViewController: LibraryListViewControllerDelegate {
 	/// Renders the item count as the navigation subtitle.
 	func updateNavigationSubtitle() {
 		let syncProgress = LibrarySyncProgress.shared
-		let syncingCount = syncProgress.isSyncing ? (syncProgress.expectedCount ?? syncProgress.appliedCount) : 0
+		let isOwnLibrary = self.viewedUser == User.current
+		let syncingCount = isOwnLibrary && syncProgress.isSyncing ? (syncProgress.expectedCount ?? syncProgress.appliedCount) : 0
 		let totalCount = self.lastReportedTotalCount
 
 		if #available(iOS 26.0, macOS 26.0, tvOS 26.0, visionOS 26.0, watchOS 9.0, *) {

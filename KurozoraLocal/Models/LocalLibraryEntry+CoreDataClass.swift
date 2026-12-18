@@ -34,20 +34,43 @@ class LocalLibraryEntry: NSManagedObject {
 
 	/// The moment the entry next airs or publishes.
 	var nextAiringDate: Date? {
-		if self.kind == .shows,
-		   let context = self.managedObjectContext,
-		   let nextEpisodeDate = LocalEpisodeSnapshot.upcoming(forTrackableIDs: [self.trackableID], userSlug: self.userSlug, in: context).first?.startedAt {
-			return nextEpisodeDate
-		}
-
-		if let airingDate = self.trackable?.airingDate, airingDate > Date() {
-			return airingDate
-		}
-
-		return self.trackable?.inferredAiringDate
+		return Self.nextAiringDate(
+			kind: self.kind,
+			trackableID: self.trackableID,
+			userSlug: self.userSlug,
+			airingDate: self.trackable?.airingDate,
+			inferredAiringDate: self.trackable?.inferredAiringDate,
+			in: self.managedObjectContext
+		)
 	}
 
 	// MARK: - Functions
+	/// Returns the moment a trackable next airs or publishes.
+	///
+	/// - Parameters:
+	///    - kind: The library kind of the trackable.
+	///    - trackableID: The identifier of the trackable.
+	///    - userSlug: The account slug whose stored episodes are searched.
+	///    - airingDate: The trackable's next broadcast or publication date.
+	///    - inferredAiringDate: The trackable's inferred next airing.
+	///    - context: The managed object context holding the stored episodes.
+	///
+	/// - Returns: The next airing date.
+	static func nextAiringDate(kind: LibraryKind, trackableID: String, userSlug: String?, airingDate: Date?, inferredAiringDate: @autoclosure () -> Date?, in context: NSManagedObjectContext?) -> Date? {
+		if kind == .shows,
+		   let userSlug,
+		   let context,
+		   let nextEpisodeDate = LocalEpisodeSnapshot.upcoming(forTrackableIDs: [trackableID], userSlug: userSlug, in: context).first?.startedAt {
+			return nextEpisodeDate
+		}
+
+		if let airingDate, airingDate > Date() {
+			return airingDate
+		}
+
+		return inferredAiringDate()
+	}
+
 	/// Upserts an entry from a sync delta row into the given context.
 	///
 	/// - Parameters:

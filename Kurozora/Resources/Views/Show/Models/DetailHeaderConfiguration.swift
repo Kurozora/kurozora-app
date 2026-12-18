@@ -123,7 +123,7 @@ struct DetailHeaderConfiguration {
 
 		self.libraryKind = entry.kind
 		self.title = trackable?.title ?? ""
-		self.tags = entry.informationStringShort
+		self.tags = LibraryEntryProjection(entry: entry).informationStringShort
 		self.statusName = trackable?.statusName
 		self.statusColorHex = AiringStatusStore.shared.colorHex(forStatusName: trackable?.statusName)
 		self.rank = trackable?.popularityRank?.intValue ?? 0

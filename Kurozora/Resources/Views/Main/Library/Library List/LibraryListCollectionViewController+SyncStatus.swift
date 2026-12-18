@@ -31,7 +31,10 @@ extension LibraryListCollectionViewController {
 
 	/// Adds the sync status above the list.
 	func configureSyncStatusView() {
+		self.syncStatusView.isHidden = self.isViewingOtherUser
 		self.collectionView.addSubview(self.syncStatusView)
+
+		guard !self.isViewingOtherUser else { return }
 
 		NotificationCenter.default.addObserver(self, selector: #selector(self.handleSyncStatusDidChange), name: .KLibrarySyncProgressDidChange, object: nil)
 		self.refreshSyncStatus()
@@ -39,7 +42,7 @@ extension LibraryListCollectionViewController {
 
 	/// Lays the sync status out above the list.
 	func layoutSyncStatusView() {
-		let height = self.syncStatusHeight
+		let height = self.isViewingOtherUser ? 0 : self.syncStatusHeight
 		self.syncStatusView.isHidden = self.totalLibraryItemsCount == 0 || height == 0
 
 		let topInset = Self.baseTopInset + (self.syncStatusView.isHidden ? 0 : height)

@@ -22,7 +22,7 @@ extension LibraryListCollectionViewController {
 		}
 	}
 
-	/// Fetches the library entries for the current user from the local store and applies them to the data source.
+	/// Fetches the viewed user's library entries and applies them to the data source.
 	func fetchLibrary() async {
 		guard self.viewedUser != nil else {
 			DispatchQueue.main.async { [weak self] in
@@ -33,6 +33,11 @@ extension LibraryListCollectionViewController {
 				}
 			}
 
+			return
+		}
+
+		if self.isViewingOtherUser {
+			await self.fetchLibraryIndex()
 			return
 		}
 
@@ -107,6 +112,41 @@ extension LibraryListCollectionViewController {
 		}
 	}
 
+	/// Fetches the viewed user's library index and applies the active status page to the data source.
+	private func fetchLibraryIndex() async {
+		guard let viewedUser = self.viewedUser else { return }
+		let libraryKind = self.libraryKind
+
+		self.collectionView.backgroundView?.alpha = 0
+		self._prefersActivityIndicatorHidden = false
+
+		do {
+			let index = try await LibraryIndexStore.shared.index(forUser: viewedUser, kind: libraryKind)
+			guard libraryKind == self.libraryKind else { return }
+
+			self.indexEntries = LibraryIndexStore.entries(
+				from: index,
+				status: self.libraryStatus,
+				sortType: self.librarySortType,
+				sortOption: self.librarySortTypeOption
+			)
+		} catch {
+			guard libraryKind == self.libraryKind else { return }
+
+			print("Library index fetch failed: \(error.localizedDescription)")
+			self.indexEntries = []
+		}
+
+		self.totalLibraryItemsCount = self.indexEntries.count
+
+		if self.isPageVisible {
+			self.delegate?.libraryListViewController(updateTotalCount: self.totalLibraryItemsCount)
+		}
+
+		self.updateDataSource()
+		self._prefersActivityIndicatorHidden = true
+		self.toggleEmptyDataView()
+	}
 }
 
 // MARK: - Empty Data View

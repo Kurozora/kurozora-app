@@ -139,10 +139,10 @@ class LibraryTableCollectionViewCell: UICollectionViewCell {
 	///    - columns: The visible columns paired with their current widths, in left-to-right order.
 	///    - showPoster: A Boolean that indicates whether the title cell renders a poster with inline metadata.
 	///    - showSelectionIcon: A Boolean that indicates whether the cell renders its selection indicator.
-	///    - isLastRow: A Boolean that indicates whether the cell is the last row in its section. When `true`, the bottom row divider is hidden.
+	///    - isLastRow: A Boolean that indicates whether the cell is the last row in its section.
 	///    - delegate: The object that receives favorite, reminder, and rating callbacks.
 	func configure(
-		using entry: LocalLibraryEntry,
+		using entry: LibraryEntryProjection,
 		kind: LibraryKind,
 		columns: [(column: LibraryColumn, width: CGFloat)],
 		showPoster: Bool,
@@ -165,6 +165,7 @@ class LibraryTableCollectionViewCell: UICollectionViewCell {
 
 		self.applyWidths(columns)
 		self.populate(entry: entry, kind: kind, columns: columnIdentities, showPoster: showPoster)
+		self.applyInteractivity(delegate != nil, kind: kind)
 
 		self.rowDivider.isHidden = isLastRow
 		self.showSelectionIcon = showSelectionIcon
@@ -651,7 +652,7 @@ class LibraryTableCollectionViewCell: UICollectionViewCell {
 		self.literatureMask.frame = posterImageView.bounds
 	}
 
-	private func populate(entry: LocalLibraryEntry, kind: LibraryKind, columns: [LibraryColumn], showPoster: Bool) {
+	private func populate(entry: LibraryEntryProjection, kind: LibraryKind, columns: [LibraryColumn], showPoster: Bool) {
 		for column in columns {
 			guard let container = self.columnContainers[column] else {
 				continue
@@ -676,7 +677,7 @@ class LibraryTableCollectionViewCell: UICollectionViewCell {
 		}
 	}
 
-	private func populateTitle(container: UIView, entry: LocalLibraryEntry, showPoster: Bool) {
+	private func populateTitle(container: UIView, entry: LibraryEntryProjection, showPoster: Bool) {
 		if let label = container.viewWithTag(self.primaryLabelTag) as? UILabel {
 			label.text = Self.text(for: .title, entry: entry)
 		}
@@ -696,41 +697,71 @@ class LibraryTableCollectionViewCell: UICollectionViewCell {
 		self.applyVisibilityState(button: self.inlineVisibilityButton, entry: entry)
 	}
 
-	private func populateFavoriteColumn(container: UIView, entry: LocalLibraryEntry) {
+	private func populateFavoriteColumn(container: UIView, entry: LibraryEntryProjection) {
 		guard let button = container.viewWithTag(self.buttonValueTag) as? UIButton else { return }
 		self.applyFavoriteState(button: button, entry: entry)
 	}
 
-	private func populateReminderColumn(container: UIView, entry: LocalLibraryEntry) {
+	private func populateReminderColumn(container: UIView, entry: LibraryEntryProjection) {
 		guard let button = container.viewWithTag(self.buttonValueTag) as? UIButton else { return }
 		self.applyReminderState(button: button, entry: entry)
 	}
 
-	private func populateVisibilityColumn(container: UIView, entry: LocalLibraryEntry) {
+	private func populateVisibilityColumn(container: UIView, entry: LibraryEntryProjection) {
 		guard let button = container.viewWithTag(self.buttonValueTag) as? UIButton else { return }
 		self.applyVisibilityState(button: button, entry: entry)
 	}
 
-	private func populateRatingColumn(container: UIView, entry: LocalLibraryEntry) {
+	private func populateRatingColumn(container: UIView, entry: LibraryEntryProjection) {
 		guard let cosmosView = container.viewWithTag(self.cosmosValueTag) as? KCosmosView else { return }
 		cosmosView.rating = self.rating(for: entry) ?? 0
 	}
 
-	private func applyFavoriteState(button: UIButton?, entry: LocalLibraryEntry) {
+	/// Enables or disables the row's favorite, reminder, visibility and rating controls.
+	///
+	/// - Parameters:
+	///    - isInteractive: A Boolean that indicates whether the controls respond to touches.
+	///    - kind: The library kind the item belongs to.
+	private func applyInteractivity(_ isInteractive: Bool, kind: LibraryKind) {
+		let columnControls: [UIView?] = [
+			self.columnContainers[.favorite]?.viewWithTag(self.buttonValueTag),
+			self.columnContainers[.reminder]?.viewWithTag(self.buttonValueTag),
+			self.columnContainers[.visibility]?.viewWithTag(self.buttonValueTag),
+			self.columnContainers[.rating]?.viewWithTag(self.cosmosValueTag),
+		]
+		let inlineControls: [UIView?] = [
+			self.inlineFavoriteButton,
+			self.inlineReminderButton,
+			self.inlineVisibilityButton,
+			self.inlineCosmosView,
+		]
+
+		for control in (columnControls + inlineControls).compactMap(\.self) {
+			control.isUserInteractionEnabled = isInteractive
+		}
+
+		self.inlineReminderButton?.isHidden = !isInteractive || !LibraryColumn.reminder.isApplicable(to: kind)
+
+		if !isInteractive {
+			self.inlineVisibilityButton?.isHidden = true
+		}
+	}
+
+	private func applyFavoriteState(button: UIButton?, entry: LibraryEntryProjection) {
 		guard let button = button else { return }
 		let isFavorited = entry.isFavorited
 		self.updateButtonImage(button, systemName: isFavorited ? "heart.fill" : "heart")
 		button.accessibilityLabel = isFavorited ? L10n.removeFromFavorites : L10n.addToFavorites
 	}
 
-	private func applyReminderState(button: UIButton?, entry: LocalLibraryEntry) {
+	private func applyReminderState(button: UIButton?, entry: LibraryEntryProjection) {
 		guard let button = button else { return }
 		let hasReminder = entry.isReminded
 		self.updateButtonImage(button, systemName: hasReminder ? "bell.fill" : "bell")
 		button.accessibilityLabel = hasReminder ? L10n.removeReminder : L10n.addReminder
 	}
 
-	private func applyVisibilityState(button: UIButton?, entry: LocalLibraryEntry) {
+	private func applyVisibilityState(button: UIButton?, entry: LibraryEntryProjection) {
 		guard let button = button else { return }
 		let hiddenStatus = self.hiddenStatus(for: entry)
 		let isDisabled = hiddenStatus == .disabled
@@ -784,38 +815,36 @@ class LibraryTableCollectionViewCell: UICollectionViewCell {
 	}
 
 	// MARK: - Model accessors
-	private func hiddenStatus(for entry: LocalLibraryEntry) -> HiddenStatus {
-		// Visibility is only meaningful for shows, so other kinds keep the affordance disabled.
+	private func hiddenStatus(for entry: LibraryEntryProjection) -> HiddenStatus {
+		// Visibility is only meaningful for shows.
 		switch entry.kind {
 		case .shows: return entry.isHidden ? .hidden : .notHidden
 		case .literatures, .games: return .disabled
 		}
 	}
 
-	private func rating(for entry: LocalLibraryEntry) -> Double? {
-		return entry.review?.score?.doubleValue
+	private func rating(for entry: LibraryEntryProjection) -> Double? {
+		return entry.rating
 	}
 
 	/// Returns the rendered text for the given column of the supplied entry.
 	///
 	/// - Parameters:
 	///    - column: The column whose value to render.
-	///    - entry: The local library entry whose value to read.
+	///    - entry: The library entry whose value to read.
 	///
 	/// - Returns: The rendered string.
-	static func text(for column: LibraryColumn, entry: LocalLibraryEntry) -> String {
-		let trackable = entry.trackable
-
+	static func text(for column: LibraryColumn, entry: LibraryEntryProjection) -> String {
 		switch column {
-		case .title: return trackable?.title ?? ""
-		case .type: return trackable?.mediaTypeName ?? ""
-		case .status: return trackable?.statusName ?? ""
-		case .genres: return trackable?.genresLocalized ?? ""
-		case .year: return trackable?.firstAired.map(Self.year(of:)) ?? ""
-		case .studio: return trackable?.studioName ?? ""
-		case .tvRating: return trackable?.tvRatingName ?? ""
-		case .episodes, .chapters, .editions: return trackable?.episodeCount?.stringValue ?? ""
-		case .volumes: return trackable?.seasonCount?.stringValue ?? ""
+		case .title: return entry.title ?? ""
+		case .type: return entry.mediaTypeName ?? ""
+		case .status: return entry.statusName ?? ""
+		case .genres: return entry.genresLocalized ?? ""
+		case .year: return entry.firstAired.map(Self.year(of:)) ?? ""
+		case .studio: return entry.studioName ?? ""
+		case .tvRating: return entry.tvRatingName ?? ""
+		case .episodes, .chapters, .editions: return entry.episodeCount.map(String.init) ?? ""
+		case .volumes: return entry.seasonCount.map(String.init) ?? ""
 		case .dateAdded, .progress: return ""
 		case .rating, .favorite, .reminder, .visibility: return ""
 		}

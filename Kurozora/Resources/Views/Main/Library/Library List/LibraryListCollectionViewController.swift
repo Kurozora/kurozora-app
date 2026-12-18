@@ -13,6 +13,10 @@ class LibraryListCollectionViewController: KCollectionViewController, TypedSegue
 	// MARK: - Properties
 	/// The local library entries currently loaded for the active kind and status.
 	var entries: [LocalLibraryEntry] = []
+
+	/// The library index entries currently loaded for another user's library.
+	var indexEntries: [LibraryEntryProjection] = []
+
 	var sectionIndex: Int?
 	var totalLibraryItemsCount: Int = 0
 	var libraryKind: LibraryKind = UserSettings.libraryKind
@@ -64,6 +68,11 @@ class LibraryListCollectionViewController: KCollectionViewController, TypedSegue
 	var user: User?
 	var viewedUser: User? {
 		return self.user ?? User.current
+	}
+
+	/// Whether the list shows the library of a user other than the signed-in one.
+	var isViewingOtherUser: Bool {
+		return self.viewedUser != nil && self.viewedUser != User.current
 	}
 
 	// Refresh control
@@ -225,12 +234,13 @@ class LibraryListCollectionViewController: KCollectionViewController, TypedSegue
 			UserSettings.set(self.sectionIndex, forKey: .libraryPage)
 		}
 
-		if self.user == nil, self.libraryKind != UserSettings.libraryKind {
-			self.libraryKind = UserSettings.libraryKind
+		if let parentLibraryKind = (self.tabmanParent as? LibraryViewController)?.libraryKind, self.libraryKind != parentLibraryKind {
+			self.libraryKind = parentLibraryKind
 			self.libraryCellStyle = UserSettings.libraryCellStyle(for: self.libraryKind, status: self.libraryStatus)
 			self.libraryColumnPreferences = UserSettings.libraryColumnPreferences(for: self.libraryKind, status: self.libraryStatus)
 			self.libraryCompactTitleVisibility = UserSettings.libraryCompactTitleVisibility(for: self.libraryKind, status: self.libraryStatus)
 			self.entries = []
+			self.indexEntries = []
 			self.updateDataSource()
 			self.rebindLibraryObserver()
 
@@ -286,8 +296,10 @@ class LibraryListCollectionViewController: KCollectionViewController, TypedSegue
 
 	// MARK: - Functions
 	override func handleRefreshControl() {
-		self.entries = []
-		self.updateDataSource()
+		if !self.isViewingOtherUser {
+			self.entries = []
+			self.updateDataSource()
+		}
 
 		Task { [weak self] in
 			guard let self = self else { return }
@@ -410,7 +422,7 @@ class LibraryListCollectionViewController: KCollectionViewController, TypedSegue
 
 	override func prepare(for identifier: any SegueIdentifier, destination: UIViewController, sender: Any?) {
 		guard let identifier = identifier as? SegueIdentifiers else { return }
-		guard let entry = sender as? LocalLibraryEntry else { return }
+		guard let entry = sender as? LibraryEntryProjection else { return }
 		let itemID = KurozoraItemID(entry.trackableID)
 
 		switch identifier {

@@ -36,7 +36,7 @@ extension LibraryListCollectionViewController {
 				fatalError("Cannot dequeue reusable cell with identifier \(effectiveStyle.identifierString)")
 			}
 
-			guard let entry = LibraryStore.shared.entry(for: item.objectID) else { return libraryBaseCollectionViewCell }
+			guard let entry = self.projection(for: item, at: indexPath) else { return libraryBaseCollectionViewCell }
 
 			if let compact = libraryBaseCollectionViewCell as? LibraryCompactCollectionViewCell {
 				compact.configure(using: entry, showSelectionIcon: self.isEditing, titleVisibility: self.libraryCompactTitleVisibility)
@@ -63,16 +63,20 @@ extension LibraryListCollectionViewController {
 	}
 
 	override func updateDataSource() {
-		// Dedup objectIDs in `entries` itself — overlapping paged reads during a sync batch
-		// can duplicate rows, and `entries` must stay index-aligned with the applied snapshot.
-		var seenObjectIDs = Set<NSManagedObjectID>()
-		self.entries.removeAll { entry in
-			!seenObjectIDs.insert(entry.objectID).inserted
-		}
-
 		self.snapshot = NSDiffableDataSourceSnapshot<SectionLayoutKind, ItemKind>()
 		self.snapshot.appendSections([.main])
-		self.snapshot.appendItems(self.entries.map { ItemKind.entry($0.objectID) }, toSection: .main)
+
+		if self.isViewingOtherUser {
+			self.snapshot.appendItems(self.indexEntries.map { ItemKind.indexEntry($0.trackableID) }, toSection: .main)
+		} else {
+			// Dedup objectIDs in `entries` itself.
+			var seenObjectIDs = Set<NSManagedObjectID>()
+			self.entries.removeAll { entry in
+				!seenObjectIDs.insert(entry.objectID).inserted
+			}
+
+			self.snapshot.appendItems(self.entries.map { ItemKind.entry($0.objectID) }, toSection: .main)
+		}
 
 		self.dataSource.apply(self.snapshot, animatingDifferences: true)
 	}
@@ -100,8 +104,42 @@ extension LibraryListCollectionViewController {
 	///
 	/// - Returns: The visible columns paired with their resolved widths, in left-to-right order.
 	func visibleColumnsWithWidths() -> [(column: LibraryColumn, width: CGFloat)] {
-		return self.libraryColumnPreferences.visibleColumns(for: self.libraryKind).map { column in
-			(column: column, width: self.libraryColumnPreferences.width(for: column))
+		let ownerOnlyColumns: Set<LibraryColumn> = self.isViewingOtherUser ? [.reminder, .visibility] : []
+
+		return self.libraryColumnPreferences.visibleColumns(for: self.libraryKind)
+			.filter { !ownerOnlyColumns.contains($0) }
+			.map { column in
+				(column: column, width: self.libraryColumnPreferences.width(for: column))
+			}
+	}
+
+	/// Returns the library entry projection at the given index path.
+	///
+	/// - Parameter indexPath: The index path of the item.
+	///
+	/// - Returns: The projection of the item.
+	func projection(at indexPath: IndexPath) -> LibraryEntryProjection? {
+		guard let item = self.dataSource.itemIdentifier(for: indexPath) else { return nil }
+		return self.projection(for: item, at: indexPath)
+	}
+
+	/// Returns the library entry projection of the given item.
+	///
+	/// - Parameters:
+	///    - item: The item to project.
+	///    - indexPath: The index path of the item.
+	///
+	/// - Returns: The projection of the item.
+	func projection(for item: ItemKind, at indexPath: IndexPath) -> LibraryEntryProjection? {
+		switch item {
+		case .entry(let objectID):
+			return LibraryStore.shared.entry(for: objectID).map { LibraryEntryProjection(entry: $0) }
+		case .indexEntry(let trackableID):
+			if let indexEntry = self.indexEntries[safe: indexPath.item], indexEntry.trackableID == trackableID {
+				return indexEntry
+			}
+
+			return self.indexEntries.first { $0.trackableID == trackableID }
 		}
 	}
 
@@ -110,7 +148,7 @@ extension LibraryListCollectionViewController {
 			fatalError("Cannot dequeue reusable cell with identifier \(LibraryTableCollectionViewCell.reuseID)")
 		}
 
-		guard let entry = LibraryStore.shared.entry(for: item.objectID) else { return cell }
+		guard let entry = self.projection(for: item, at: indexPath) else { return cell }
 
 		let totalItems = collectionView.numberOfItems(inSection: indexPath.section)
 		let isLastRow = indexPath.item == totalItems - 1
@@ -122,7 +160,7 @@ extension LibraryListCollectionViewController {
 			showPoster: self.libraryColumnPreferences.showPoster,
 			showSelectionIcon: self.isEditing,
 			isLastRow: isLastRow,
-			delegate: self
+			delegate: self.isViewingOtherUser ? nil : self
 		)
 
 		return cell

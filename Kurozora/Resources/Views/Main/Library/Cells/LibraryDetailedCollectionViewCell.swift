@@ -34,7 +34,7 @@ class LibraryDetailedCollectionViewCell: LibraryBaseCollectionViewCell {
 	}
 
 	// MARK: - Functions
-	override func configure(using entry: LocalLibraryEntry, showSelectionIcon: Bool) {
+	override func configure(using entry: LibraryEntryProjection, showSelectionIcon: Bool) {
 		super.configure(using: entry, showSelectionIcon: showSelectionIcon)
 
 		self.primaryLabel.textColor = .white

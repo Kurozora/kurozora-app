@@ -35,14 +35,36 @@ class LocalTrackable: NSManagedObject {
 
 	/// The next airing inferred from the last known airing and the episode count.
 	var inferredAiringDate: Date? {
-		guard let anchorDate = self.airingDate ?? self.premiereDate else { return nil }
+		return Self.inferredAiringDate(
+			airingDate: self.airingDate,
+			firstAired: self.firstAired,
+			airTime: self.airTime,
+			durationCount: self.durationCount?.intValue,
+			episodeCount: self.episodeCount?.intValue
+		)
+	}
+
+	// MARK: - Functions
+	/// Returns the next airing inferred from the last known airing and the episode count.
+	///
+	/// - Parameters:
+	///    - airingDate: The last known broadcast or publication date.
+	///    - firstAired: The date the trackable first aired.
+	///    - airTime: The time of day the trackable airs in Japan.
+	///    - durationCount: The duration of an episode in seconds.
+	///    - episodeCount: The number of episodes the trackable has.
+	///
+	/// - Returns: The inferred next airing date.
+	static func inferredAiringDate(airingDate: Date?, firstAired: Date?, airTime: String?, durationCount: Int?, episodeCount: Int?) -> Date? {
+		let premiereDate = Self.premiereDate(firstAired: firstAired, airTime: airTime)
+		guard let anchorDate = airingDate ?? premiereDate else { return nil }
 
 		let secondsInWeek: TimeInterval = 7 * 24 * 60 * 60
-		let elapsed = Date().timeIntervalSince(anchorDate) - TimeInterval(self.durationCount?.intValue ?? 0)
+		let elapsed = Date().timeIntervalSince(anchorDate) - TimeInterval(durationCount ?? 0)
 		let weeksPassed = elapsed > 0 ? (elapsed / secondsInWeek).rounded(.up) : 0
 		let nextDate = anchorDate.addingTimeInterval(weeksPassed * secondsInWeek)
 
-		if let premiereDate = self.premiereDate, let episodeCount = self.episodeCount?.intValue, episodeCount > 0 {
+		if let premiereDate, let episodeCount, episodeCount > 0 {
 			let episodeNumber = Int((nextDate.timeIntervalSince(premiereDate) / secondsInWeek).rounded()) + 1
 
 			if episodeNumber > episodeCount {
@@ -53,9 +75,15 @@ class LocalTrackable: NSManagedObject {
 		return nextDate
 	}
 
-	/// The moment the trackable first aired.
-	private var premiereDate: Date? {
-		guard let firstAired = self.firstAired, let airTime = self.airTime else { return nil }
+	/// Returns the moment a trackable first aired.
+	///
+	/// - Parameters:
+	///    - firstAired: The date the trackable first aired.
+	///    - airTime: The time of day the trackable airs in Japan.
+	///
+	/// - Returns: The premiere date and time.
+	private static func premiereDate(firstAired: Date?, airTime: String?) -> Date? {
+		guard let firstAired, let airTime else { return nil }
 
 		let timeComponents = airTime.split(separator: ":").compactMap { Int($0) }
 		guard timeComponents.count >= 2 else { return nil }
@@ -73,7 +101,6 @@ class LocalTrackable: NSManagedObject {
 		return japanCalendar.date(from: premiereComponents)
 	}
 
-	// MARK: - Functions
 	/// Upserts the trackable a sync delta row describes.
 	///
 	/// - Parameters:

@@ -24,15 +24,14 @@ class LibraryListCollectionViewCell: LibraryBaseCollectionViewCell {
 	}
 
 	// MARK: - Functions
-	override func configure(using entry: LocalLibraryEntry, showSelectionIcon: Bool) {
+	override func configure(using entry: LibraryEntryProjection, showSelectionIcon: Bool) {
 		super.configure(using: entry, showSelectionIcon: showSelectionIcon)
 
 		self.informationLabel.text = entry.informationStringShort
 		self.estimatedAiringLabel.text = ""
 
-		let trackable = entry.trackable
-		let tagline = trackable?.tagline ?? ""
-		self.secondaryLabel.text = tagline.isEmpty ? trackable?.genresLocalized : tagline
+		let tagline = entry.tagline ?? ""
+		self.secondaryLabel.text = tagline.isEmpty ? entry.genresLocalized : tagline
 
 		let countdownStatusNames: [String]
 		switch entry.kind {
@@ -40,8 +39,8 @@ class LibraryListCollectionViewCell: LibraryBaseCollectionViewCell {
 		case .literatures, .games: countdownStatusNames = ["Not Published Yet", "Currently Publishing"]
 		}
 
-		if countdownStatusNames.contains(trackable?.statusName ?? ""), let airingDate = entry.nextAiringDate, let durationCount = trackable?.durationCount {
-			self.estimatedAiringLabel.startCountdown(to: airingDate, duration: durationCount.intValue)
+		if countdownStatusNames.contains(entry.statusName ?? ""), let airingDate = entry.nextAiringDate, let durationCount = entry.durationCount {
+			self.estimatedAiringLabel.startCountdown(to: airingDate, duration: durationCount)
 		}
 	}
 }

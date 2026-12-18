@@ -69,14 +69,14 @@ class LibraryBaseCollectionViewCell: UICollectionViewCell {
 	}
 
 	// MARK: - Functions
-	/// Configures the cell with the given local library entry.
+	/// Configures the cell with the given library entry.
 	///
 	/// - Parameters:
-	///    - entry: The local library entry to render.
+	///    - entry: The library entry to render.
 	///    - showSelectionIcon: A boolean value that indicates whether the selection icon is visible.
-	func configure(using entry: LocalLibraryEntry, showSelectionIcon: Bool) {
+	func configure(using entry: LibraryEntryProjection, showSelectionIcon: Bool) {
 		self.showSelectionIcon = showSelectionIcon
-		self.primaryLabel.text = entry.trackable?.title
+		self.primaryLabel.text = entry.title
 		entry.posterImage(imageView: self.posterImageView)
 
 		switch entry.kind {

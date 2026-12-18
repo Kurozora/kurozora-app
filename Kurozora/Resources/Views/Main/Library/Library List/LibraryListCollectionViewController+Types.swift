@@ -60,14 +60,8 @@ extension LibraryListCollectionViewController {
 		/// The item refers to a ``LocalLibraryEntry`` row in the local store.
 		case entry(_ objectID: NSManagedObjectID)
 
-		// MARK: - Properties
-		/// The Core Data identifier of the entry the item refers to.
-		var objectID: NSManagedObjectID {
-			switch self {
-			case .entry(let objectID):
-				return objectID
-			}
-		}
+		/// The item refers to an entry of another user's library index.
+		case indexEntry(_ trackableID: String)
 	}
 }
 
@@ -108,6 +102,7 @@ extension LibraryListCollectionViewController: LibraryViewControllerDelegate {
 
 		// Reset data and refetch
 		self.entries = []
+		self.indexEntries = []
 		self.updateDataSource()
 
 		// Refresh view
@@ -127,8 +122,11 @@ extension LibraryListCollectionViewController: LibraryViewControllerDelegate {
 	func sortLibrary(by sortType: LibrarySortType, option: LibrarySortOption) {
 		self.librarySortType = sortType
 		self.librarySortTypeOption = option
-		self.entries = []
-		self.updateDataSource()
+
+		if !self.isViewingOtherUser {
+			self.entries = []
+			self.updateDataSource()
+		}
 
 		Task { [weak self] in
 			guard let self = self else { return }

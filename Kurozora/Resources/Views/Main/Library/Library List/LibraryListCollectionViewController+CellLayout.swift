@@ -178,8 +178,9 @@ extension LibraryListCollectionViewController: LibraryTableHeaderReusableViewDel
 
 		// Measure every loaded entry
 		let showPoster = self.libraryColumnPreferences.showPoster
+		let loadedEntries = self.isViewingOtherUser ? self.indexEntries : self.entries.map { LibraryEntryProjection(entry: $0) }
 
-		for entry in self.entries {
+		for entry in loadedEntries {
 			let text = LibraryTableCollectionViewCell.text(for: column, entry: entry)
 			guard !text.isEmpty else { continue }
 			maxContentWidth = max(maxContentWidth, LibraryTableCollectionViewCell.fittedWidth(forText: text, column: column, showPoster: showPoster))

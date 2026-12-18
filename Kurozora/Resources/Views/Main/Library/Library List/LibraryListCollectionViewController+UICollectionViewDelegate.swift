@@ -16,7 +16,7 @@ extension LibraryListCollectionViewController {
 			return
 		}
 
-		guard let entry = self.entries[safe: indexPath.item] else { return }
+		guard let entry = self.projection(at: indexPath) else { return }
 
 		switch self.libraryKind {
 		case .shows: self.show(.showDetailsSegue, sender: entry)
@@ -31,7 +31,7 @@ extension LibraryListCollectionViewController {
 	}
 
 	override func collectionView(_ collectionView: UICollectionView, willDisplay cell: UICollectionViewCell, forItemAt indexPath: IndexPath) {
-		guard !self.isEditing else { return }
+		guard !self.isEditing, !self.isViewingOtherUser else { return }
 
 		if self.entries.count - 20 < indexPath.item && self.entries.count < self.totalLibraryItemsCount {
 			Task { [weak self] in
@@ -73,6 +73,11 @@ extension LibraryListCollectionViewController {
 	override func collectionView(_ collectionView: UICollectionView, contextMenuConfigurationForItemAt indexPath: IndexPath, point: CGPoint) -> UIContextMenuConfiguration? {
 		guard !self.isEditing else { return nil }
 		let collectionViewCell = collectionView.cellForItem(at: indexPath)
+
+		if self.isViewingOtherUser {
+			return self.projection(at: indexPath)?.contextMenuConfiguration(in: self, userInfo: ["indexPath": indexPath], sourceView: collectionViewCell?.contentView, barButtonItem: nil)
+		}
+
 		return self.entries[safe: indexPath.item]?.contextMenuConfiguration(in: self, userInfo: ["indexPath": indexPath], sourceView: collectionViewCell?.contentView, barButtonItem: nil)
 	}
 }
