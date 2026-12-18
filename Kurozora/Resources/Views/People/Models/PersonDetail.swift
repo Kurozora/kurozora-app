@@ -171,8 +171,8 @@ extension PersonDetail {
 			switch self {
 			case .age:
 				var ageFootnote = ""
-				if let birthdate = person.attributes.birthdate {
-					ageFootnote += birthdate.formatted(date: .long, time: .omitted)
+				if let birthday = person.attributes.birthdayString {
+					ageFootnote += birthday
 				}
 
 				if let astrologicalSign = person.attributes.astrologicalSign {
