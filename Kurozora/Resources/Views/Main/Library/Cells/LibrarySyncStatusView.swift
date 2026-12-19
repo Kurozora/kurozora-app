@@ -8,12 +8,16 @@
 
 import UIKit
 
-/// A view showing the list's contents and sync status above the library list.
-final class LibrarySyncStatusView: UIView {
+/// A header showing the list's contents and sync status above the library list.
+final class LibrarySyncStatusView: UICollectionReusableView {
 	// MARK: - Views
 	private let statsLabel = KLabel()
 	private let statusLabel = KSecondaryLabel()
 	private let stackView = UIStackView()
+
+	// MARK: - Properties
+	/// The supplementary element kind of the sync status.
+	static let elementKind = "library-sync-status"
 
 	// MARK: - Initializers
 	override init(frame: CGRect) {
@@ -38,19 +42,6 @@ final class LibrarySyncStatusView: UIView {
 		self.statsLabel.isHidden = stats.isEmpty
 		self.statusLabel.text = status
 		self.statusLabel.isHidden = status.isEmpty
-	}
-
-	/// The height the view needs for the given width.
-	///
-	/// - Parameter width: The width available to the view.
-	///
-	/// - Returns: The height.
-	func height(fittingWidth width: CGFloat) -> CGFloat {
-		return self.systemLayoutSizeFitting(
-			CGSize(width: width, height: UIView.layoutFittingCompressedSize.height),
-			withHorizontalFittingPriority: .required,
-			verticalFittingPriority: .fittingSizeLevel
-		).height
 	}
 
 	private func configureView() {

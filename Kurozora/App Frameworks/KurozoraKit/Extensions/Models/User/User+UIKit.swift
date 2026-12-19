@@ -432,14 +432,21 @@ import UIKit
 		let editMenu = UIMenu(title: "", options: .displayInline, children: [editDeferred])
 		menuElements.append(editMenu)
 
-		// Create "Layout" element
+		let viewModeActions = LibraryViewMode.allCases.map { viewMode in
+			UIAction(title: viewMode.title, image: viewMode.image, state: viewMode == viewController.appliedViewMode ? .on : .off) { [weak viewController] _ in
+				viewController?.changeViewMode(to: viewMode)
+			}
+		}
+		menuElements.append(UIMenu(title: L10n.libraryViewAs, options: .displayInline, children: viewModeActions))
+
 		let index = userInfo?["index"] as? Int ?? 0
-		let libraryStatus = LibraryStatus.all[index]
+		let libraryStatus = LibraryStatus.all[safe: index] ?? .inProgress
 		let libraryKindRaw = userInfo?["libraryKind"] as? Int ?? UserSettings.libraryKind.rawValue
 		let libraryKind = LibraryKind(rawValue: libraryKindRaw) ?? UserSettings.libraryKind
 		let currentSection = viewController.currentViewController as? LibraryListCollectionViewController
 		let activeCellStyle = currentSection?.libraryCellStyle ?? UserSettings.libraryCellStyle(for: libraryKind, status: libraryStatus)
-		let layoutActions = LibraryCellStyle.all.map { style in
+		let cellStyles = viewController.appliedViewMode == .list ? LibraryCellStyle.all.filter { $0 != .table } : LibraryCellStyle.all
+		let layoutActions = cellStyles.map { style in
 			let action = UIAction(title: style.stringValue, image: style.imageValue, state: style == activeCellStyle ? .on : .off) { _ in
 				viewController.changeLayout(to: style)
 			}

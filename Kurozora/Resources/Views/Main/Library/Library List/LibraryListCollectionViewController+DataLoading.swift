@@ -31,15 +31,30 @@ extension LibraryListCollectionViewController {
 	///
 	/// - Parameter libraryKind: The library kind to show.
 	func updateLibraryKind(_ libraryKind: LibraryKind) {
-		let (sortType, sortOption) = UserSettings.librarySortTypes[libraryKind]?[self.libraryStatus] ?? (LibrarySortType.none, LibrarySortOption.none)
+		if self.isViewLoaded, libraryKind != self.libraryKind {
+			self.scrollOffsets[self.libraryKind] = self.collectionView.contentOffset
+			self.pendingScrollOffset = self.scrollOffsets[libraryKind]
+		}
 
 		self.libraryKind = libraryKind
-		self.libraryCellStyle = UserSettings.libraryCellStyle(for: libraryKind, status: self.libraryStatus)
-		self.libraryColumnPreferences = UserSettings.libraryColumnPreferences(for: libraryKind, status: self.libraryStatus)
-		self.libraryCompactTitleVisibility = UserSettings.libraryCompactTitleVisibility(for: libraryKind, status: self.libraryStatus)
-		self.librarySortType = sortType
-		self.librarySortTypeOption = sortOption
-		self.entries = self.makeEntries()
+
+		switch self.viewMode {
+		case .pages:
+			let (sortType, sortOption) = UserSettings.librarySortTypes[libraryKind]?[self.libraryStatus] ?? (LibrarySortType.none, LibrarySortOption.none)
+			self.libraryCellStyle = UserSettings.libraryCellStyle(for: libraryKind, status: self.libraryStatus)
+			self.libraryColumnPreferences = UserSettings.libraryColumnPreferences(for: libraryKind, status: self.libraryStatus)
+			self.libraryCompactTitleVisibility = UserSettings.libraryCompactTitleVisibility(for: libraryKind, status: self.libraryStatus)
+			self.librarySortType = sortType
+			self.librarySortTypeOption = sortOption
+		case .list:
+			let (sortType, sortOption) = UserSettings.libraryListSort(for: libraryKind)
+			self.libraryCellStyle = UserSettings.libraryListCellStyle(for: libraryKind)
+			self.libraryCompactTitleVisibility = UserSettings.libraryListCompactTitleVisibility(for: libraryKind)
+			self.librarySortType = sortType
+			self.librarySortTypeOption = sortOption
+		}
+
+		self.reloadEntries()
 
 		guard self.isViewLoaded else { return }
 
@@ -49,24 +64,59 @@ extension LibraryListCollectionViewController {
 		self.applyEntries(reconfiguring: [])
 	}
 
-	/// Returns the entries of the page in display order.
-	///
-	/// - Returns: The sorted entries of the page's status.
-	func makeEntries() -> [LibraryEntryProjection] {
-		guard let librarySnapshot = self.librarySnapshot, librarySnapshot.kind == self.libraryKind else { return [] }
-		return librarySnapshot.entries(status: self.libraryStatus, sortType: self.librarySortType, sortOption: self.librarySortTypeOption)
+	/// Rebuilds the page's entries and sections from the library snapshot.
+	func reloadEntries() {
+		guard let librarySnapshot = self.librarySnapshot, librarySnapshot.kind == self.libraryKind else {
+			self.entrySections = []
+			self.entries = []
+			return
+		}
+
+		switch self.viewMode {
+		case .pages:
+			let entries = librarySnapshot.entries(status: self.libraryStatus, sortType: self.librarySortType, sortOption: self.librarySortTypeOption)
+			self.entrySections = [(status: self.libraryStatus, entries: entries)]
+			self.entries = entries
+		case .list:
+			self.entrySections = LibraryStatus.all.compactMap { status in
+				let entries = librarySnapshot.entries(status: status, sortType: self.librarySortType, sortOption: self.librarySortTypeOption)
+				return entries.isEmpty ? nil : (status: status, entries: entries)
+			}
+			self.entries = self.entrySections.flatMap(\.entries)
+		}
 	}
 
 	/// Applies the page's entries to the data source.
 	///
 	/// - Parameter trackableIDs: The trackable identifiers of the entries to reconfigure.
 	func applyEntries(reconfiguring trackableIDs: Set<String>) {
-		let isLoading = self.isLoadingEntries
-		let items = self.entries.map { ItemKind.entry($0.trackableID) }
+		if !self.isViewingOtherUser {
+			self.refreshSyncStatus()
+		}
 
+		self.updateSyncStatusVisibility()
+
+		let isLoading = self.isLoadingEntries
 		var itemSnapshot = NSDiffableDataSourceSnapshot<SectionLayoutKind, ItemKind>()
-		itemSnapshot.appendSections([.main])
-		itemSnapshot.appendItems(items, toSection: .main)
+
+		switch self.viewMode {
+		case .pages:
+			itemSnapshot.appendSections([.main])
+			itemSnapshot.appendItems(self.entries.map { ItemKind.entry($0.trackableID) }, toSection: .main)
+		case .list:
+			let collapsedStatuses = self.collapsedStatuses[self.libraryKind] ?? []
+
+			for entrySection in self.entrySections {
+				let section = SectionLayoutKind.status(entrySection.status)
+				itemSnapshot.appendSections([section])
+
+				if !collapsedStatuses.contains(entrySection.status) {
+					itemSnapshot.appendItems(entrySection.entries.map { ItemKind.entry($0.trackableID) }, toSection: section)
+				}
+			}
+		}
+
+		let items = itemSnapshot.itemIdentifiers
 
 		if !isLoading, self.appliedLibraryKind == self.libraryKind {
 			let appliedItems = Set(self.dataSource.snapshot().itemIdentifiers)
@@ -88,12 +138,37 @@ extension LibraryListCollectionViewController {
 			self.delegate?.libraryListViewController(updateTotalCount: self.totalLibraryItemsCount)
 		}
 
-		if !self.isViewingOtherUser {
-			self.refreshSyncStatus()
+		if self.viewMode == .list {
+			self.reconfigureStatusHeaders()
+			self.delegate?.libraryListViewController(self, didUpdateSectionStatuses: self.entrySections.map(\.status))
 		}
+
+		self.restorePendingScrollOffset()
 
 		self._prefersActivityIndicatorHidden = !isLoading
 		self.toggleEmptyDataView()
+	}
+
+	/// Scrolls back to where the person left the active kind.
+	func restorePendingScrollOffset() {
+		guard
+			let pendingScrollOffset = self.pendingScrollOffset,
+			self.collectionView.window != nil,
+			self.collectionView.bounds.height > 0.0,
+			!self.isLoadingEntries,
+			self.appliedLibraryKind == self.libraryKind
+		else { return }
+
+		self.pendingScrollOffset = nil
+
+		self.collectionView.layoutIfNeeded()
+
+		let adjustedContentInset = self.collectionView.adjustedContentInset
+		let minimumOffsetY = -adjustedContentInset.top
+		let maximumOffsetY = max(minimumOffsetY, self.collectionView.contentSize.height - self.collectionView.bounds.height + adjustedContentInset.bottom)
+
+		self.didParkSyncStatus = true
+		self.collectionView.contentOffset.y = min(max(pendingScrollOffset.y, minimumOffsetY), maximumOffsetY)
 	}
 }
 
@@ -148,6 +223,10 @@ extension LibraryListCollectionViewController {
 				L10n.userHasNoInList(self.viewedUser?.attributes.username ?? "", L10n.games.lowercased(with: .current), libraryStatus.lowercased())
 			}
 			image = .Empty.libraryGame
+		}
+
+		if self.viewMode == .list {
+			subtitleString = ""
 		}
 
 		if self.viewedUser == nil {

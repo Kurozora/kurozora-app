@@ -21,8 +21,7 @@ extension LibraryViewController {
 
 	/// Configures the content-region views that sit below the navigation bar.
 	private func configureViews() {
-		self.configureScrollViewContentView()
-		self.configureScrollView()
+		self.configureSectionIndexScrubber()
 		self.configureLibraryKindSegmentedControl()
 		self.configureLibraryKindBarButtonItem()
 		self.configureToolbar()
@@ -153,43 +152,44 @@ extension LibraryViewController {
 		self.libraryKindSegmentedControl.selectedSegmentIndex = self.libraryKind.rawValue
 	}
 
-	/// Configures the shell view that hosts the paged scroll content.
-	private func configureScrollViewContentView() {
-		self.scrollViewContentView.translatesAutoresizingMaskIntoConstraints = false
-		self.scrollViewContentView.backgroundColor = nil
+	/// Configures the strip of status symbols for jumping between the sections of the list.
+	private func configureSectionIndexScrubber() {
+		self.sectionIndexScrubber.translatesAutoresizingMaskIntoConstraints = false
+		self.sectionIndexScrubber.accessibilityLabel = L10n.status
+		self.sectionIndexScrubber.indexSelectedHandler = { [weak self] index in
+			guard let self = self, let status = LibraryStatus.all[safe: index] else { return }
+			(self.currentViewController as? LibraryListCollectionViewController)?.scrollToSection(of: status)
+		}
+
+		self.updateSectionIndexScrubberSections()
 	}
 
-	/// Configures the outer scroll view that tracks inner pager-scroll progress.
-	private func configureScrollView() {
-		self.scrollView.translatesAutoresizingMaskIntoConstraints = false
-	}
-
-	/// Adds the scroll view, toolbar and shell into the view hierarchy in the correct z-order.
+	/// Adds the kind toolbar and the section index above the pages.
 	private func configureViewHierarchy() {
-		self.scrollView.addSubview(self.scrollViewContentView)
 		self.toolbar.setItems([self.libraryKindBarButtonItem], animated: false)
-
-		self.view.addSubview(self.scrollView)
 		self.view.addSubview(self.toolbar)
-
-		self.view.sendSubviewToBack(self.scrollView)
+		self.view.addSubview(self.sectionIndexScrubber)
 	}
 
-	/// Activates the Auto Layout constraints for the scroll view, shell and toolbar.
+	/// Activates the Auto Layout constraints for the kind toolbar and the section index.
 	private func configureViewConstraints() {
+		let listAreaLayoutGuide = UILayoutGuide()
+		self.view.addLayoutGuide(listAreaLayoutGuide)
+
+		let sectionIndexCenterYConstraint = self.sectionIndexScrubber.centerYAnchor.constraint(equalTo: listAreaLayoutGuide.centerYAnchor)
+		sectionIndexCenterYConstraint.priority = .defaultHigh
+
 		NSLayoutConstraint.activate([
-			self.scrollViewContentView.leadingAnchor.constraint(equalTo: self.scrollView.leadingAnchor),
-			self.scrollViewContentView.trailingAnchor.constraint(equalTo: self.scrollView.trailingAnchor),
-			self.scrollViewContentView.topAnchor.constraint(equalTo: self.scrollView.topAnchor),
-			self.scrollViewContentView.bottomAnchor.constraint(equalTo: self.scrollView.bottomAnchor),
-			self.scrollViewContentView.widthAnchor.constraint(equalTo: self.view.widthAnchor),
-			self.scrollViewContentView.heightAnchor.constraint(equalTo: self.view.heightAnchor),
+			listAreaLayoutGuide.topAnchor.constraint(equalTo: self.toolbar.bottomAnchor),
+			listAreaLayoutGuide.bottomAnchor.constraint(equalTo: self.view.safeAreaLayoutGuide.bottomAnchor),
 
-			self.scrollView.leadingAnchor.constraint(equalTo: self.view.safeAreaLayoutGuide.leadingAnchor),
-			self.scrollView.trailingAnchor.constraint(equalTo: self.view.safeAreaLayoutGuide.trailingAnchor),
-			self.scrollView.topAnchor.constraint(equalTo: self.view.topAnchor),
-			self.scrollView.bottomAnchor.constraint(equalTo: self.view.safeAreaLayoutGuide.bottomAnchor, constant: -34),
+			self.sectionIndexScrubber.trailingAnchor.constraint(equalTo: self.view.safeAreaLayoutGuide.trailingAnchor, constant: -4.0),
+			self.sectionIndexScrubber.topAnchor.constraint(greaterThanOrEqualTo: self.toolbar.bottomAnchor, constant: 8.0),
+			self.sectionIndexScrubber.bottomAnchor.constraint(lessThanOrEqualTo: self.view.safeAreaLayoutGuide.bottomAnchor, constant: -8.0),
+			sectionIndexCenterYConstraint,
+		])
 
+		NSLayoutConstraint.activate([
 			self.toolbar.topAnchor.constraint(equalTo: self.view.safeAreaLayoutGuide.topAnchor),
 			self.toolbar.leadingAnchor.constraint(equalTo: self.view.safeAreaLayoutGuide.leadingAnchor),
 			self.toolbar.trailingAnchor.constraint(equalTo: self.view.safeAreaLayoutGuide.trailingAnchor),

@@ -46,18 +46,39 @@ extension LibraryListCollectionViewController {
 			return libraryBaseCollectionViewCell
 		}
 
+		let syncStatusRegistration = UICollectionView.SupplementaryRegistration<LibrarySyncStatusView>(elementKind: LibrarySyncStatusView.elementKind) { [weak self] syncStatusView, _, _ in
+			guard let self = self else { return }
+			syncStatusView.configure(stats: self.syncStatusStats, status: self.syncStatusText)
+		}
+
+		let statusHeaderRegistration = UICollectionView.SupplementaryRegistration<LibraryStatusHeaderReusableView>(elementKind: LibraryStatusHeaderReusableView.elementKind) { [weak self] statusHeader, _, indexPath in
+			guard let self = self else { return }
+			statusHeader.delegate = self
+			self.configureStatusHeader(statusHeader, inSection: indexPath.section)
+		}
+
 		self.dataSource.supplementaryViewProvider = { [weak self] collectionView, kind, indexPath in
-			guard let self = self, kind == UICollectionView.elementKindSectionHeader else { return nil }
-			let header = collectionView.dequeueReusableSupplementaryView(
-				ofKind: kind,
-				withReuseIdentifier: LibraryTableHeaderReusableView.reuseID,
-				for: indexPath
-			) as? LibraryTableHeaderReusableView
+			guard let self = self else { return nil }
 
-			header?.delegate = self
-			header?.configure(columns: self.visibleColumnsWithWidths())
+			switch kind {
+			case LibrarySyncStatusView.elementKind:
+				return collectionView.dequeueConfiguredReusableSupplementary(using: syncStatusRegistration, for: indexPath)
+			case LibraryStatusHeaderReusableView.elementKind:
+				return collectionView.dequeueConfiguredReusableSupplementary(using: statusHeaderRegistration, for: indexPath)
+			case UICollectionView.elementKindSectionHeader:
+				let header = collectionView.dequeueReusableSupplementaryView(
+					ofKind: kind,
+					withReuseIdentifier: LibraryTableHeaderReusableView.reuseID,
+					for: indexPath
+				) as? LibraryTableHeaderReusableView
 
-			return header
+				header?.delegate = self
+				header?.configure(columns: self.visibleColumnsWithWidths())
+
+				return header
+			default:
+				return nil
+			}
 		}
 	}
 
@@ -73,7 +94,7 @@ extension LibraryListCollectionViewController {
 			return self.libraryCellStyle
 		}
 
-		if self.traitCollection.horizontalSizeClass == .compact {
+		if self.viewMode == .list || self.traitCollection.horizontalSizeClass == .compact {
 			return .list
 		}
 
@@ -113,7 +134,7 @@ extension LibraryListCollectionViewController {
 	func projection(for item: ItemKind, at indexPath: IndexPath) -> LibraryEntryProjection? {
 		switch item {
 		case .entry(let trackableID):
-			if let entry = self.entries[safe: indexPath.item], entry.trackableID == trackableID {
+			if let entry = self.entrySections[safe: indexPath.section]?.entries[safe: indexPath.item], entry.trackableID == trackableID {
 				return entry
 			}
 

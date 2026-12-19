@@ -7,6 +7,7 @@
 //
 
 import KurozoraKit
+import UIKit
 
 extension LibraryStatus {
 	/// The string value of a library status type for shows.
@@ -52,6 +53,29 @@ extension LibraryStatus {
 			return self.literatureStringValue
 		case .games:
 			return self.gameStringValue
+		}
+	}
+
+	/// Returns the symbol of the status in the given library.
+	///
+	/// - Parameter libraryKind: The type of library.
+	///
+	/// - Returns: The symbol of the status.
+	func image(for libraryKind: LibraryKind) -> UIImage? {
+		switch self {
+		case .inProgress:
+			switch libraryKind {
+			case .shows: return UIImage(systemName: "play.fill")
+			case .literatures: return UIImage(systemName: "book.fill")
+			case .games: return UIImage(systemName: "gamecontroller.fill")
+			}
+		case .planning: return UIImage(systemName: "clock")
+		case .completed: return UIImage(systemName: "checkmark")
+		case .onHold: return UIImage(systemName: "pause.fill")
+		case .dropped: return UIImage(systemName: "xmark")
+		case .interested: return UIImage(systemName: "star.fill")
+		case .ignored: return UIImage(systemName: "nosign")
+		case .none: return nil
 		}
 	}
 

@@ -7,18 +7,14 @@
 //
 
 import KurozoraKit
-import Pageboy
-import Tabman
 import UIKit
 
 extension LibraryViewController {
 	/// Enables or disables the navigation bar items in response to the current sign-in state.
 	func enableActions() {
-		guard let index = self.currentIndex else { return }
-
 		self.moreBarButtonItem.menu = self.viewedUser?.makeLibraryContextMenu(in: self, userInfo: [
 			"includeUser": self.user != nil,
-			"index": index,
+			"index": self.currentIndex,
 			"libraryKind": self.libraryKind.rawValue,
 		], sourceView: nil, barButtonItem: self.moreBarButtonItem)
 		self.populateSortActions()
@@ -134,10 +130,7 @@ extension LibraryViewController {
 		guard let currentSection = self.currentViewController as? LibraryListCollectionViewController else { return }
 
 		currentSection.libraryCellStyle = libraryCellStyle
-
-		if self.user == nil {
-			UserSettings.setLibraryCellStyle(libraryCellStyle, for: self.libraryKind, status: currentSection.libraryStatus)
-		}
+		currentSection.persistLibraryCellStyle()
 
 		self.updateLayoutMenuAction(for: self.currentIndex)
 
@@ -195,8 +188,7 @@ extension LibraryViewController {
 	///
 	/// - Parameter touchBarItem: The picker that emitted the selection change.
 	@objc func goToSelectedView(_ touchBarItem: NSPickerTouchBarItem) {
-		self.bar.delegate?.bar(self.bar, didRequestScrollTo: touchBarItem.selectedIndex)
-		self.populateSortActions()
+		self.scrollToPage(at: touchBarItem.selectedIndex, animated: true)
 	}
 	#endif
 
@@ -204,21 +196,72 @@ extension LibraryViewController {
 	///
 	/// - Parameter libraryKind: The newly selected library kind.
 	func libraryKindSegmentedControlDidChange(to libraryKind: LibraryKind) {
+		let previousLibraryKind = self.libraryKind
 		self.libraryKind = libraryKind
-		self.bar.reloadData(at: 0 ... LibraryStatus.all.count - 1, context: .full)
 
 		if self.user == nil {
 			UserSettings.set(libraryKind.rawValue, forKey: .libraryKind)
 		}
 
-		for viewController in self.viewControllers {
-			guard let libraryListCollectionViewController = viewController as? LibraryListCollectionViewController else { continue }
-			libraryListCollectionViewController.updateLibraryKind(libraryKind)
+		self.updateSectionIndexScrubberSections()
+
+		let viewMode = self.viewedUser != nil ? self.viewMode : .pages
+
+		if viewMode != self.appliedViewMode {
+			self.retainScrollOffsets(of: previousLibraryKind)
+			self.reloadData()
+		} else {
+			self.reloadPillBarTitles()
+
+			for viewController in self.viewControllers {
+				guard let libraryListCollectionViewController = viewController as? LibraryListCollectionViewController else { continue }
+				libraryListCollectionViewController.updateLibraryKind(libraryKind)
+			}
 		}
 
 		self.loadLibrarySnapshot()
 		self.populateSortActions()
 		self.refreshMoreButtonMenu()
+	}
+
+	/// Switches the active kind to the given view mode.
+	///
+	/// - Parameter viewMode: The view mode to show.
+	func changeViewMode(to viewMode: LibraryViewMode) {
+		guard viewMode != self.appliedViewMode else { return }
+
+		UserSettings.setLibraryViewMode(viewMode, for: self.libraryKind)
+		self.retainScrollOffsets(of: self.libraryKind)
+		self.reloadData()
+
+		#if targetEnvironment(macCatalyst)
+		self.touchBar = nil
+		#endif
+	}
+
+	/// Keeps the scroll offsets of the current pages for the pages that replace them.
+	///
+	/// - Parameter libraryKind: The library kind the current pages show.
+	func retainScrollOffsets(of libraryKind: LibraryKind) {
+		for viewController in self.viewControllers {
+			guard let libraryListCollectionViewController = viewController as? LibraryListCollectionViewController else { continue }
+
+			var scrollOffsets = libraryListCollectionViewController.scrollOffsets
+
+			if libraryListCollectionViewController.isViewLoaded {
+				scrollOffsets[libraryKind] = libraryListCollectionViewController.collectionView.contentOffset
+			}
+
+			self.retainedScrollOffsets[libraryListCollectionViewController.scrollRetentionKey] = scrollOffsets
+		}
+	}
+
+	/// Shows the statuses of the active kind in the section index.
+	func updateSectionIndexScrubberSections() {
+		self.sectionIndexScrubber.setSections(
+			images: LibraryStatus.all.map { $0.image(for: self.libraryKind) },
+			titles: LibraryStatus.all.map { $0.stringValue(for: self.libraryKind) }
+		)
 	}
 }
 
@@ -288,10 +331,6 @@ extension LibraryViewController {
 
 // MARK: - LibraryListViewControllerDelegate
 extension LibraryViewController: LibraryListViewControllerDelegate {
-	func libraryListViewController(willScrollTo index: Int) {
-		self.updateLayoutMenuAction(for: index)
-	}
-
 	func libraryListViewController(updateSortWith sortType: LibrarySortType, sortOption: LibrarySortOption) {
 		self.updateSortTypeBarButtonItem(sortType: sortType, option: sortOption)
 	}
@@ -303,6 +342,13 @@ extension LibraryViewController: LibraryListViewControllerDelegate {
 
 	func libraryListViewControllerDidRequestRefresh(_ viewController: LibraryListCollectionViewController) async {
 		await self.entryProvider?.refresh(kind: self.libraryKind)
+	}
+
+	func libraryListViewController(_ viewController: LibraryListCollectionViewController, didUpdateSectionStatuses statuses: [LibraryStatus]) {
+		guard self.appliedViewMode == .list else { return }
+
+		let indices = statuses.compactMap { LibraryStatus.all.firstIndex(of: $0) }
+		self.sectionIndexScrubber.setEnabledIndices(Set(indices))
 	}
 
 	/// Renders the item count as the navigation subtitle.
@@ -334,25 +380,5 @@ extension LibraryViewController: LibraryListViewControllerDelegate {
 		navigationController.modalPresentationStyle = .formSheet
 
 		self.present(navigationController, animated: true)
-	}
-}
-
-// MARK: - KTabbedViewControllerDataSource
-extension LibraryViewController {
-	override func initializeViewControllers(with count: Int) -> [UIViewController] {
-		var viewControllers: [UIViewController] = []
-
-		for index in 0 ..< count {
-			let libraryListCollectionViewController = LibraryListCollectionViewController()
-			libraryListCollectionViewController.libraryStatus = LibraryStatus.all[index]
-			libraryListCollectionViewController.sectionIndex = index
-			libraryListCollectionViewController.user = self.user
-			libraryListCollectionViewController.delegate = self
-			libraryListCollectionViewController.updateLibraryKind(self.libraryKind)
-			libraryListCollectionViewController.librarySnapshot = self.librarySnapshot
-			viewControllers.append(libraryListCollectionViewController)
-		}
-
-		return viewControllers
 	}
 }

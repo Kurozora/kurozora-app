@@ -39,11 +39,16 @@ extension LibraryListCollectionViewController {
 	}
 
 	override func contentInset(forSection section: Int, layout layoutEnvironment: NSCollectionLayoutEnvironment) -> NSDirectionalEdgeInsets {
-		return NSDirectionalEdgeInsets(top: 10, leading: 10, bottom: 10, trailing: 10)
+		switch self.viewMode {
+		case .pages:
+			return NSDirectionalEdgeInsets(top: 10, leading: 10, bottom: 10, trailing: 10)
+		case .list:
+			return NSDirectionalEdgeInsets(top: 0, leading: 10, bottom: 10, trailing: self.listTrailingInset)
+		}
 	}
 
 	override func createLayout() -> UICollectionViewLayout? {
-		return UICollectionViewCompositionalLayout { [weak self] (section: Int, layoutEnvironment: NSCollectionLayoutEnvironment) -> NSCollectionLayoutSection? in
+		let sectionProvider: UICollectionViewCompositionalLayoutSectionProvider = { [weak self] (section: Int, layoutEnvironment: NSCollectionLayoutEnvironment) -> NSCollectionLayoutSection? in
 			guard let self = self else {
 				return nil
 			}
@@ -56,9 +61,25 @@ extension LibraryListCollectionViewController {
 
 			return self.makeGridSection(section: section, layoutEnvironment: layoutEnvironment)
 		}
+
+		return UICollectionViewCompositionalLayout(sectionProvider: sectionProvider, configuration: self.makeLayoutConfiguration())
 	}
 
 	// MARK: - Helpers
+	/// Returns the layout configuration, with the sync status header while it shows.
+	///
+	/// - Returns: The layout configuration.
+	func makeLayoutConfiguration() -> UICollectionViewCompositionalLayoutConfiguration {
+		let configuration = UICollectionViewCompositionalLayoutConfiguration()
+		guard self.showsSyncStatus else { return configuration }
+
+		let headerSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1.0), heightDimension: .estimated(50.0))
+		let header = NSCollectionLayoutBoundarySupplementaryItem(layoutSize: headerSize, elementKind: LibrarySyncStatusView.elementKind, alignment: .top)
+		configuration.boundarySupplementaryItems = [header]
+
+		return configuration
+	}
+
 	/// Returns the cell style that drives the layout for the given environment.
 	///
 	/// - Parameter layoutEnvironment: The layout environment supplied by the compositional layout.
@@ -69,7 +90,7 @@ extension LibraryListCollectionViewController {
 			return self.libraryCellStyle
 		}
 
-		if layoutEnvironment.traitCollection.horizontalSizeClass == .compact {
+		if self.viewMode == .list || layoutEnvironment.traitCollection.horizontalSizeClass == .compact {
 			return .list
 		}
 
@@ -88,6 +109,15 @@ extension LibraryListCollectionViewController {
 		let layoutSection = NSCollectionLayoutSection(group: layoutGroup)
 		layoutSection.interGroupSpacing = 10.0
 		layoutSection.contentInsets = self.contentInset(forSection: section, layout: layoutEnvironment)
+
+		if self.viewMode == .list {
+			let headerSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1.0), heightDimension: .estimated(44.0))
+			let header = NSCollectionLayoutBoundarySupplementaryItem(layoutSize: headerSize, elementKind: LibraryStatusHeaderReusableView.elementKind, alignment: .top)
+			header.pinToVisibleBounds = true
+			layoutSection.boundarySupplementaryItems = [header]
+			layoutSection.supplementariesFollowContentInsets = false
+		}
+
 		return layoutSection
 	}
 

@@ -43,13 +43,12 @@ extension LibraryViewController {
 		self.savedRightBarButtonItems = self.navigationItem.rightBarButtonItems
 		self.savedLeftBarButtonItems = self.navigationItem.leftBarButtonItems
 
-		self.refreshSelectAllBarButtonItem(allSelected: false, hasItems: (self.currentViewController as? LibraryListCollectionViewController)?.totalLibraryItemsCount ?? 0 > 0)
+		self.refreshSelectAllBarButtonItem(allSelected: false, hasItems: (self.currentViewController as? LibraryListCollectionViewController)?.selectableItemCount ?? 0 > 0)
 		self.navigationItem.leftBarButtonItems = [self.selectAllBarButtonItem]
 		self.navigationItem.rightBarButtonItems = [self.cancelEditingBarButtonItem, self.batchOverflowBarButtonItem]
 
 		self.toolbar.isHidden = true
-		self.bar.isHidden = true
-		self.bar.isUserInteractionEnabled = false
+		self.pillBar.isHidden = true
 		self.isScrollEnabled = false
 
 		if !(self.tabBarController?.tabBar.isHidden ?? true) {
@@ -66,7 +65,7 @@ extension LibraryViewController {
 		self.toolbarItems = self.makeBatchToolbarItems()
 		self.refreshBatchActionToolbar(selectedIndexPaths: [])
 		self.navigationController?.setToolbarHidden(false, animated: animated)
-		self.applyEditModeContentInsets(active: true)
+		self.setNeedsPageSafeAreaUpdate()
 	}
 
 	/// Deactivates the batch-edit chrome.
@@ -83,8 +82,7 @@ extension LibraryViewController {
 		self.navigationItem.rightBarButtonItems = self.savedRightBarButtonItems
 
 		self.toolbar.isHidden = (self.viewedUser == nil)
-		self.bar.isHidden = false
-		self.bar.isUserInteractionEnabled = true
+		self.configurePillBarVisibility()
 		self.isScrollEnabled = true
 
 		if self.didHideTabBarForEdit {
@@ -101,22 +99,7 @@ extension LibraryViewController {
 
 		self.navigationController?.setToolbarHidden(true, animated: animated)
 		self.toolbarItems = nil
-		self.applyEditModeContentInsets(active: false)
-	}
-
-	/// Updates each list page's content insets to reflect which bars are visible.
-	///
-	/// - Parameter active: A boolean value that indicates whether the batch-edit chrome is active.
-	private func applyEditModeContentInsets(active: Bool) {
-		let topInset: CGFloat = active ? 0.0 : 50.0
-		let bottomInset: CGFloat = active ? 0.0 : 60.0
-
-		for viewController in self.viewControllers {
-			guard let listViewController = viewController as? LibraryListCollectionViewController else { continue }
-			listViewController.collectionView.contentInset.top = topInset
-			listViewController.collectionView.contentInset.bottom = bottomInset
-			listViewController.collectionView.scrollIndicatorInsets = listViewController.collectionView.contentInset
-		}
+		self.setNeedsPageSafeAreaUpdate()
 	}
 
 	/// Returns the bar button items that populate the bottom toolbar in batch-edit mode.
@@ -179,7 +162,7 @@ extension LibraryViewController {
 
 		self.refreshBatchActionToolbar(selectedIndexPaths: selectedIndexPaths)
 
-		let itemCount = viewController.entries.count
+		let itemCount = viewController.selectableItemCount
 		let allSelected = itemCount > 0 && selectedIndexPaths.count >= itemCount
 		self.refreshSelectAllBarButtonItem(allSelected: allSelected, hasItems: itemCount > 0)
 	}

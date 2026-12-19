@@ -53,7 +53,7 @@ extension LibraryListCollectionViewController {
 	}
 
 	override func collectionView(_ collectionView: UICollectionView, didBeginMultipleSelectionInteractionAt indexPath: IndexPath) {
-		(self.tabmanParent as? LibraryViewController)?.setEditing(true, animated: true)
+		(self.parent as? LibraryViewController)?.setEditing(true, animated: true)
 	}
 
 	override func collectionViewDidEndMultipleSelectionInteraction(_ collectionView: UICollectionView) {}

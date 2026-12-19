@@ -14,15 +14,36 @@ class LibraryListCollectionViewController: KCollectionViewController, TypedSegue
 	/// The library entries of the active kind.
 	var librarySnapshot: LibraryEntrySnapshot? {
 		didSet {
-			self.entries = self.makeEntries()
+			self.reloadEntries()
 
 			guard self.isViewLoaded else { return }
 			self.applyEntries(reconfiguring: self.librarySnapshot?.changedTrackableIDs ?? [])
 		}
 	}
 
+	/// The way the page presents its entries.
+	var viewMode: LibraryViewMode = .pages
+
 	/// The entries of the page in display order.
 	var entries: [LibraryEntryProjection] = []
+
+	/// The sections of the page with their status and entries in display order.
+	var entrySections: [(status: LibraryStatus, entries: [LibraryEntryProjection])] = []
+
+	/// The statuses whose sections are folded in each library kind.
+	var collapsedStatuses: [LibraryKind: Set<LibraryStatus>] = [:]
+
+	/// The scroll offset of each library kind left during this session.
+	var scrollOffsets: [LibraryKind: CGPoint] = [:]
+
+	/// The scroll offset to restore once the entries of the active kind are applied.
+	var pendingScrollOffset: CGPoint?
+
+	/// The width the section index covers at the trailing edge of the list.
+	var sectionIndexWidth: CGFloat = 0.0
+
+	/// The interaction letting the status header at the top edge shape the scroll edge effect.
+	var statusHeaderEdgeInteraction: UIInteraction?
 
 	/// The library kind of the entries last applied to the data source.
 	var appliedLibraryKind: LibraryKind?
@@ -46,15 +67,33 @@ class LibraryListCollectionViewController: KCollectionViewController, TypedSegue
 	/// A Boolean value that indicates whether the controller's view is currently the visible page.
 	var isPageVisible: Bool = false
 
+	/// The number of items shown on the page.
+	var selectableItemCount: Int {
+		return self.dataSource?.snapshot().numberOfItems ?? 0
+	}
+
+	/// The key the library keeps the page's scroll offsets under.
+	var scrollRetentionKey: String {
+		switch self.viewMode {
+		case .pages:
+			return "pages.\(self.libraryStatus.rawValue)"
+		case .list:
+			return "list"
+		}
+	}
+
 	private var lastEffectiveCellStyle: LibraryCellStyle?
 
 	weak var delegate: LibraryListViewControllerDelegate?
 
-	/// The top inset that keeps the kind bar clear of the list.
-	static let baseTopInset: CGFloat = 50.0
+	/// The per-media-type counts shown in the sync status.
+	var syncStatusStats: String = ""
 
-	/// The sync status shown above the list.
-	let syncStatusView = LibrarySyncStatusView()
+	/// The sync sentence shown in the sync status.
+	var syncStatusText: String = ""
+
+	/// A Boolean value that indicates whether the layout includes the sync status.
+	var showsSyncStatus: Bool = false
 
 	/// Whether the list has been scrolled past the sync status.
 	var didParkSyncStatus = false
@@ -103,17 +142,11 @@ class LibraryListCollectionViewController: KCollectionViewController, TypedSegue
 	override func viewDidLoad() {
 		super.viewDidLoad()
 
-		self.collectionView.contentInset.top = Self.baseTopInset
-		self.collectionView.contentInset.bottom = 60
-		self.collectionView.scrollIndicatorInsets = self.collectionView.contentInset
 		self.collectionView.allowsMultipleSelectionDuringEditing = true
 
 		self.enableRefreshControl()
 		self.configureSyncStatusView()
-
-		#if !targetEnvironment(macCatalyst)
-		self.refreshControl?.attributedTitle = NSAttributedString(string: L10n.pullToRefreshLibrary(self.localizedLibraryStatus.lowercased()))
-		#endif
+		self.updateRefreshControlTitle(isRefreshing: false)
 
 		self.configureDataSource()
 		self.applyEntries(reconfiguring: [])
@@ -124,18 +157,8 @@ class LibraryListCollectionViewController: KCollectionViewController, TypedSegue
 
 		self.isPageVisible = true
 
-		if self.user == nil {
+		if self.user == nil, self.viewMode == .pages {
 			UserSettings.set(self.sectionIndex, forKey: .libraryPage)
-		}
-
-		self.configureEmptyDataView()
-		self.toggleEmptyDataView()
-
-		(tabmanParent as? LibraryViewController)?.libraryViewControllerDelegate = self
-		(tabmanParent as? LibraryViewController)?.libraryViewControllerDataSource = self
-
-		if let index = self.sectionIndex {
-			self.delegate?.libraryListViewController(willScrollTo: index)
 		}
 
 		self.delegate?.libraryListViewController(updateSortWith: self.librarySortType, sortOption: self.librarySortTypeOption)
@@ -151,7 +174,9 @@ class LibraryListCollectionViewController: KCollectionViewController, TypedSegue
 	override func viewDidLayoutSubviews() {
 		super.viewDidLayoutSubviews()
 
-		self.layoutSyncStatusView()
+		self.restorePendingScrollOffset()
+		self.parkSyncStatusIfNeeded()
+		self.updateStatusHeaderEdgeEffect()
 
 		guard self.dataSource != nil else {
 			return
@@ -174,17 +199,28 @@ class LibraryListCollectionViewController: KCollectionViewController, TypedSegue
 		Task { [weak self] in
 			guard let self = self else { return }
 
-			#if !targetEnvironment(macCatalyst)
-			self.refreshControl?.attributedTitle = NSAttributedString(string: L10n.refreshingLibrary(self.localizedLibraryStatus.lowercased()))
-			#endif
-
+			self.updateRefreshControlTitle(isRefreshing: true)
 			await self.delegate?.libraryListViewControllerDidRequestRefresh(self)
 
 			#if !targetEnvironment(macCatalyst)
 			self.refreshControl?.endRefreshing()
-			self.refreshControl?.attributedTitle = NSAttributedString(string: L10n.pullToRefreshLibrary(self.localizedLibraryStatus.lowercased()))
 			#endif
+
+			self.updateRefreshControlTitle(isRefreshing: false)
 		}
+	}
+
+	/// Titles the refresh control with the page's status.
+	///
+	/// - Parameter isRefreshing: A Boolean value that indicates whether the page is refreshing.
+	func updateRefreshControlTitle(isRefreshing: Bool) {
+		#if !targetEnvironment(macCatalyst)
+		guard self.viewMode == .pages else { return }
+
+		let status = self.localizedLibraryStatus.lowercased()
+		let title = isRefreshing ? L10n.refreshingLibrary(status) : L10n.pullToRefreshLibrary(status)
+		self.refreshControl?.attributedTitle = NSAttributedString(string: title)
+		#endif
 	}
 
 	// MARK: - Segue
@@ -200,12 +236,11 @@ class LibraryListCollectionViewController: KCollectionViewController, TypedSegue
 
 	/// Selects every item on the page and notifies the delegate of the resulting selection.
 	func selectAllItems() {
-		guard !self.entries.isEmpty else { return }
-
-		for index in self.entries.indices {
-			let indexPath = IndexPath(item: index, section: 0)
+		for item in self.dataSource.snapshot().itemIdentifiers {
+			guard let indexPath = self.dataSource.indexPath(for: item) else { continue }
 			self.collectionView.selectItem(at: indexPath, animated: false, scrollPosition: [])
 		}
+
 		self.delegate?.libraryListViewController(self, didUpdateSelection: self.collectionView.indexPathsForSelectedItems ?? [])
 	}
 

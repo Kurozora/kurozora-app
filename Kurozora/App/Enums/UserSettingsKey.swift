@@ -107,6 +107,8 @@ enum UserSettingsKey: String, CaseIterable {
 	case libraryColumnPreferences
 	/// The key to the user's compact-layout title visibility preferences.
 	case libraryCompactTitleVisibilities
+	/// The key to the view mode, layout and sort of each library kind's list.
+	case libraryListPreferences
 
 	// Motion settings keys
 	/// The key to the selected reduce motion option.

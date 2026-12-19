@@ -20,8 +20,11 @@ extension LibraryViewController: NSTouchBarDelegate {
 		let touchBar = NSTouchBar()
 		touchBar.delegate = self
 		if User.isSignedIn {
+			if self.appliedViewMode == .pages {
+				itemIdentifiers.append(.listTabBar)
+			}
+
 			itemIdentifiers.append(contentsOf: [
-				.listTabBar,
 				.flexibleSpace,
 				.showFavorites
 			])
@@ -47,7 +50,7 @@ extension LibraryViewController: NSTouchBarDelegate {
 			}
 
 			self.tabBarTouchBarItem = NSPickerTouchBarItem(identifier: identifier, labels: labels, selectionMode: .selectOne, target: self, action: #selector(goToSelectedView(_:)))
-			self.tabBarTouchBarItem?.selectedIndex = self.currentIndex ?? 0
+			self.tabBarTouchBarItem?.selectedIndex = self.currentIndex
 			touchBarItem = self.tabBarTouchBarItem
 		case .showFavorites:
 			guard let image = UIImage(systemName: "heart.circle") else { return nil }

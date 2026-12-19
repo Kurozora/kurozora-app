@@ -7,11 +7,9 @@
 //
 
 import KurozoraKit
-import Pageboy
-import Tabman
 import UIKit
 
-class LibraryViewController: KTabbedViewController, ProfileNavigable {
+class LibraryViewController: KPagedViewController, ProfileNavigable {
 	// MARK: - Views
 	var profileBarButtonItem: ProfileBarButtonItem?
 	var sortTypeBarButtonItem = UIBarButtonItem()
@@ -22,8 +20,8 @@ class LibraryViewController: KTabbedViewController, ProfileNavigable {
 	var libraryKindBarButtonItem = UIBarButtonItem()
 	var libraryKindSegmentedControl = UISegmentedControl()
 
-	var scrollView: UIScrollView = UIScrollView()
-	var scrollViewContentView = UIView()
+	/// The strip of status symbols for jumping between the sections of the list.
+	let sectionIndexScrubber = KSectionIndexScrubber()
 
 	// MARK: - Edit-mode chrome
 	/// The bar button item that exits batch-edit mode.
@@ -71,6 +69,17 @@ class LibraryViewController: KTabbedViewController, ProfileNavigable {
 
 	/// The library entries of the active kind.
 	var librarySnapshot: LibraryEntrySnapshot?
+
+	/// The view mode the current pages were built for.
+	var appliedViewMode: LibraryViewMode = .pages
+
+	/// The scroll offsets of each rebuilt page in each library kind.
+	var retainedScrollOffsets: [String: [LibraryKind: CGPoint]] = [:]
+
+	/// The view mode of the active kind.
+	var viewMode: LibraryViewMode {
+		return UserSettings.libraryViewMode(for: self.libraryKind)
+	}
 
 	weak var libraryViewControllerDataSource: LibraryViewControllerDataSource?
 	weak var libraryViewControllerDelegate: LibraryViewControllerDelegate?
@@ -140,52 +149,74 @@ class LibraryViewController: KTabbedViewController, ProfileNavigable {
 	}
 
 	// MARK: - Functions
-	/// Configures the tab bar visibility.
-	override func configureTabBarViewVisibility() {
-		if self.viewedUser == nil {
-			self.bar.isHidden = true
-		} else {
-			if let barItemsCount = self.bar.items?.count {
-				self.bar.isHidden = barItemsCount <= 1
-			}
-		}
-	}
-
 	/// Configures the view with the user's details.
 	func configureUserDetails() {
 		self.profileBarButtonItem?.configure(for: User.current)
 	}
 
-	// MARK: - TMBarDataSource
-	override func barItem(for bar: TMBar, at index: Int) -> TMBarItemable {
-		let sectionTitle: String
+	// MARK: - KPagedViewController
+	override func initializeViewControllers(with count: Int) -> [UIViewController] {
+		self.appliedViewMode = self.viewedUser != nil ? self.viewMode : .pages
 
+		return (0 ..< count).map { index in
+			let libraryListCollectionViewController = LibraryListCollectionViewController()
+			libraryListCollectionViewController.viewMode = self.appliedViewMode
+			libraryListCollectionViewController.libraryStatus = LibraryStatus.all[index]
+			libraryListCollectionViewController.sectionIndex = self.appliedViewMode == .pages ? index : nil
+			libraryListCollectionViewController.sectionIndexWidth = self.appliedViewMode == .list ? self.sectionIndexScrubber.intrinsicContentSize.width : 0.0
+			libraryListCollectionViewController.user = self.user
+			libraryListCollectionViewController.delegate = self
+			libraryListCollectionViewController.updateLibraryKind(self.libraryKind)
+			libraryListCollectionViewController.scrollOffsets = self.retainedScrollOffsets[libraryListCollectionViewController.scrollRetentionKey] ?? [:]
+			libraryListCollectionViewController.pendingScrollOffset = libraryListCollectionViewController.scrollOffsets[self.libraryKind]
+			libraryListCollectionViewController.librarySnapshot = self.librarySnapshot
+			return libraryListCollectionViewController
+		}
+	}
+
+	override func numberOfViewControllers() -> Int {
+		guard self.viewedUser != nil, self.viewMode == .pages else { return 1 }
+		return LibraryStatus.all.count
+	}
+
+	override func defaultPageIndex() -> Int {
+		guard self.viewedUser != nil, self.appliedViewMode == .pages else { return 0 }
+		return UserSettings.libraryPage
+	}
+
+	override func pillBarTitle(at index: Int) -> String {
 		switch self.libraryKind {
 		case .shows:
-			sectionTitle = LibraryStatus.all[index].showStringValue
+			return LibraryStatus.all[index].showStringValue
 		case .literatures:
-			sectionTitle = LibraryStatus.all[index].literatureStringValue
+			return LibraryStatus.all[index].literatureStringValue
 		case .games:
-			sectionTitle = LibraryStatus.all[index].gameStringValue
+			return LibraryStatus.all[index].gameStringValue
 		}
-
-		return TMBarItem(title: sectionTitle)
 	}
 
-	// MARK: - TMBarDelegate
-	override func bar(_ bar: TMBar, didRequestScrollTo index: PageboyViewController.PageIndex) {
-		super.bar(bar, didRequestScrollTo: index)
-		#if targetEnvironment(macCatalyst)
-		self.tabBarTouchBarItem?.selectedIndex = index
-		#endif
+	override func configurePillBarVisibility() {
+		self.pillBar.isHidden = self.viewedUser == nil || self.viewControllers.count <= 1
+		self.sectionIndexScrubber.isHidden = self.appliedViewMode != .list
 	}
 
-	// MARK: - PageboyViewControllerDataSource
-	override func numberOfViewControllers(in pageboyViewController: PageboyViewController) -> Int {
-		return self.viewedUser != nil ? LibraryStatus.all.count : 1
+	override func pageSafeAreaInsets() -> UIEdgeInsets {
+		guard !self.batchEditChromeIsActive else { return .zero }
+
+		switch self.appliedViewMode {
+		case .pages:
+			return UIEdgeInsets(top: 50.0, left: 0.0, bottom: 60.0, right: 0.0)
+		case .list:
+			return UIEdgeInsets(top: 50.0, left: 0.0, bottom: 0.0, right: 0.0)
+		}
 	}
 
-	override func defaultPage(for pageboyViewController: PageboyViewController) -> PageboyViewController.Page? {
-		return self.viewedUser != nil ? .at(index: UserSettings.libraryPage) : nil
+	override func pagedViewController(didSelectPageAt index: Int) {
+		let libraryListCollectionViewController = self.currentViewController as? LibraryListCollectionViewController
+		self.libraryViewControllerDelegate = libraryListCollectionViewController
+		self.libraryViewControllerDataSource = libraryListCollectionViewController
+
+		self.updateLayoutMenuAction(for: index)
+		self.populateSortActions()
 	}
 }

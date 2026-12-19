@@ -5445,6 +5445,51 @@ extension L10n {
             )
 		}
 	}
+	/// The title of the library menu that switches how entries are shown.
+	///
+	/// - Tag: L10n-libraryViewAs
+	static var libraryViewAs: String {
+		L10n.resolve {
+			String(
+				localized: "libraryViewAs",
+				defaultValue: "View As",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "Title of the library menu section that switches between one page per status and one list of every status."
+			)
+		}
+	}
+	/// The library view mode showing one page per status.
+	///
+	/// - Tag: L10n-libraryViewModePages
+	static var libraryViewModePages: String {
+		L10n.resolve {
+			String(
+				localized: "libraryViewMode.pages",
+				defaultValue: "Pages",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "Library view mode that shows each status, like Watching or Completed, on its own swipeable page."
+			)
+		}
+	}
+	/// The library view mode showing every status in one list.
+	///
+	/// - Tag: L10n-libraryViewModeList
+	static var libraryViewModeList: String {
+		L10n.resolve {
+			String(
+				localized: "libraryViewMode.list",
+				defaultValue: "Single List",
+				table: "Content",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "Library view mode that shows every status in one scrolling list with a section per status."
+			)
+		}
+	}
 	/// The library empty-state detail for another user's empty list.
 	static func userHasNoInList(_ username: String, _ items: String, _ status: String) -> String {
 		L10n.resolve {

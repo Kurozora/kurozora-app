@@ -9,13 +9,8 @@
 import KurozoraKit
 import UIKit
 
-/// A set of methods you can use to receive scrolling, sorting and count-update messages from a ``LibraryListCollectionViewController`` instance.
+/// A set of methods for receiving messages from a ``LibraryListCollectionViewController`` instance.
 protocol LibraryListViewControllerDelegate: AnyObject {
-	/// Tells the delegate that the library list is about to scroll to the given index.
-	///
-	/// - Parameter index: The index of the library status page that will become visible.
-	func libraryListViewController(willScrollTo index: Int)
-
 	/// Tells the delegate that the sort selection changed.
 	///
 	/// - Parameters:
@@ -39,18 +34,24 @@ protocol LibraryListViewControllerDelegate: AnyObject {
 	///
 	/// - Parameter viewController: The list that requested the refresh.
 	func libraryListViewControllerDidRequestRefresh(_ viewController: LibraryListCollectionViewController) async
+
+	/// Tells the delegate which statuses have a section in the list.
+	///
+	/// - Parameters:
+	///    - viewController: The list whose sections changed.
+	///    - statuses: The statuses with a section, in display order.
+	func libraryListViewController(_ viewController: LibraryListCollectionViewController, didUpdateSectionStatuses statuses: [LibraryStatus])
 }
 
 // MARK: - SectionLayoutKind
 extension LibraryListCollectionViewController {
 	/// The sections rendered by the library list collection view.
-	///
-	/// ```swift
-	/// case main = 0
-	/// ```
-	enum SectionLayoutKind: Int, CaseIterable {
-		/// The single section that contains every library item.
-		case main = 0
+	enum SectionLayoutKind: nonisolated Hashable {
+		/// The single section of a status page.
+		case main
+
+		/// The section of a status in the list of every status.
+		case status(_ status: LibraryStatus)
 	}
 }
 
@@ -90,7 +91,11 @@ extension LibraryListCollectionViewController: LibraryViewControllerDelegate {
 	func sortLibrary(by sortType: LibrarySortType, option: LibrarySortOption) {
 		self.librarySortType = sortType
 		self.librarySortTypeOption = option
-		self.entries = self.makeEntries()
+		self.reloadEntries()
+
+		if self.viewMode == .list, self.user == nil {
+			UserSettings.setLibraryListSort(sortType, option: option, for: self.libraryKind)
+		}
 
 		guard self.isViewLoaded else { return }
 		self.applyEntries(reconfiguring: [])

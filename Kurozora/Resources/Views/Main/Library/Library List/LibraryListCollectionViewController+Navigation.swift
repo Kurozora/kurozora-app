@@ -45,17 +45,3 @@ extension LibraryListCollectionViewController: UICollectionViewDragDelegate {
 		return [dragItem]
 	}
 }
-
-// MARK: - UIScrollViewDelegate
-extension LibraryListCollectionViewController {
-	override func scrollViewDidScroll(_ scrollView: UIScrollView) {
-		if let parent = self.parent?.parent as? LibraryViewController {
-			parent.scrollView.contentSize = scrollView.contentSize
-			parent.scrollView.contentInset = scrollView.contentInset
-			parent.scrollView.contentOffset = scrollView.contentOffset
-			parent.scrollView.decelerationRate = scrollView.decelerationRate
-			parent.scrollView.panGestureRecognizer.state = scrollView.panGestureRecognizer.state
-			parent.scrollView.directionalPressGestureRecognizer.state = scrollView.directionalPressGestureRecognizer.state
-		}
-	}
-}

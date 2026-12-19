@@ -11,20 +11,34 @@ import UIKit
 
 // MARK: - Compact Layout Title Visibility
 extension LibraryListCollectionViewController {
-	/// Persists the given compact-layout title visibility,
+	/// Persists the given compact-layout title visibility.
 	///
 	/// - Parameter visibility: The newly selected compact-layout title visibility.
 	func applyCompactTitleVisibility(_ visibility: LibraryCompactTitleVisibility) {
 		self.libraryCompactTitleVisibility = visibility
 
 		if self.user == nil {
-			UserSettings.setLibraryCompactTitleVisibility(visibility, for: self.libraryKind, status: self.libraryStatus)
+			switch self.viewMode {
+			case .pages:
+				UserSettings.setLibraryCompactTitleVisibility(visibility, for: self.libraryKind, status: self.libraryStatus)
+			case .list:
+				UserSettings.setLibraryListCompactTitleVisibility(visibility, for: self.libraryKind)
+			}
 		}
 
 		self.reconfigureAllSnapshotItems()
+		(self.parent as? LibraryViewController)?.refreshMoreButtonMenu()
+	}
 
-		if let tabmanParent = self.tabmanParent as? LibraryViewController {
-			tabmanParent.refreshMoreButtonMenu()
+	/// Persists the page's cell style.
+	func persistLibraryCellStyle() {
+		guard self.user == nil else { return }
+
+		switch self.viewMode {
+		case .pages:
+			UserSettings.setLibraryCellStyle(self.libraryCellStyle, for: self.libraryKind, status: self.libraryStatus)
+		case .list:
+			UserSettings.setLibraryListCellStyle(self.libraryCellStyle, for: self.libraryKind)
 		}
 	}
 }
@@ -216,9 +230,7 @@ extension LibraryListCollectionViewController {
 			}
 		}
 
-		if let tabmanParent = self.tabmanParent as? LibraryViewController {
-			tabmanParent.refreshMoreButtonMenu()
-		}
+		(self.parent as? LibraryViewController)?.refreshMoreButtonMenu()
 	}
 
 	/// Reconfigures every item in the current snapshot.

@@ -11,96 +11,95 @@ import UIKit
 
 // MARK: - Sync status
 extension LibraryListCollectionViewController {
-	/// The offset at which the sync status is fully shown.
-	var shownSyncStatusOffsetY: CGFloat {
-		return -self.collectionView.adjustedContentInset.top
+	/// The frame of the sync status in the list's content.
+	var syncStatusFrame: CGRect? {
+		guard self.showsSyncStatus else { return nil }
+
+		let topRect = CGRect(x: 0.0, y: 0.0, width: max(self.collectionView.bounds.width, 1.0), height: 1.0)
+		return self.collectionView.collectionViewLayout.layoutAttributesForElements(in: topRect)?
+			.first { $0.representedElementKind == LibrarySyncStatusView.elementKind }?
+			.frame
 	}
 
-	/// The offset at which the sync status is hidden.
-	var hiddenSyncStatusOffsetY: CGFloat {
-		return self.shownSyncStatusOffsetY + self.syncStatusHeight
-	}
-
-	/// The height the sync status occupies.
-	private var syncStatusHeight: CGFloat {
-		let width = self.collectionView.bounds.width - self.collectionView.safeAreaInsets.left - self.collectionView.safeAreaInsets.right
-		guard width > 0 else { return 0 }
-
-		return self.syncStatusView.height(fittingWidth: width)
-	}
-
-	/// Adds the sync status above the list.
+	/// Observes the library sync and loads the sync status.
 	func configureSyncStatusView() {
-		self.syncStatusView.isHidden = self.isViewingOtherUser
-		self.collectionView.addSubview(self.syncStatusView)
-
 		guard !self.isViewingOtherUser else { return }
 
 		NotificationCenter.default.addObserver(self, selector: #selector(self.handleSyncStatusDidChange), name: .KLibrarySyncProgressDidChange, object: nil)
 		self.refreshSyncStatus()
 	}
 
-	/// Lays the sync status out above the list.
-	func layoutSyncStatusView() {
-		let height = self.isViewingOtherUser ? 0 : self.syncStatusHeight
-		self.syncStatusView.isHidden = self.totalLibraryItemsCount == 0 || height == 0
+	/// Adds the sync status to the layout while the list has entries.
+	func updateSyncStatusVisibility() {
+		let showsSyncStatus = !self.isViewingOtherUser && !self.entries.isEmpty
+		guard showsSyncStatus != self.showsSyncStatus else { return }
 
-		let topInset = Self.baseTopInset + (self.syncStatusView.isHidden ? 0 : height)
-		if abs(self.collectionView.contentInset.top - topInset) > 0.5 {
-			self.collectionView.contentInset.top = topInset
-			self.collectionView.verticalScrollIndicatorInsets.top = topInset
+		self.showsSyncStatus = showsSyncStatus
+
+		if showsSyncStatus {
 			self.didParkSyncStatus = false
 		}
 
-		guard !self.syncStatusView.isHidden else { return }
-
-		self.syncStatusView.frame = CGRect(
-			x: self.collectionView.safeAreaInsets.left,
-			y: -height,
-			width: self.collectionView.bounds.width - self.collectionView.safeAreaInsets.left - self.collectionView.safeAreaInsets.right,
-			height: height
-		)
-
-		guard !self.didParkSyncStatus, self.canScrollSyncStatusOutOfView else { return }
-		self.didParkSyncStatus = true
-		self.collectionView.contentOffset.y = self.hiddenSyncStatusOffsetY
+		(self.collectionView.collectionViewLayout as? UICollectionViewCompositionalLayout)?.configuration = self.makeLayoutConfiguration()
 	}
 
-	/// Whether the list is long enough to scroll the sync status out of view.
-	private var canScrollSyncStatusOutOfView: Bool {
-		let visibleHeight = self.collectionView.bounds.height - self.collectionView.adjustedContentInset.top - self.collectionView.adjustedContentInset.bottom
-		return self.collectionView.contentSize.height > visibleHeight + self.syncStatusHeight
+	/// Scrolls the sync status out of view once on a list long enough to hide it.
+	func parkSyncStatusIfNeeded() {
+		guard !self.didParkSyncStatus, self.collectionView.window != nil, let syncStatusFrame = self.syncStatusFrame, !syncStatusFrame.isEmpty else { return }
+
+		let adjustedContentInset = self.collectionView.adjustedContentInset
+		let visibleHeight = self.collectionView.bounds.height - adjustedContentInset.top - adjustedContentInset.bottom
+		guard visibleHeight > 0.0, self.collectionView.contentSize.height > visibleHeight + syncStatusFrame.maxY else { return }
+
+		self.didParkSyncStatus = true
+		self.collectionView.contentOffset.y = -adjustedContentInset.top + syncStatusFrame.maxY
 	}
 
 	/// Refreshes the sync status.
 	func refreshSyncStatus() {
-		guard let userSlug = User.current?.attributes.slug else {
-			self.syncStatusView.configure(stats: "", status: LibrarySyncProgress.lastSyncSentence(for: nil))
-			return
-		}
+		let stats: String
+		let status: String
 
-		let status = LibrarySyncProgress.shared.isSyncing
-			? L10n.syncingNow
-			: LibrarySyncProgress.lastSyncSentence(for: LocalSyncCursor.lastSyncedAt(forUserSlug: userSlug, in: PersistenceController.shared.viewContext))
+		if let userSlug = User.current?.attributes.slug {
+			status = LibrarySyncProgress.shared.isSyncing
+				? L10n.syncingNow
+				: LibrarySyncProgress.lastSyncSentence(for: LocalSyncCursor.lastSyncedAt(forUserSlug: userSlug, in: PersistenceController.shared.viewContext))
 
-		var counts: [String: Int] = [:]
+			var counts: [String: Int] = [:]
 
-		if let librarySnapshot = self.librarySnapshot, librarySnapshot.kind == self.libraryKind {
-			counts = librarySnapshot.mediaTypeCounts(status: self.libraryStatus)
-		}
-
-		let orderedNames = self.orderedMediaTypeNames
-		let stats = counts
-			.sorted { lhs, rhs in
-				let lhsIndex = orderedNames.firstIndex(of: lhs.key) ?? orderedNames.count
-				let rhsIndex = orderedNames.firstIndex(of: rhs.key) ?? orderedNames.count
-				return lhsIndex == rhsIndex ? lhs.key < rhs.key : lhsIndex < rhsIndex
+			if let librarySnapshot = self.librarySnapshot, librarySnapshot.kind == self.libraryKind {
+				switch self.viewMode {
+				case .pages:
+					counts = librarySnapshot.mediaTypeCounts(status: self.libraryStatus)
+				case .list:
+					counts = librarySnapshot.mediaTypeCounts()
+				}
 			}
-			.map { "\($0.value) \($0.key)" }
-			.joined(separator: ", ")
 
-		self.syncStatusView.configure(stats: stats, status: status)
-		self.view.setNeedsLayout()
+			let orderedNames = self.orderedMediaTypeNames
+			stats = counts
+				.sorted { lhs, rhs in
+					let lhsIndex = orderedNames.firstIndex(of: lhs.key) ?? orderedNames.count
+					let rhsIndex = orderedNames.firstIndex(of: rhs.key) ?? orderedNames.count
+					return lhsIndex == rhsIndex ? lhs.key < rhs.key : lhsIndex < rhsIndex
+				}
+				.map { "\($0.value) \($0.key)" }
+				.joined(separator: ", ")
+		} else {
+			stats = ""
+			status = LibrarySyncProgress.lastSyncSentence(for: nil)
+		}
+
+		guard stats != self.syncStatusStats || status != self.syncStatusText else { return }
+
+		self.syncStatusStats = stats
+		self.syncStatusText = status
+
+		let syncStatusViews = self.collectionView.visibleSupplementaryViews(ofKind: LibrarySyncStatusView.elementKind).compactMap { $0 as? LibrarySyncStatusView }
+		guard !syncStatusViews.isEmpty else { return }
+
+		syncStatusViews.forEach { $0.configure(stats: stats, status: status) }
+		self.collectionView.collectionViewLayout.invalidateLayout()
 	}
 
 	/// The media type names in the order their kind declares them.
@@ -125,10 +124,10 @@ extension LibraryListCollectionViewController {
 // MARK: - UIScrollViewDelegate
 extension LibraryListCollectionViewController {
 	override func scrollViewWillEndDragging(_ scrollView: UIScrollView, withVelocity velocity: CGPoint, targetContentOffset: UnsafeMutablePointer<CGPoint>) {
-		guard !self.syncStatusView.isHidden else { return }
+		guard let syncStatusFrame = self.syncStatusFrame else { return }
 
-		let hiddenOffsetY = self.hiddenSyncStatusOffsetY
-		let shownOffsetY = self.shownSyncStatusOffsetY
+		let shownOffsetY = -scrollView.adjustedContentInset.top + syncStatusFrame.minY
+		let hiddenOffsetY = -scrollView.adjustedContentInset.top + syncStatusFrame.maxY
 		let targetOffsetY = targetContentOffset.pointee.y
 
 		guard targetOffsetY > shownOffsetY, targetOffsetY < hiddenOffsetY else { return }

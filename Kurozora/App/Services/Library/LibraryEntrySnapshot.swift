@@ -91,7 +91,23 @@ struct LibraryEntrySnapshot {
 	///
 	/// - Returns: The counts keyed by localized media type name.
 	func mediaTypeCounts(status: LibraryStatus) -> [String: Int] {
-		return self.filteredEntries(status: status).reduce(into: [:]) { counts, entry in
+		return Self.mediaTypeCounts(of: self.filteredEntries(status: status))
+	}
+
+	/// Returns the entry count per media type of every status.
+	///
+	/// - Returns: The counts keyed by localized media type name.
+	func mediaTypeCounts() -> [String: Int] {
+		return Self.mediaTypeCounts(of: self.entries)
+	}
+
+	/// Returns the entry count per media type of the given entries.
+	///
+	/// - Parameter entries: The entries to count.
+	///
+	/// - Returns: The counts keyed by localized media type name.
+	private static func mediaTypeCounts(of entries: [LibraryEntryProjection]) -> [String: Int] {
+		return entries.reduce(into: [:]) { counts, entry in
 			guard let name = entry.mediaTypeName, !name.isEmpty else { return }
 			counts[name, default: 0] += 1
 		}
