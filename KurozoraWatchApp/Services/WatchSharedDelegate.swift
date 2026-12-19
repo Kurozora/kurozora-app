@@ -15,7 +15,7 @@ let KService = KurozoraKit(apiEndpoint: .v1, apiKey: "7N5lvvXRDnSz61WBe8CL8yPpBD
 
 #if DEBUG
 let APIEndpoints: [KurozoraAPI] = KurozoraAPI.allCases + [
-	.custom("https://choice-settling-perch.ngrok-free.app/api/v1/")
+	.custom("https://dev.kurozora.app/api/v1/")
 ]
 #endif
 
