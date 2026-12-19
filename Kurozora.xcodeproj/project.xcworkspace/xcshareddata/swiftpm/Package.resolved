@@ -1,5 +1,5 @@
 {
-  "originHash" : "d3fcf0c0542b1c86ce557115f249640e2c8ea85300be7c4ecbd63ec30ed808d3",
+  "originHash" : "4a441bed5e71c9e7d06bb46dc74c8ee95c138d3b271d93b6e9995093b83bb279",
   "pins" : [
     {
       "identity" : "apikit",
@@ -155,15 +155,6 @@
       }
     },
     {
-      "identity" : "pageboy",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/uias/Pageboy",
-      "state" : {
-        "revision" : "be0c1f6f1964cfb07f9d819b0863f2c3f255f612",
-        "version" : "4.2.0"
-      }
-    },
-    {
       "identity" : "pulse",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/kean/Pulse",
@@ -260,15 +251,6 @@
       "state" : {
         "revision" : "af76cf3ef710b6ca5f8c05f3a31307d44a3c5828",
         "version" : "5.0.2"
-      }
-    },
-    {
-      "identity" : "tabman",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/uias/Tabman.git",
-      "state" : {
-        "revision" : "3b2213290eb93e55bb50b49d1a179033005c11ab",
-        "version" : "3.2.0"
       }
     },
     {

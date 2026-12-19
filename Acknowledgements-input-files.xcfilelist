@@ -12,7 +12,6 @@ ${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/com.mono0926.LicensePli
 ${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/com.mono0926.LicensePlist.Output/Acknowledgements/Kingfisher.plist
 ${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/com.mono0926.LicensePlist.Output/Acknowledgements/KurozoraKit.plist
 ${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/com.mono0926.LicensePlist.Output/Acknowledgements/libwebp-Xcode.plist
-${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/com.mono0926.LicensePlist.Output/Acknowledgements/Pageboy.plist
 ${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/com.mono0926.LicensePlist.Output/Acknowledgements/Pulse.plist
 ${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/com.mono0926.LicensePlist.Output/Acknowledgements/Reachability.swift.plist
 ${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/com.mono0926.LicensePlist.Output/Acknowledgements/Solar.plist
@@ -20,5 +19,4 @@ ${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/com.mono0926.LicensePli
 ${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/com.mono0926.LicensePlist.Output/Acknowledgements/SwiftLintPlugins.plist
 ${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/com.mono0926.LicensePlist.Output/Acknowledgements/SwiftTheme.plist
 ${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/com.mono0926.LicensePlist.Output/Acknowledgements/SwiftyJSON.plist
-${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/com.mono0926.LicensePlist.Output/Acknowledgements/Tabman.plist
 ${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/com.mono0926.LicensePlist.Output/Acknowledgements/WhatsNew.plist

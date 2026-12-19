@@ -26,7 +26,6 @@
 		66CBF8692E90254A00104283 /* Reachability in Frameworks */ = {isa = PBXBuildFile; productRef = 66CBF8682E90254A00104283 /* Reachability */; };
 		66CBF86C2E90260F00104283 /* Solar in Frameworks */ = {isa = PBXBuildFile; productRef = 66CBF86B2E90260F00104283 /* Solar */; };
 		66CBF86F2E90277800104283 /* SPConfetti in Frameworks */ = {isa = PBXBuildFile; productRef = 66CBF86E2E90277800104283 /* SPConfetti */; };
-		66CBF8722E90279E00104283 /* Tabman in Frameworks */ = {isa = PBXBuildFile; productRef = 66CBF8712E90279E00104283 /* Tabman */; };
 		66CBF8752E9027FF00104283 /* SwiftTheme in Frameworks */ = {isa = PBXBuildFile; productRef = 66CBF8742E9027FF00104283 /* SwiftTheme */; };
 		66CBFFCC2E9045E700104283 /* KurozoraKit in Frameworks */ = {isa = PBXBuildFile; productRef = 66CBFFCB2E9045E700104283 /* KurozoraKit */; };
 		66CBFFD42E904AF500104283 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = 66CBFFD32E904AF500104283 /* Kingfisher */; };
@@ -243,7 +242,6 @@
 				66CBDB1E2E8F215A00104283 /* KurozoraKit in Frameworks */,
 				66CB161C2E90AA4800104283 /* SwiftyJSON in Frameworks */,
 				66CBDB212E8F221600104283 /* KeychainAccess in Frameworks */,
-				66CBF8722E90279E00104283 /* Tabman in Frameworks */,
 				66CBF86C2E90260F00104283 /* Solar in Frameworks */,
 				66CBF1132E90234D00104283 /* Cosmos in Frameworks */,
 				66CBF8692E90254A00104283 /* Reachability in Frameworks */,
@@ -500,7 +498,6 @@
 				66CBF8672E90254A00104283 /* XCRemoteSwiftPackageReference "Reachability" */,
 				66CBF86A2E90260F00104283 /* XCRemoteSwiftPackageReference "Solar" */,
 				66CBF86D2E90277800104283 /* XCRemoteSwiftPackageReference "SPConfetti" */,
-				66CBF8702E90279E00104283 /* XCRemoteSwiftPackageReference "Tabman" */,
 				66CBF8732E9027FF00104283 /* XCRemoteSwiftPackageReference "SwiftTheme" */,
 				66CB161A2E90AA4800104283 /* XCRemoteSwiftPackageReference "SwiftyJSON" */,
 				660592EF2E91CD07002CC46E /* XCRemoteSwiftPackageReference "LicensePlist" */,
@@ -1282,14 +1279,6 @@
 				minimumVersion = 1.4.2;
 			};
 		};
-		66CBF8702E90279E00104283 /* XCRemoteSwiftPackageReference "Tabman" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/uias/Tabman.git";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 3.2.0;
-			};
-		};
 		66CBF8732E9027FF00104283 /* XCRemoteSwiftPackageReference "SwiftTheme" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/wxxsw/SwiftTheme.git";
@@ -1403,11 +1392,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 66CBF86D2E90277800104283 /* XCRemoteSwiftPackageReference "SPConfetti" */;
 			productName = SPConfetti;
-		};
-		66CBF8712E90279E00104283 /* Tabman */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 66CBF8702E90279E00104283 /* XCRemoteSwiftPackageReference "Tabman" */;
-			productName = Tabman;
 		};
 		66CBF8742E9027FF00104283 /* SwiftTheme */ = {
 			isa = XCSwiftPackageProductDependency;
