@@ -11,8 +11,27 @@ import WhatsNew
 class KWhatsNew {
 	/// Features of the current version of the app. Don't forget to change
 	static var current: [WhatsNewItem] {
-		return v1_15_0
+		return v1_16_0
 	}
+
+	/// Features of version 1.16.0 of the app.
+	static var v1_16_0: [WhatsNewItem] = [
+		.image(title: "Happy Holidays", subtitle: "The lights are up, the cocoa is warm, and there’s one last gift to unwrap before the year is out. Merry Christmas and a happy New Year!", image: .Icons.gift),
+		.image(title: "Golden Hour", subtitle: "Meet『Straw』, a dark golden theme for the end of the day, free in the Theme Store.", image: .Icons.swatchplateFill),
+		.image(title: "Themes That Follow the Sun", subtitle: "Turn on Dynamic and your theme changes through seven stages of the day, from『Sakura』at dawn to『Straw』at golden hour.", image: .Icons.textformatSize),
+		.image(title: "Sign In With a Glance", subtitle: "Passkeys let you sign in and join with Face ID, Touch ID, or your passcode. No password to remember.", image: .Icons.personBadgeKeyFill),
+		.image(title: "Stay in Control", subtitle: "Change your password, manage two-factor authentication and recovery codes, and confirm it’s you however you signed in.", image: .Icons.keyShield),
+		.image(title: "Family", subtitle: "Invite your children or create accounts for them, set their TV rating and language, and share your Kurozora+.", image: .Icons.person3Fill),
+		.image(title: "Suggest Edits", subtitle: "Fix titles, schedules, cast, pictures, and more on almost any page, follow your changes in Your Contributions, and earn the Contributor badge.", image: .Icons.personPencilAndRulerFill),
+		.image(title: "Watched It Again?", subtitle: "Log rewatches and past viewings, see every time you watched an episode, and mark a whole run of episodes at once.", image: .Icons.tvArrowClockwise),
+		.image(title: "Your Library, Your Way", subtitle: "See your whole library in one list grouped by status, jump between statuses from the edge, and fold away the ones you don’t need.", image: .Icons.libraryListBulletIndent),
+		.image(title: "Show Off Your Library", subtitle: "Embed what you’re watching, reading, or playing on your own website, or share it as an image.", image: .Icons.libraryShare),
+		.image(title: "Taste Age", subtitle: "Your Re:CAP now tells you which era your taste belongs to.", image: .Icons.recap),
+		.image(title: "Cast by Language", subtitle: "Every character shows once, voiced in the original language, with each dub a tap away.", image: .Icons.characterBubble2),
+		.image(title: "Know Your Rank", subtitle: "Your leaderboard spot stays pinned until you scroll to it, and a tap takes you there.", image: .Icons.listNumber),
+		.image(title: "That’s All, Folks", subtitle: "A random Kuro-chan sticker tells you when you’ve reached the end of a list.", image: .Icons.kurochanStickerSignal),
+		.image(title: "Bug Fixes", subtitle: "Library pages never freeze, reminders arrive once, links open right in the app, and plenty more fixes to close out the year.", image: .Icons.ladybug)
+	]
 
     /// Features of version 1.15.0 of the app.
     static var v1_15_0: [WhatsNewItem] = [

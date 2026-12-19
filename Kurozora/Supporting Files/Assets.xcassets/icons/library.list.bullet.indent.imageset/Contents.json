@@ -1,15 +1,12 @@
 {
   "images" : [
     {
-      "filename" : "Kuro-chan.pdf",
+      "filename" : "library.list.bullet.indent.pdf",
       "idiom" : "universal"
     }
   ],
   "info" : {
     "author" : "xcode",
     "version" : 1
-  },
-  "properties" : {
-    "preserves-vector-representation" : true
   }
 }
