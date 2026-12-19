@@ -19,7 +19,7 @@ extension KCollectionViewController: PageRefreshable {}
 
 extension KTableViewController: PageRefreshable {}
 
-extension KTabbedViewController: PageRefreshable {
+extension KPagedViewController: PageRefreshable {
 	func handleRefreshControl() {
 		(self.currentViewController as? PageRefreshable)?.handleRefreshControl()
 	}

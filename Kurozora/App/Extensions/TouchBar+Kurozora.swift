@@ -14,7 +14,7 @@ extension NSTouchBarItem.Identifier {
 	static let toggleModelIsFavorite = NSTouchBarItem.Identifier("app.kurozora.tracker.toggleModelIsFavorite")
 	static let toggleModelIsReminded = NSTouchBarItem.Identifier("app.kurozora.tracker.toggleModelIsReminded")
 
-	// MARK: - KTabbedViewController
+	// MARK: - KPagedViewController
 	static let listTabBar = NSTouchBarItem.Identifier("app.kurozora.tracker.listTabBar")
 
 	// MARK: - Library

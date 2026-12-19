@@ -7,10 +7,9 @@
 //
 
 import KurozoraKit
-import Tabman
 import UIKit
 
-final class FeedMessageActivityViewController: KTabbedViewController {
+final class FeedMessageActivityViewController: KPagedViewController {
 	// MARK: - Properties
 	/// The feed message whose activity is being shown.
 	private let feedMessage: FeedMessage
@@ -38,22 +37,18 @@ final class FeedMessageActivityViewController: KTabbedViewController {
 
 		self.title = L10n.postActivity
 		self.navigationItem.largeTitleDisplayMode = .never
+		self.pillBar.centersTitles = true
+		self.pillBar.contentInsets = NSDirectionalEdgeInsets(top: 4.0, leading: 8.0, bottom: 4.0, trailing: 8.0)
 		self.configureSortMenu()
-		self.repositionTabBarToTop()
+	}
+
+	override func viewDidLayoutSubviews() {
+		super.viewDidLayoutSubviews()
+
+		self.setNeedsPageSafeAreaUpdate()
 	}
 
 	// MARK: - Functions
-	private func repositionTabBarToTop() {
-		self.removeBar(self.bar)
-		self.bottomBarView.isHidden = true
-
-		self.bar.layout.contentMode = .intrinsic
-		self.bar.layout.alignment = .centerDistributed
-		self.bar.layout.contentInset = UIEdgeInsets(top: 4.0, left: 8.0, bottom: 4.0, right: 8.0)
-
-		self.addBar(self.bar, dataSource: self, at: .top)
-	}
-
 	private func configureSortMenu() {
 		let sortButton = UIBarButtonItem(
 			image: UIImage(systemName: "arrow.up.arrow.down.circle"),
@@ -97,7 +92,7 @@ final class FeedMessageActivityViewController: KTabbedViewController {
 		)
 	}
 
-	// MARK: - KTabbedViewControllerDataSource
+	// MARK: - KPagedViewController
 	override func initializeViewControllers(with count: Int) -> [UIViewController] {
 		let quotes = FeedMessageQuotesViewController(feedMessage: self.feedMessage, sort: self.currentSort)
 		let reShares = FeedMessageReSharesViewController(feedMessage: self.feedMessage, sort: self.currentSort)
@@ -108,12 +103,28 @@ final class FeedMessageActivityViewController: KTabbedViewController {
 		return [quotes, reShares]
 	}
 
-	// MARK: - TMBarDataSource
-	override func barItem(for bar: TMBar, at index: Int) -> TMBarItemable {
+	override func numberOfViewControllers() -> Int {
+		return 2
+	}
+
+	override func pillBarTitle(at index: Int) -> String {
 		switch index {
-		case 0: return TMBarItem(title: L10n.quotes)
-		case 1: return TMBarItem(title: L10n.reShares)
-		default: return TMBarItem(title: "")
+		case 0: return L10n.quotes
+		case 1: return L10n.reShares
+		default: return ""
 		}
+	}
+
+	override func configurePillBarLayout() {
+		NSLayoutConstraint.activate([
+			self.pillBar.topAnchor.constraint(equalTo: self.view.safeAreaLayoutGuide.topAnchor),
+			self.pillBar.leadingAnchor.constraint(equalTo: self.view.leadingAnchor),
+			self.pillBar.trailingAnchor.constraint(equalTo: self.view.trailingAnchor),
+			self.pillBar.heightAnchor.constraint(equalToConstant: 54.0),
+		])
+	}
+
+	override func pageSafeAreaInsets() -> UIEdgeInsets {
+		return UIEdgeInsets(top: self.pillBar.bounds.height, left: 0.0, bottom: 0.0, right: 0.0)
 	}
 }
