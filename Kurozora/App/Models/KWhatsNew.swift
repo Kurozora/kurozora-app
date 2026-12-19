@@ -24,6 +24,7 @@ class KWhatsNew {
 		.image(title: "Family", subtitle: "Invite your children or create accounts for them, set their TV rating and language, and share your Kurozora+.", image: .Icons.person3Fill),
 		.image(title: "Suggest Edits", subtitle: "Fix titles, schedules, cast, pictures, and more on almost any page, follow your changes in Your Contributions, and earn the Contributor badge.", image: .Icons.personPencilAndRulerFill),
 		.image(title: "Watched It Again?", subtitle: "Log rewatches and past viewings, see every time you watched an episode, and mark a whole run of episodes at once.", image: .Icons.tvArrowClockwise),
+		.image(title: "Dear Diary", subtitle: "Your new Journal looks back on everything you watched, by day, on a calendar, along a timeline, or as a graph.", image: .Icons.calendar),
 		.image(title: "Your Library, Your Way", subtitle: "See your whole library in one list grouped by status, jump between statuses from the edge, and fold away the ones you don’t need.", image: .Icons.libraryListBulletIndent),
 		.image(title: "Show Off Your Library", subtitle: "Embed what you’re watching, reading, or playing on your own website, or share it as an image.", image: .Icons.libraryShare),
 		.image(title: "Taste Age", subtitle: "Your Re:CAP now tells you which era your taste belongs to.", image: .Icons.recap),
