@@ -19,4 +19,3 @@ ${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/com.mono0926.LicensePli
 ${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/com.mono0926.LicensePlist.Output/Acknowledgements/SwiftLintPlugins.plist
 ${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/com.mono0926.LicensePlist.Output/Acknowledgements/SwiftTheme.plist
 ${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/com.mono0926.LicensePlist.Output/Acknowledgements/SwiftyJSON.plist
-${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/com.mono0926.LicensePlist.Output/Acknowledgements/WhatsNew.plist

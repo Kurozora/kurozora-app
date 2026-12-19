@@ -1,5 +1,5 @@
 {
-  "originHash" : "4a441bed5e71c9e7d06bb46dc74c8ee95c138d3b271d93b6e9995093b83bb279",
+  "originHash" : "35e3cc0116d3f80cf3e072cde24a3ad32b0ed41db67bb1b25e0825c10c375b02",
   "pins" : [
     {
       "identity" : "apikit",
@@ -251,15 +251,6 @@
       "state" : {
         "revision" : "af76cf3ef710b6ca5f8c05f3a31307d44a3c5828",
         "version" : "5.0.2"
-      }
-    },
-    {
-      "identity" : "whatsnew",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/kiritokatklian/WhatsNew.git",
-      "state" : {
-        "revision" : "6cef1ce17803cb73406e0e20f02f405570f499c6",
-        "version" : "0.5.1"
       }
     },
     {
