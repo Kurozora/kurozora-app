@@ -66,60 +66,6 @@ final class LibraryIndexStore {
 		return try await task.value
 	}
 
-	/// Returns the entries with the given status in the given order.
-	///
-	/// - Parameters:
-	///    - entries: The entries to filter and sort.
-	///    - status: The library status to keep.
-	///    - sortType: The sort type to order by.
-	///    - sortOption: The sort option that refines the sort type.
-	///
-	/// - Returns: The filtered and sorted entries.
-	static func entries(from entries: [LibraryEntryProjection], status: LibraryStatus, sortType: LibrarySortType, sortOption: LibrarySortOption) -> [LibraryEntryProjection] {
-		let filteredEntries = status == .none ? entries : entries.filter { $0.libraryStatus == status }
-
-		switch sortType {
-		case .none:
-			return Self.sorted(filteredEntries, by: \.updatedAt, ascending: false, areInIncreasingOrder: <)
-		case .alphabetically:
-			return Self.sorted(filteredEntries, by: \.sortTitle, ascending: sortOption != .descending) { lhs, rhs in
-				lhs.localizedCaseInsensitiveCompare(rhs) == .orderedAscending
-			}
-		case .popularity:
-			return Self.sorted(filteredEntries, by: \.popularityRank, ascending: sortOption != .least, areInIncreasingOrder: <)
-		case .date:
-			return Self.sorted(filteredEntries, by: \.createdAt, ascending: sortOption == .oldest, areInIncreasingOrder: <)
-		case .rating:
-			return Self.sorted(filteredEntries, by: \.publicRating, ascending: sortOption == .worst, areInIncreasingOrder: <)
-		case .myRating:
-			return Self.sorted(filteredEntries, by: \.rating, ascending: sortOption == .worst, areInIncreasingOrder: <)
-		}
-	}
-
-	/// Returns the entries ordered by the given value with missing values ordered as SQLite orders `NULL`.
-	///
-	/// - Parameters:
-	///    - entries: The entries to sort.
-	///    - value: The key path of the value to order by.
-	///    - ascending: A Boolean that indicates whether the order is ascending.
-	///    - areInIncreasingOrder: The predicate that orders two present values.
-	///
-	/// - Returns: The sorted entries.
-	private static func sorted<Value>(_ entries: [LibraryEntryProjection], by value: KeyPath<LibraryEntryProjection, Value?>, ascending: Bool, areInIncreasingOrder: (Value, Value) -> Bool) -> [LibraryEntryProjection] {
-		return entries.sorted { lhs, rhs in
-			switch (lhs[keyPath: value], rhs[keyPath: value]) {
-			case (nil, nil):
-				return false
-			case (nil, _):
-				return ascending
-			case (_, nil):
-				return !ascending
-			case (let lhsValue?, let rhsValue?):
-				return ascending ? areInIncreasingOrder(lhsValue, rhsValue) : areInIncreasingOrder(rhsValue, lhsValue)
-			}
-		}
-	}
-
 	/// Returns one projection per trackable for the given index rows.
 	///
 	/// - Parameter relationships: The rows of a library index.

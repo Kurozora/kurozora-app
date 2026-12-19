@@ -153,7 +153,7 @@ extension LibraryViewController {
 	/// Updates the select-all bar button item's title, action and enabled state.
 	///
 	/// - Parameters:
-	///    - allSelected: A boolean value that indicates whether every loaded item is selected.
+	///    - allSelected: A boolean value that indicates whether every item is selected.
 	///    - hasItems: A boolean value that indicates whether the current page has any selectable items.
 	private func refreshSelectAllBarButtonItem(allSelected: Bool, hasItems: Bool) {
 		self.selectAllBarButtonItem.title = allSelected ? L10n.deselectAll : L10n.selectAll
@@ -163,7 +163,7 @@ extension LibraryViewController {
 			if allSelected {
 				currentSection.deselectAllVisibleItems()
 			} else {
-				currentSection.selectAllLoadedItems()
+				currentSection.selectAllItems()
 			}
 		}
 	}
@@ -179,16 +179,13 @@ extension LibraryViewController {
 
 		self.refreshBatchActionToolbar(selectedIndexPaths: selectedIndexPaths)
 
-		let totalLoaded = viewController.loadedItemCount
-		let allSelected = totalLoaded > 0 && selectedIndexPaths.count >= totalLoaded
-		self.refreshSelectAllBarButtonItem(allSelected: allSelected, hasItems: totalLoaded > 0)
+		let itemCount = viewController.entries.count
+		let allSelected = itemCount > 0 && selectedIndexPaths.count >= itemCount
+		self.refreshSelectAllBarButtonItem(allSelected: allSelected, hasItems: itemCount > 0)
 	}
 
 	// MARK: - Toolbar verbs
 	/// Updates the count label and rebuilds the menus on the batch toolbar items.
-	///
-	/// The menus are rebuilt on every call so each `UIAction` closure captures the latest
-	/// selected index paths.
 	///
 	/// - Parameter selectedIndexPaths: The set of currently-selected index paths.
 	private func refreshBatchActionToolbar(selectedIndexPaths: [IndexPath]) {
@@ -205,46 +202,46 @@ extension LibraryViewController {
 			return
 		}
 
-		self.statusBatchBarButtonItem.menu = self.makeBatchStatusMenu(currentSection: currentSection, selectedIndexPaths: selectedIndexPaths)
-		self.batchOverflowBarButtonItem.menu = self.makeBatchOverflowMenu(currentSection: currentSection, selectedIndexPaths: selectedIndexPaths)
-		self.deleteBatchBarButtonItem.menu = self.makeBatchDeleteMenu(currentSection: currentSection, selectedIndexPaths: selectedIndexPaths)
+		let selectedEntries = selectedIndexPaths.compactMap { currentSection.projection(at: $0) }
+
+		self.statusBatchBarButtonItem.menu = self.makeBatchStatusMenu(selectedEntries: selectedEntries)
+		self.batchOverflowBarButtonItem.menu = self.makeBatchOverflowMenu(selectedEntries: selectedEntries)
+		self.deleteBatchBarButtonItem.menu = self.makeBatchDeleteMenu(selectedEntries: selectedEntries)
 	}
 
 	/// Returns the overflow menu containing the favorite, reminder and hide toggles.
 	///
-	/// The toggle titles and symbols flip based on the current state of the selected items,
-	/// matching the smart-toggle behavior of Apple's Photos app.
-	///
-	/// - Parameters:
-	///    - currentSection: The list view controller that owns the selected items.
-	///    - selectedIndexPaths: The set of currently-selected index paths.
+	/// - Parameter selectedEntries: The selected entries.
 	///
 	/// - Returns: A menu with one element per available batch action.
-	private func makeBatchOverflowMenu(currentSection: LibraryListCollectionViewController, selectedIndexPaths: [IndexPath]) -> UIMenu {
-		let anyUnfavorited = currentSection.anySelectedIsUnfavorited(at: selectedIndexPaths)
+	private func makeBatchOverflowMenu(selectedEntries: [LibraryEntryProjection]) -> UIMenu {
+		let anyUnfavorited = selectedEntries.contains { !$0.isFavorited }
+		let favoriteTrackableIDs = selectedEntries.filter { $0.isFavorited != anyUnfavorited }.map(\.trackableID)
 		let favoriteTitle = anyUnfavorited ? L10n.favorite : L10n.unfavorite
 		let favoriteImage = UIImage(systemName: anyUnfavorited ? "heart" : "heart.slash")
 		let favoriteAction = UIAction(title: favoriteTitle, image: favoriteImage) { [weak self] _ in
-			self?.performBatchFavoriteUpdate(currentSection: currentSection, selectedIndexPaths: selectedIndexPaths, favorited: anyUnfavorited)
+			self?.performBatchFavoriteUpdate(trackableIDs: favoriteTrackableIDs, favorited: anyUnfavorited)
 		}
 
 		var children: [UIMenuElement] = [favoriteAction]
 
 		if self.libraryKind == .shows {
-			let anyUnreminded = currentSection.anySelectedIsUnreminded(at: selectedIndexPaths)
+			let anyUnreminded = selectedEntries.contains { !$0.isReminded }
+			let reminderTrackableIDs = selectedEntries.filter { $0.isReminded != anyUnreminded }.map(\.trackableID)
 			let reminderTitle = anyUnreminded ? L10n.remindMe : L10n.stopReminding
 			let reminderImage = UIImage(systemName: anyUnreminded ? "bell" : "bell.slash")
 			let reminderAction = UIAction(title: reminderTitle, image: reminderImage) { [weak self] _ in
-				self?.performBatchReminderUpdate(currentSection: currentSection, selectedIndexPaths: selectedIndexPaths, reminded: anyUnreminded)
+				self?.performBatchReminderUpdate(trackableIDs: reminderTrackableIDs, reminded: anyUnreminded)
 			}
 			children.append(reminderAction)
 		}
 
-		let anyVisible = currentSection.anySelectedIsVisible(at: selectedIndexPaths)
+		let anyVisible = selectedEntries.contains { !$0.isHidden }
+		let hideTrackableIDs = selectedEntries.map(\.trackableID)
 		let hideTitle = anyVisible ? L10n.hide : L10n.reveal
 		let hideImage = UIImage(systemName: anyVisible ? "eye.slash" : "eye")
 		let hideAction = UIAction(title: hideTitle, image: hideImage) { [weak self] _ in
-			self?.performBatchHideToggle(currentSection: currentSection, selectedIndexPaths: selectedIndexPaths, hide: anyVisible)
+			self?.performBatchHideToggle(trackableIDs: hideTrackableIDs, hide: anyVisible)
 		}
 		children.append(hideAction)
 
@@ -253,12 +250,11 @@ extension LibraryViewController {
 
 	/// Returns a menu listing every library status the selected items can be moved to.
 	///
-	/// - Parameters:
-	///    - currentSection: The list view controller that owns the selected items.
-	///    - selectedIndexPaths: The set of currently-selected index paths.
+	/// - Parameter selectedEntries: The selected entries.
 	///
 	/// - Returns: A menu with one action per library status.
-	private func makeBatchStatusMenu(currentSection: LibraryListCollectionViewController, selectedIndexPaths: [IndexPath]) -> UIMenu {
+	private func makeBatchStatusMenu(selectedEntries: [LibraryEntryProjection]) -> UIMenu {
+		let trackableIDs = selectedEntries.map(\.trackableID)
 		let actions = LibraryStatus.all.map { status -> UIAction in
 			let title: String
 			switch self.libraryKind {
@@ -267,7 +263,7 @@ extension LibraryViewController {
 			case .games: title = status.gameStringValue
 			}
 			return UIAction(title: title) { [weak self] _ in
-				self?.performBatchStatusChange(to: status, currentSection: currentSection, selectedIndexPaths: selectedIndexPaths)
+				self?.performBatchStatusChange(to: status, trackableIDs: trackableIDs)
 			}
 		}
 		return UIMenu(title: L10n.moveTo, children: actions)
@@ -275,36 +271,29 @@ extension LibraryViewController {
 
 	/// Returns a destructive confirmation menu for removing the selected items from the library.
 	///
-	/// Uses a primary destructive menu instead of a presented alert to keep the confirmation
-	/// anchored to the toolbar item.
-	///
-	/// - Parameters:
-	///    - currentSection: The list view controller that owns the selected items.
-	///    - selectedIndexPaths: The set of currently-selected index paths.
+	/// - Parameter selectedEntries: The selected entries.
 	///
 	/// - Returns: A destructive menu containing the delete confirmation action.
-	private func makeBatchDeleteMenu(currentSection: LibraryListCollectionViewController, selectedIndexPaths: [IndexPath]) -> UIMenu {
-		let count = selectedIndexPaths.count
+	private func makeBatchDeleteMenu(selectedEntries: [LibraryEntryProjection]) -> UIMenu {
+		let trackableIDs = selectedEntries.map(\.trackableID)
+		let count = trackableIDs.count
 		let buttonTitle: String = L10n.deleteItems(count)
 		let message: String = L10n.deleteItemsConfirmation(count)
 
 		let confirmAction = UIAction(title: buttonTitle, image: UIImage(systemName: "trash"), attributes: .destructive) { [weak self] _ in
-			self?.performBatchDelete(currentSection: currentSection, selectedIndexPaths: selectedIndexPaths)
+			self?.performBatchDelete(trackableIDs: trackableIDs)
 		}
 		return UIMenu(title: message, options: .destructive, children: [confirmAction])
 	}
 
 	// MARK: - Batch operations
-	/// Moves the selected items to the given library status.
+	/// Moves the given items to the given library status.
 	///
 	/// - Parameters:
-	///    - newStatus: The library status to move the selected items to.
-	///    - currentSection: The list view controller that owns the selected items.
-	///    - selectedIndexPaths: The set of currently-selected index paths.
-	private func performBatchStatusChange(to newStatus: LibraryStatus, currentSection: LibraryListCollectionViewController, selectedIndexPaths: [IndexPath]) {
+	///    - newStatus: The library status to move the items to.
+	///    - trackableIDs: The trackable identifiers of the items.
+	private func performBatchStatusChange(to newStatus: LibraryStatus, trackableIDs: [String]) {
 		guard let slug = User.current?.attributes.slug else { return }
-		let currentStatus = currentSection.libraryStatus
-		let trackableIDs = selectedIndexPaths.compactMap { currentSection.entries[safe: $0.item]?.trackableID }
 
 		Task { [weak self] in
 			guard let self = self else { return }
@@ -313,27 +302,16 @@ extension LibraryViewController {
 				await LibraryOutbox.shared.enqueueSetStatus(newStatus, trackableID: trackableID, userSlug: slug, kind: self.libraryKind, seed: nil)
 			}
 
-			if newStatus != currentStatus {
-				currentSection.removeEntries(withTrackableIDs: Set(trackableIDs))
-			}
-
 			self.setEditing(false, animated: true)
 		}
 	}
 
-	/// Toggles the favorite state of the selected items to the given value.
-	///
-	/// Items already at the target state are skipped.
+	/// Sets the favorite state of the given items to the given value.
 	///
 	/// - Parameters:
-	///    - currentSection: The list view controller that owns the selected items.
-	///    - selectedIndexPaths: The set of currently-selected index paths.
+	///    - trackableIDs: The trackable identifiers of the items.
 	///    - favorited: The target favorite state to apply to the items.
-	private func performBatchFavoriteUpdate(currentSection: LibraryListCollectionViewController, selectedIndexPaths: [IndexPath], favorited: Bool) {
-		let trackableIDs = selectedIndexPaths.compactMap { indexPath -> String? in
-			guard let entry = currentSection.entries[safe: indexPath.item], entry.isFavorited != favorited else { return nil }
-			return entry.trackableID
-		}
+	private func performBatchFavoriteUpdate(trackableIDs: [String], favorited: Bool) {
 		guard !trackableIDs.isEmpty else { return }
 		guard let slug = User.current?.attributes.slug else { return }
 
@@ -348,19 +326,12 @@ extension LibraryViewController {
 		}
 	}
 
-	/// Toggles the reminder state of the selected items to the given value.
-	///
-	/// Items already at the target state are skipped.
+	/// Sets the reminder state of the given items to the given value.
 	///
 	/// - Parameters:
-	///    - currentSection: The list view controller that owns the selected items.
-	///    - selectedIndexPaths: The set of currently-selected index paths.
+	///    - trackableIDs: The trackable identifiers of the items.
 	///    - reminded: The target reminder state to apply to the items.
-	private func performBatchReminderUpdate(currentSection: LibraryListCollectionViewController, selectedIndexPaths: [IndexPath], reminded: Bool) {
-		let trackableIDs = selectedIndexPaths.compactMap { indexPath -> String? in
-			guard let entry = currentSection.entries[safe: indexPath.item], entry.isReminded != reminded else { return nil }
-			return entry.trackableID
-		}
+	private func performBatchReminderUpdate(trackableIDs: [String], reminded: Bool) {
 		guard !trackableIDs.isEmpty else { return }
 		guard let slug = User.current?.attributes.slug else { return }
 
@@ -379,15 +350,13 @@ extension LibraryViewController {
 		}
 	}
 
-	/// Toggles the hidden state of the selected items to the given value.
+	/// Sets the hidden state of the given items to the given value.
 	///
 	/// - Parameters:
-	///    - currentSection: The list view controller that owns the selected items.
-	///    - selectedIndexPaths: The set of currently-selected index paths.
+	///    - trackableIDs: The trackable identifiers of the items.
 	///    - hide: A boolean value that indicates whether the items should be hidden.
-	private func performBatchHideToggle(currentSection: LibraryListCollectionViewController, selectedIndexPaths: [IndexPath], hide: Bool) {
+	private func performBatchHideToggle(trackableIDs: [String], hide: Bool) {
 		guard let slug = User.current?.attributes.slug else { return }
-		let trackableIDs = selectedIndexPaths.compactMap { currentSection.entries[safe: $0.item]?.trackableID }
 		guard !trackableIDs.isEmpty else { return }
 
 		Task { [weak self] in
@@ -401,14 +370,11 @@ extension LibraryViewController {
 		}
 	}
 
-	/// Removes the selected items from the library and exits edit mode.
+	/// Removes the given items from the library and exits edit mode.
 	///
-	/// - Parameters:
-	///    - currentSection: The list view controller that owns the selected items.
-	///    - selectedIndexPaths: The set of currently-selected index paths.
-	private func performBatchDelete(currentSection: LibraryListCollectionViewController, selectedIndexPaths: [IndexPath]) {
+	/// - Parameter trackableIDs: The trackable identifiers of the items.
+	private func performBatchDelete(trackableIDs: [String]) {
 		guard let slug = User.current?.attributes.slug else { return }
-		let trackableIDs = selectedIndexPaths.compactMap { currentSection.entries[safe: $0.item]?.trackableID }
 		guard !trackableIDs.isEmpty else { return }
 
 		Task { [weak self] in
@@ -418,7 +384,6 @@ extension LibraryViewController {
 				await LibraryOutbox.shared.enqueueRemove(trackableID: trackableID, userSlug: slug, kind: self.libraryKind)
 			}
 
-			currentSection.removeEntries(withTrackableIDs: Set(trackableIDs))
 			self.setEditing(false, animated: true)
 		}
 	}

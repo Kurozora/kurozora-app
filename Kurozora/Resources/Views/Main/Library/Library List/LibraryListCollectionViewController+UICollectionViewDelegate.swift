@@ -30,17 +30,6 @@ extension LibraryListCollectionViewController {
 		self.delegate?.libraryListViewController(self, didUpdateSelection: collectionView.indexPathsForSelectedItems ?? [])
 	}
 
-	override func collectionView(_ collectionView: UICollectionView, willDisplay cell: UICollectionViewCell, forItemAt indexPath: IndexPath) {
-		guard !self.isEditing, !self.isViewingOtherUser else { return }
-
-		if self.entries.count - 20 < indexPath.item && self.entries.count < self.totalLibraryItemsCount {
-			Task { [weak self] in
-				guard let self = self else { return }
-				await self.fetchLibrary()
-			}
-		}
-	}
-
 	override func setEditing(_ editing: Bool, animated: Bool) {
 		guard self.isEditing != editing else { return }
 
@@ -71,13 +60,14 @@ extension LibraryListCollectionViewController {
 
 	// MARK: - Managing Context Menus
 	override func collectionView(_ collectionView: UICollectionView, contextMenuConfigurationForItemAt indexPath: IndexPath, point: CGPoint) -> UIContextMenuConfiguration? {
-		guard !self.isEditing else { return nil }
+		guard !self.isEditing, let entry = self.projection(at: indexPath) else { return nil }
 		let collectionViewCell = collectionView.cellForItem(at: indexPath)
 
 		if self.isViewingOtherUser {
-			return self.projection(at: indexPath)?.contextMenuConfiguration(in: self, userInfo: ["indexPath": indexPath], sourceView: collectionViewCell?.contentView, barButtonItem: nil)
+			return entry.contextMenuConfiguration(in: self, userInfo: ["indexPath": indexPath], sourceView: collectionViewCell?.contentView, barButtonItem: nil)
 		}
 
-		return self.entries[safe: indexPath.item]?.contextMenuConfiguration(in: self, userInfo: ["indexPath": indexPath], sourceView: collectionViewCell?.contentView, barButtonItem: nil)
+		guard let slug = User.current?.attributes.slug else { return nil }
+		return LibraryStore.shared.entry(forTrackableID: entry.trackableID, userSlug: slug, kind: entry.kind)?.contextMenuConfiguration(in: self, userInfo: ["indexPath": indexPath], sourceView: collectionViewCell?.contentView, barButtonItem: nil)
 	}
 }

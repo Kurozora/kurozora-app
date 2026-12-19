@@ -61,11 +61,39 @@ final class LibraryStore {
 			Int64(kind.rawValue)
 		)
 		request.sortDescriptors = [NSSortDescriptor(key: "updatedAt", ascending: false)]
+		request.relationshipKeyPathsForPrefetching = ["trackable", "trackable.media", "review"]
 
 		do {
 			return try self.viewContext.fetch(request)
 		} catch {
 			storeLogger.error("Fetch failed: \(error.localizedDescription)")
+			return []
+		}
+	}
+
+	/// Returns the live library entries of the given trackables.
+	///
+	/// - Parameters:
+	///    - trackableIDs: The identifiers of the anime/manga/game models.
+	///    - userSlug: The user's account slug.
+	///    - kind: The library kind to fetch.
+	///
+	/// - Returns: An array of `LocalLibraryEntry` sorted by `updatedAt` descending.
+	func entries(forTrackableIDs trackableIDs: Set<String>, userSlug: String, kind: LibraryKind) -> [LocalLibraryEntry] {
+		let request = LocalLibraryEntry.fetchRequest()
+		request.predicate = NSPredicate(
+			format: "userSlug == %@ AND kindRaw == %d AND trackableID IN %@",
+			userSlug,
+			Int64(kind.rawValue),
+			Array(trackableIDs)
+		)
+		request.sortDescriptors = [NSSortDescriptor(key: "updatedAt", ascending: false)]
+		request.relationshipKeyPathsForPrefetching = ["trackable", "trackable.media", "review"]
+
+		do {
+			return try self.viewContext.fetch(request)
+		} catch {
+			storeLogger.error("Fetch by trackable failed: \(error.localizedDescription)")
 			return []
 		}
 	}
@@ -134,31 +162,6 @@ final class LibraryStore {
 		} catch {
 			storeLogger.error("Count failed: \(error.localizedDescription)")
 			return 0
-		}
-	}
-
-	/// The entry count per media type.
-	///
-	/// - Parameters:
-	///    - userSlug: The user's account slug.
-	///    - kind: The library kind.
-	///    - status: The status to filter by, or `.none` to count every status.
-	///
-	/// - Returns: The counts keyed by localized media type name.
-	func mediaTypeCounts(forUserSlug userSlug: String, kind: LibraryKind, status: LibraryStatus) -> [String: Int] {
-		let request = LocalLibraryEntry.fetchRequest()
-		request.predicate = Self.predicate(forUserSlug: userSlug, kind: kind, status: status)
-		request.relationshipKeyPathsForPrefetching = ["trackable"]
-
-		do {
-			let entries = try self.viewContext.fetch(request)
-			return entries.reduce(into: [:]) { counts, entry in
-				guard let name = entry.trackable?.mediaTypeName, !name.isEmpty else { return }
-				counts[name, default: 0] += 1
-			}
-		} catch {
-			storeLogger.error("Media type count failed: \(error.localizedDescription)")
-			return [:]
 		}
 	}
 

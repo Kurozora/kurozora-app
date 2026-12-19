@@ -35,10 +35,7 @@ extension LibraryListCollectionViewController: LibraryTableCollectionViewCellDel
 		guard let entry = self.entry(for: cell) else { return }
 
 		Task { [weak self] in
-			guard let self = self else { return }
-
-			await self.toggleFavorite(for: entry)
-			self.reconfigureAllSnapshotItems()
+			await self?.toggleFavorite(for: entry)
 		}
 	}
 
@@ -46,10 +43,7 @@ extension LibraryListCollectionViewController: LibraryTableCollectionViewCellDel
 		guard let entry = self.entry(for: cell) else { return }
 
 		Task { [weak self] in
-			guard let self = self else { return }
-
-			await self.toggleReminder(for: entry)
-			self.reconfigureAllSnapshotItems()
+			await self?.toggleReminder(for: entry)
 		}
 	}
 
@@ -57,10 +51,7 @@ extension LibraryListCollectionViewController: LibraryTableCollectionViewCellDel
 		guard let entry = self.entry(for: cell) else { return }
 
 		Task { [weak self] in
-			guard let self = self else { return }
-
-			await self.toggleVisibility(for: entry)
-			self.reconfigureAllSnapshotItems()
+			await self?.toggleVisibility(for: entry)
 		}
 	}
 
@@ -68,22 +59,21 @@ extension LibraryListCollectionViewController: LibraryTableCollectionViewCellDel
 		guard let entry = self.entry(for: cell) else { return }
 
 		Task { [weak self] in
-			guard let self = self else { return }
-
-			await self.rate(entry, score: rating)
-			self.reconfigureAllSnapshotItems()
+			await self?.rate(entry, score: rating)
 		}
 	}
 
 	// MARK: - Helpers
-	/// Returns the library entry the given cell currently shows.
+	/// Returns the local library entry the given cell currently shows.
 	///
 	/// - Parameter cell: The cell whose entry is returned.
 	///
-	/// - Returns: The library entry the cell shows.
+	/// - Returns: The local library entry the cell shows.
 	private func entry(for cell: LibraryTableCollectionViewCell) -> LocalLibraryEntry? {
-		guard let indexPath = self.collectionView.indexPath(for: cell) else { return nil }
-		return self.entries[safe: indexPath.item]
+		guard let indexPath = self.collectionView.indexPath(for: cell),
+		      let entry = self.projection(at: indexPath),
+		      let slug = User.current?.attributes.slug else { return nil }
+		return LibraryStore.shared.entry(forTrackableID: entry.trackableID, userSlug: slug, kind: entry.kind)
 	}
 
 	/// Enqueues a favorite toggle for the given entry.
@@ -176,11 +166,9 @@ extension LibraryListCollectionViewController: LibraryTableHeaderReusableViewDel
 			maxContentWidth = max(maxContentWidth, cell.contentWidth(for: column))
 		}
 
-		// Measure every loaded entry
 		let showPoster = self.libraryColumnPreferences.showPoster
-		let loadedEntries = self.isViewingOtherUser ? self.indexEntries : self.entries.map { LibraryEntryProjection(entry: $0) }
 
-		for entry in loadedEntries {
+		for entry in self.entries {
 			let text = LibraryTableCollectionViewCell.text(for: column, entry: entry)
 			guard !text.isEmpty else { continue }
 			maxContentWidth = max(maxContentWidth, LibraryTableCollectionViewCell.fittedWidth(forText: text, column: column, showPoster: showPoster))

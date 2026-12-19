@@ -211,10 +211,78 @@ extension LibraryViewController {
 			UserSettings.set(libraryKind.rawValue, forKey: .libraryKind)
 		}
 
-		self.libraryViewControllerDelegate?.libraryViewController(self, didChange: libraryKind)
+		for viewController in self.viewControllers {
+			guard let libraryListCollectionViewController = viewController as? LibraryListCollectionViewController else { continue }
+			libraryListCollectionViewController.updateLibraryKind(libraryKind)
+		}
 
+		self.loadLibrarySnapshot()
 		self.populateSortActions()
 		self.refreshMoreButtonMenu()
+	}
+}
+
+// MARK: - Library Entries
+extension LibraryViewController {
+	/// Replaces the entry provider with one for the viewed user and loads the active kind.
+	func reloadEntryProvider() {
+		self.librarySnapshot = nil
+		self.pushLibrarySnapshot(nil)
+
+		guard let viewedUser = self.viewedUser else {
+			self.entryProvider = nil
+			return
+		}
+
+		let entryProvider = LibraryEntryProvider(user: viewedUser)
+		entryProvider.onChange = { [weak self, weak entryProvider] snapshot in
+			guard let self, let entryProvider else { return }
+			self.applyLibrarySnapshot(snapshot, from: entryProvider)
+		}
+		self.entryProvider = entryProvider
+
+		self.loadLibrarySnapshot()
+	}
+
+	/// Loads the entries of the active kind and pushes them to every page.
+	func loadLibrarySnapshot() {
+		guard let entryProvider = self.entryProvider else { return }
+		let libraryKind = self.libraryKind
+
+		Task { [weak self] in
+			let snapshot: LibraryEntrySnapshot
+
+			do {
+				snapshot = try await entryProvider.snapshot(for: libraryKind)
+			} catch {
+				print("Library load failed: \(error.localizedDescription)")
+				snapshot = LibraryEntrySnapshot(kind: libraryKind, entries: [])
+			}
+
+			self?.applyLibrarySnapshot(snapshot, from: entryProvider)
+		}
+	}
+
+	/// Stores the given snapshot and pushes it to every page.
+	///
+	/// - Parameters:
+	///    - snapshot: The snapshot to apply.
+	///    - entryProvider: The provider the snapshot came from.
+	private func applyLibrarySnapshot(_ snapshot: LibraryEntrySnapshot, from entryProvider: LibraryEntryProvider) {
+		guard entryProvider === self.entryProvider, snapshot.kind == self.libraryKind else { return }
+
+		self.librarySnapshot = snapshot
+		self.pushLibrarySnapshot(snapshot)
+	}
+
+	/// Hands the given snapshot to every page.
+	///
+	/// - Parameter snapshot: The snapshot to hand over.
+	private func pushLibrarySnapshot(_ snapshot: LibraryEntrySnapshot?) {
+		for viewController in self.viewControllers {
+			guard let libraryListCollectionViewController = viewController as? LibraryListCollectionViewController else { continue }
+			libraryListCollectionViewController.librarySnapshot = snapshot
+		}
 	}
 }
 
@@ -231,6 +299,10 @@ extension LibraryViewController: LibraryListViewControllerDelegate {
 	func libraryListViewController(updateTotalCount totalCount: Int) {
 		self.lastReportedTotalCount = totalCount
 		self.updateNavigationSubtitle()
+	}
+
+	func libraryListViewControllerDidRequestRefresh(_ viewController: LibraryListCollectionViewController) async {
+		await self.entryProvider?.refresh(kind: self.libraryKind)
 	}
 
 	/// Renders the item count as the navigation subtitle.
@@ -272,14 +344,12 @@ extension LibraryViewController {
 
 		for index in 0 ..< count {
 			let libraryListCollectionViewController = LibraryListCollectionViewController()
-			let libraryStatus = LibraryStatus.all[index]
-
-			libraryListCollectionViewController.libraryCellStyle = UserSettings.libraryCellStyle(for: self.libraryKind, status: libraryStatus)
-
-			libraryListCollectionViewController.libraryStatus = libraryStatus
+			libraryListCollectionViewController.libraryStatus = LibraryStatus.all[index]
 			libraryListCollectionViewController.sectionIndex = index
 			libraryListCollectionViewController.user = self.user
 			libraryListCollectionViewController.delegate = self
+			libraryListCollectionViewController.updateLibraryKind(self.libraryKind)
+			libraryListCollectionViewController.librarySnapshot = self.librarySnapshot
 			viewControllers.append(libraryListCollectionViewController)
 		}
 

@@ -82,7 +82,13 @@ extension LibraryListCollectionViewController {
 		let status = LibrarySyncProgress.shared.isSyncing
 			? L10n.syncingNow
 			: LibrarySyncProgress.lastSyncSentence(for: LocalSyncCursor.lastSyncedAt(forUserSlug: userSlug, in: PersistenceController.shared.viewContext))
-		let counts = LibraryStore.shared.mediaTypeCounts(forUserSlug: userSlug, kind: self.libraryKind, status: self.libraryStatus)
+
+		var counts: [String: Int] = [:]
+
+		if let librarySnapshot = self.librarySnapshot, librarySnapshot.kind == self.libraryKind {
+			counts = librarySnapshot.mediaTypeCounts(status: self.libraryStatus)
+		}
+
 		let orderedNames = self.orderedMediaTypeNames
 		let stats = counts
 			.sorted { lhs, rhs in

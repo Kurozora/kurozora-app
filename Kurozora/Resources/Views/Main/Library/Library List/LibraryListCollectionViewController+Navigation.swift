@@ -21,19 +21,18 @@ extension LibraryListCollectionViewController {
 extension LibraryListCollectionViewController: UICollectionViewDragDelegate {
 	func collectionView(_ collectionView: UICollectionView, itemsForBeginning session: UIDragSession, at indexPath: IndexPath) -> [UIDragItem] {
 		guard let libraryBaseCollectionViewCell = collectionView.cellForItem(at: indexPath) as? LibraryBaseCollectionViewCell else { return [] }
-		guard let item = self.dataSource.itemIdentifier(for: indexPath) else { return [] }
+		guard let entry = self.projection(at: indexPath) else { return [] }
 
 		let userActivity: NSUserActivity
 		var localObject: LocalLibraryEntry?
 
-		switch item {
-		case .entry(let objectID):
-			guard let selectedEntry = LibraryStore.shared.entry(for: objectID) else { return [] }
-			userActivity = selectedEntry.openDetailUserActivity
-			localObject = selectedEntry
-		case .indexEntry:
-			guard let selectedEntry = self.projection(for: item, at: indexPath) else { return [] }
-			userActivity = selectedEntry.openDetailUserActivity
+		if self.isViewingOtherUser {
+			userActivity = entry.openDetailUserActivity
+		} else {
+			guard let slug = User.current?.attributes.slug,
+			      let localEntry = LibraryStore.shared.entry(forTrackableID: entry.trackableID, userSlug: slug, kind: entry.kind) else { return [] }
+			userActivity = localEntry.openDetailUserActivity
+			localObject = localEntry
 		}
 
 		let itemProvider = NSItemProvider(object: (libraryBaseCollectionViewCell as? LibraryDetailedCollectionViewCell)?.episodeImageView?.image ?? libraryBaseCollectionViewCell.posterImageView.image ?? .Placeholders.showPoster)

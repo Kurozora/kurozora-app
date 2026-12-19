@@ -6,7 +6,6 @@
 //  Copyright © 2026 Kurozora. All rights reserved.
 //
 
-import CoreData
 import KurozoraKit
 import UIKit
 
@@ -18,9 +17,6 @@ protocol LibraryListViewControllerDelegate: AnyObject {
 	func libraryListViewController(willScrollTo index: Int)
 
 	/// Tells the delegate that the sort selection changed.
-	///
-	/// Emitted whenever ``LibraryListCollectionViewController/librarySortType`` or
-	/// ``LibraryListCollectionViewController/librarySortTypeOption`` is written to.
 	///
 	/// - Parameters:
 	///    - sortType: The sort type the list is now sorted by.
@@ -38,6 +34,11 @@ protocol LibraryListViewControllerDelegate: AnyObject {
 	///    - viewController: The list whose selection changed.
 	///    - selectedIndexPaths: The set of currently-selected index paths.
 	func libraryListViewController(_ viewController: LibraryListCollectionViewController, didUpdateSelection selectedIndexPaths: [IndexPath])
+
+	/// Asks the delegate to refresh the library.
+	///
+	/// - Parameter viewController: The list that requested the refresh.
+	func libraryListViewControllerDidRequestRefresh(_ viewController: LibraryListCollectionViewController) async
 }
 
 // MARK: - SectionLayoutKind
@@ -57,11 +58,8 @@ extension LibraryListCollectionViewController {
 extension LibraryListCollectionViewController {
 	/// The list of available library list item kinds.
 	enum ItemKind: nonisolated Hashable {
-		/// The item refers to a ``LocalLibraryEntry`` row in the local store.
-		case entry(_ objectID: NSManagedObjectID)
-
-		/// The item refers to an entry of another user's library index.
-		case indexEntry(_ trackableID: String)
+		/// The item refers to the library entry of a trackable.
+		case entry(_ trackableID: String)
 	}
 }
 
@@ -84,37 +82,7 @@ extension LibraryListCollectionViewController: LibraryViewControllerDataSource {
 
 // MARK: - LibraryViewControllerDelegate
 extension LibraryListCollectionViewController: LibraryViewControllerDelegate {
-	/// Updates the list to reflect a change in the library kind chosen by the parent controller.
-	///
-	/// Restores the persisted sort and cell style for the new `(kind, status)` pair, triggers a
-	/// refetch, and refreshes the empty-data view copy so it reads correctly for the new kind.
-	///
-	/// - Parameters:
-	///    - view: The ``LibraryViewController`` that initiated the change.
-	///    - libraryKind: The newly selected library kind.
-	func libraryViewController(_ view: LibraryViewController, didChange libraryKind: LibraryKind) {
-		let (sortType, sortOption) = UserSettings.librarySortTypes[libraryKind]?[self.libraryStatus] ?? (LibrarySortType.none, LibrarySortOption.none)
-
-		self.libraryKind = libraryKind
-		self.libraryCellStyle = UserSettings.libraryCellStyle(for: libraryKind, status: self.libraryStatus)
-		self.libraryColumnPreferences = UserSettings.libraryColumnPreferences(for: libraryKind, status: self.libraryStatus)
-		self.libraryCompactTitleVisibility = UserSettings.libraryCompactTitleVisibility(for: libraryKind, status: self.libraryStatus)
-
-		// Reset data and refetch
-		self.entries = []
-		self.indexEntries = []
-		self.updateDataSource()
-
-		// Refresh view
-		self.refreshTableHeader()
-		self.collectionView.collectionViewLayout.invalidateLayout()
-
-		self.sortLibrary(by: sortType, option: sortOption)
-		self.configureEmptyDataView()
-		self.rebindLibraryObserver()
-	}
-
-	/// Applies a new sort selection and refetches the library in the background.
+	/// Applies a new sort selection to the page's entries.
 	///
 	/// - Parameters:
 	///    - sortType: The new sort type to apply.
@@ -122,15 +90,9 @@ extension LibraryListCollectionViewController: LibraryViewControllerDelegate {
 	func sortLibrary(by sortType: LibrarySortType, option: LibrarySortOption) {
 		self.librarySortType = sortType
 		self.librarySortTypeOption = option
+		self.entries = self.makeEntries()
 
-		if !self.isViewingOtherUser {
-			self.entries = []
-			self.updateDataSource()
-		}
-
-		Task { [weak self] in
-			guard let self = self else { return }
-			await self.fetchLibrary()
-		}
+		guard self.isViewLoaded else { return }
+		self.applyEntries(reconfiguring: [])
 	}
 }

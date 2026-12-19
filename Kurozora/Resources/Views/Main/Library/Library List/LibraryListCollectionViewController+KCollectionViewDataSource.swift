@@ -6,7 +6,6 @@
 //  Copyright © 2021 Kurozora. All rights reserved.
 //
 
-import CoreData
 import KurozoraKit
 import UIKit
 
@@ -62,25 +61,6 @@ extension LibraryListCollectionViewController {
 		}
 	}
 
-	override func updateDataSource() {
-		self.snapshot = NSDiffableDataSourceSnapshot<SectionLayoutKind, ItemKind>()
-		self.snapshot.appendSections([.main])
-
-		if self.isViewingOtherUser {
-			self.snapshot.appendItems(self.indexEntries.map { ItemKind.indexEntry($0.trackableID) }, toSection: .main)
-		} else {
-			// Dedup objectIDs in `entries` itself.
-			var seenObjectIDs = Set<NSManagedObjectID>()
-			self.entries.removeAll { entry in
-				!seenObjectIDs.insert(entry.objectID).inserted
-			}
-
-			self.snapshot.appendItems(self.entries.map { ItemKind.entry($0.objectID) }, toSection: .main)
-		}
-
-		self.dataSource.apply(self.snapshot, animatingDifferences: true)
-	}
-
 	// MARK: - Helpers
 	/// Returns the cell style that drives rendering for the current trait collection.
 	///
@@ -132,14 +112,12 @@ extension LibraryListCollectionViewController {
 	/// - Returns: The projection of the item.
 	func projection(for item: ItemKind, at indexPath: IndexPath) -> LibraryEntryProjection? {
 		switch item {
-		case .entry(let objectID):
-			return LibraryStore.shared.entry(for: objectID).map { LibraryEntryProjection(entry: $0) }
-		case .indexEntry(let trackableID):
-			if let indexEntry = self.indexEntries[safe: indexPath.item], indexEntry.trackableID == trackableID {
-				return indexEntry
+		case .entry(let trackableID):
+			if let entry = self.entries[safe: indexPath.item], entry.trackableID == trackableID {
+				return entry
 			}
 
-			return self.indexEntries.first { $0.trackableID == trackableID }
+			return self.librarySnapshot?.entry(forTrackableID: trackableID)
 		}
 	}
 

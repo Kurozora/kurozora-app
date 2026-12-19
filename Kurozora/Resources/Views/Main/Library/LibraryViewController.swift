@@ -29,7 +29,7 @@ class LibraryViewController: KTabbedViewController, ProfileNavigable {
 	/// The bar button item that exits batch-edit mode.
 	var cancelEditingBarButtonItem = UIBarButtonItem()
 
-	/// The bar button item that toggles between selecting and deselecting every loaded item.
+	/// The bar button item that toggles between selecting and deselecting every item.
 	var selectAllBarButtonItem = UIBarButtonItem()
 
 	/// The bar button item that hosts the favorite, reminder and hide overflow menu.
@@ -66,12 +66,20 @@ class LibraryViewController: KTabbedViewController, ProfileNavigable {
 	/// The most recent total item count reported by the visible list.
 	var lastReportedTotalCount: Int = 0
 
+	/// The provider of the viewed user's library entries.
+	var entryProvider: LibraryEntryProvider?
+
+	/// The library entries of the active kind.
+	var librarySnapshot: LibraryEntrySnapshot?
+
 	weak var libraryViewControllerDataSource: LibraryViewControllerDataSource?
 	weak var libraryViewControllerDelegate: LibraryViewControllerDelegate?
 
 	// MARK: - View
 	override func viewWillReload() {
 		super.viewWillReload()
+
+		self.reloadEntryProvider()
 
 		DispatchQueue.main.async { [weak self] in
 			guard let self = self else { return }
@@ -92,6 +100,7 @@ class LibraryViewController: KTabbedViewController, ProfileNavigable {
 		self.configureView()
 
 		self.enableActions()
+		self.reloadEntryProvider()
 
 		NotificationCenter.default.addObserver(self, selector: #selector(self.handleLibrarySyncProgressDidChange), name: .KLibrarySyncProgressDidChange, object: nil)
 		NotificationCenter.default.addObserver(self, selector: #selector(self.handleReachabilityDidChange), name: .reachabilityChanged, object: nil)

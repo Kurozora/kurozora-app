@@ -22,129 +22,77 @@ extension LibraryListCollectionViewController {
 		}
 	}
 
-	/// Fetches the viewed user's library entries and applies them to the data source.
-	func fetchLibrary() async {
-		guard self.viewedUser != nil else {
-			DispatchQueue.main.async { [weak self] in
-				guard let self = self else { return }
-				self.entries.removeAll()
-				self.collectionView.reloadData {
-					self.toggleEmptyDataView()
-				}
-			}
-
-			return
-		}
-
-		if self.isViewingOtherUser {
-			await self.fetchLibraryIndex()
-			return
-		}
-
-		DispatchQueue.main.async { [weak self] in
-			guard let self = self else { return }
-
-			self.collectionView.backgroundView?.alpha = 0
-
-			self._prefersActivityIndicatorHidden = false
-		}
-
-		self.fetchLibraryFromLocalStore()
-
-		DispatchQueue.main.async { [weak self] in
-			guard let self = self else { return }
-
-			self.updateDataSource()
-			self._prefersActivityIndicatorHidden = true
-			self.toggleEmptyDataView()
-		}
+	/// Whether the entries of the active kind are still loading.
+	var isLoadingEntries: Bool {
+		return self.viewedUser != nil && self.librarySnapshot?.kind != self.libraryKind
 	}
 
-	/// Re-reads the currently-loaded window from the local store in its canonical sort order.
+	/// Switches the page to the given library kind.
 	///
-	/// Used after an in-place data change that could have moved an entry's sort position, so
-	/// the applied snapshot stays identical to `LibraryStore`'s current ordering without
-	/// resetting how many entries are loaded.
-	func resyncEntriesFromStore() {
-		guard let slug = User.current?.attributes.slug, !self.entries.isEmpty else { return }
+	/// - Parameter libraryKind: The library kind to show.
+	func updateLibraryKind(_ libraryKind: LibraryKind) {
+		let (sortType, sortOption) = UserSettings.librarySortTypes[libraryKind]?[self.libraryStatus] ?? (LibrarySortType.none, LibrarySortOption.none)
 
-		self.entries = LibraryStore.shared.entries(
-			forUserSlug: slug,
-			kind: self.libraryKind,
-			status: self.libraryStatus,
-			sortType: self.librarySortType,
-			sortOption: self.librarySortTypeOption,
-			offset: 0,
-			limit: self.entries.count
-		)
-		self.updateDataSource()
+		self.libraryKind = libraryKind
+		self.libraryCellStyle = UserSettings.libraryCellStyle(for: libraryKind, status: self.libraryStatus)
+		self.libraryColumnPreferences = UserSettings.libraryColumnPreferences(for: libraryKind, status: self.libraryStatus)
+		self.libraryCompactTitleVisibility = UserSettings.libraryCompactTitleVisibility(for: libraryKind, status: self.libraryStatus)
+		self.librarySortType = sortType
+		self.librarySortTypeOption = sortOption
+		self.entries = self.makeEntries()
+
+		guard self.isViewLoaded else { return }
+
+		self.refreshTableHeader()
+		self.collectionView.collectionViewLayout.invalidateLayout()
+		self.configureEmptyDataView()
+		self.applyEntries(reconfiguring: [])
 	}
 
-	/// Reads a page of library entries from the local store and appends them to ``entries``.
-	private func fetchLibraryFromLocalStore() {
-		guard let slug = User.current?.attributes.slug else { return }
+	/// Returns the entries of the page in display order.
+	///
+	/// - Returns: The sorted entries of the page's status.
+	func makeEntries() -> [LibraryEntryProjection] {
+		guard let librarySnapshot = self.librarySnapshot, librarySnapshot.kind == self.libraryKind else { return [] }
+		return librarySnapshot.entries(status: self.libraryStatus, sortType: self.librarySortType, sortOption: self.librarySortTypeOption)
+	}
 
-		let isFirstPage = self.entries.isEmpty
-		let pageSize = isFirstPage ? 25 : 100
-		let offset = self.entries.count
+	/// Applies the page's entries to the data source.
+	///
+	/// - Parameter trackableIDs: The trackable identifiers of the entries to reconfigure.
+	func applyEntries(reconfiguring trackableIDs: Set<String>) {
+		let isLoading = self.isLoadingEntries
+		let items = self.entries.map { ItemKind.entry($0.trackableID) }
 
-		let page = LibraryStore.shared.entries(
-			forUserSlug: slug,
-			kind: self.libraryKind,
-			status: self.libraryStatus,
-			sortType: self.librarySortType,
-			sortOption: self.librarySortTypeOption,
-			offset: offset,
-			limit: pageSize
-		)
-		let total = LibraryStore.shared.count(forUserSlug: slug, kind: self.libraryKind, status: self.libraryStatus)
-		self.totalLibraryItemsCount = total
-		self.refreshSyncStatus()
+		var itemSnapshot = NSDiffableDataSourceSnapshot<SectionLayoutKind, ItemKind>()
+		itemSnapshot.appendSections([.main])
+		itemSnapshot.appendItems(items, toSection: .main)
 
-		if self.isPageVisible {
-			self.delegate?.libraryListViewController(updateTotalCount: total)
-		}
+		if !isLoading, self.appliedLibraryKind == self.libraryKind {
+			let appliedItems = Set(self.dataSource.snapshot().itemIdentifiers)
+			let currentItems = Set(items)
+			let reconfiguredItems = trackableIDs
+				.map { ItemKind.entry($0) }
+				.filter { appliedItems.contains($0) && currentItems.contains($0) }
 
-		if isFirstPage {
-			self.entries = page
+			itemSnapshot.reconfigureItems(reconfiguredItems)
+			self.dataSource.apply(itemSnapshot, animatingDifferences: true)
 		} else {
-			self.entries.append(contentsOf: page)
-		}
-	}
-
-	/// Fetches the viewed user's library index and applies the active status page to the data source.
-	private func fetchLibraryIndex() async {
-		guard let viewedUser = self.viewedUser else { return }
-		let libraryKind = self.libraryKind
-
-		self.collectionView.backgroundView?.alpha = 0
-		self._prefersActivityIndicatorHidden = false
-
-		do {
-			let index = try await LibraryIndexStore.shared.index(forUser: viewedUser, kind: libraryKind)
-			guard libraryKind == self.libraryKind else { return }
-
-			self.indexEntries = LibraryIndexStore.entries(
-				from: index,
-				status: self.libraryStatus,
-				sortType: self.librarySortType,
-				sortOption: self.librarySortTypeOption
-			)
-		} catch {
-			guard libraryKind == self.libraryKind else { return }
-
-			print("Library index fetch failed: \(error.localizedDescription)")
-			self.indexEntries = []
+			self.dataSource.applySnapshotUsingReloadData(itemSnapshot)
 		}
 
-		self.totalLibraryItemsCount = self.indexEntries.count
+		self.appliedLibraryKind = isLoading ? nil : self.libraryKind
+		self.totalLibraryItemsCount = self.entries.count
 
 		if self.isPageVisible {
 			self.delegate?.libraryListViewController(updateTotalCount: self.totalLibraryItemsCount)
 		}
 
-		self.updateDataSource()
-		self._prefersActivityIndicatorHidden = true
+		if !self.isViewingOtherUser {
+			self.refreshSyncStatus()
+		}
+
+		self._prefersActivityIndicatorHidden = !isLoading
 		self.toggleEmptyDataView()
 	}
 }
@@ -153,7 +101,9 @@ extension LibraryListCollectionViewController {
 extension LibraryListCollectionViewController {
 	/// Fades the empty-data view in or out based on whether the collection has any items.
 	func toggleEmptyDataView() {
-		if self.collectionView.numberOfItems == 0 || self.viewedUser == nil {
+		if self.isLoadingEntries {
+			self.collectionView.backgroundView?.alpha = 0
+		} else if self.entries.isEmpty || self.viewedUser == nil {
 			self.collectionView.backgroundView?.animateFadeIn()
 		} else {
 			self.collectionView.backgroundView?.animateFadeOut()

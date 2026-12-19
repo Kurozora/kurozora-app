@@ -14,9 +14,6 @@ protocol LibraryViewControllerDelegate: AnyObject {
 	///
 	/// - Parameter sortType: The sort type by which the library should be sorted.
 	func sortLibrary(by sortType: LibrarySortType, option: LibrarySortOption)
-
-	/// Tells your `LibraryViewControllerDelegate` the current library kind value changed.
-	func libraryViewController(_ view: LibraryViewController, didChange libraryKind: LibraryKind)
 }
 
 protocol LibraryViewControllerDataSource: AnyObject {
