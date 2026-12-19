@@ -42,11 +42,17 @@ struct DetailHeaderConfiguration {
 	/// The color behind the item's poster.
 	let posterBackgroundColorHex: String?
 
+	/// The color space of the color behind the item's poster.
+	let posterColorSpace: ColorSpace?
+
 	/// The source URL of the item's banner.
 	let bannerURLString: String
 
 	/// The color behind the item's banner.
 	let bannerBackgroundColorHex: String?
+
+	/// The color space of the color behind the item's banner.
+	let bannerColorSpace: ColorSpace?
 
 	/// The URL of the item's trailer.
 	let trailerURLString: String?
@@ -69,8 +75,10 @@ struct DetailHeaderConfiguration {
 		self.poster = show.attributes.poster
 		self.banner = show.attributes.banner
 		self.posterBackgroundColorHex = show.attributes.poster?.backgroundColor
+		self.posterColorSpace = show.attributes.poster?.colorSpace
 		self.bannerURLString = show.attributes.banner?.url ?? show.attributes.poster?.url ?? ""
 		self.bannerBackgroundColorHex = show.attributes.banner?.backgroundColor
+		self.bannerColorSpace = show.attributes.banner?.colorSpace
 		self.trailerURLString = show.attributes.videoUrl
 		self.synopsis = show.attributes.synopsis
 	}
@@ -89,8 +97,10 @@ struct DetailHeaderConfiguration {
 		self.poster = literature.attributes.poster
 		self.banner = literature.attributes.banner
 		self.posterBackgroundColorHex = literature.attributes.poster?.backgroundColor
+		self.posterColorSpace = literature.attributes.poster?.colorSpace
 		self.bannerURLString = literature.attributes.banner?.url ?? literature.attributes.poster?.url ?? ""
 		self.bannerBackgroundColorHex = literature.attributes.banner?.backgroundColor
+		self.bannerColorSpace = literature.attributes.banner?.colorSpace
 		self.trailerURLString = nil
 		self.synopsis = literature.attributes.synopsis
 	}
@@ -109,8 +119,10 @@ struct DetailHeaderConfiguration {
 		self.poster = game.attributes.poster
 		self.banner = game.attributes.banner
 		self.posterBackgroundColorHex = game.attributes.poster?.backgroundColor
+		self.posterColorSpace = game.attributes.poster?.colorSpace
 		self.bannerURLString = game.attributes.banner?.url ?? game.attributes.poster?.url ?? ""
 		self.bannerBackgroundColorHex = game.attributes.banner?.backgroundColor
+		self.bannerColorSpace = game.attributes.banner?.colorSpace
 		self.trailerURLString = nil
 		self.synopsis = game.attributes.synopsis
 	}
@@ -131,8 +143,10 @@ struct DetailHeaderConfiguration {
 		self.poster = trackable?.poster?.media
 		self.banner = trackable?.banner?.media
 		self.posterBackgroundColorHex = trackable?.poster?.backgroundColor
+		self.posterColorSpace = trackable?.poster?.media.colorSpace
 		self.bannerURLString = trackable?.banner?.url ?? trackable?.poster?.url ?? ""
 		self.bannerBackgroundColorHex = trackable?.banner?.backgroundColor ?? trackable?.poster?.backgroundColor
+		self.bannerColorSpace = (trackable?.banner ?? trackable?.poster)?.media.colorSpace
 		self.trailerURLString = nil
 		self.synopsis = nil
 	}

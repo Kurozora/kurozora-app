@@ -6,6 +6,7 @@
 //  Copyright © 2019 Kurozora. All rights reserved.
 //
 
+import KurozoraKit
 import UIKit
 
 extension UIColor {
@@ -147,6 +148,26 @@ extension UIColor {
 		let green = (hexValue >> 8) & 0xFF
 		let blue = hexValue & 0xFF
 		self.init(red: red, green: green, blue: blue, transparency: trans)
+	}
+
+	/// Create Color from hexadecimal string whose values are in the given color space.
+	///
+	/// - Parameters:
+	///   - hexString: hexadecimal string (examples: EDE7F6, 0xEDE7F6, #EDE7F6, #0ff, 0xF0F, ..).
+	///   - colorSpace: the color space of the hexadecimal string's values.
+	convenience init?(hexString: String, colorSpace: ColorSpace?) {
+		guard let colorSpace, colorSpace != .sRGB else {
+			self.init(hexString: hexString)
+			return
+		}
+
+		guard
+			let components = UIColor(hexString: hexString)?.cgColor.components,
+			let cgColorSpace = colorSpace.cgColorSpace,
+			let cgColor = CGColor(colorSpace: cgColorSpace, components: components)
+		else { return nil }
+
+		self.init(cgColor: cgColor)
 	}
 
 	// MARK: - Properties

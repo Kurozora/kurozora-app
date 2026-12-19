@@ -133,7 +133,7 @@ extension ShowDetailHeaderCollectionViewCell {
 	///
 	/// - Parameter configuration: The values the header presents.
 	private func configurePoster(using configuration: DetailHeaderConfiguration) {
-		if let posterBackgroundColor = configuration.posterBackgroundColorHex.flatMap({ UIColor(hexString: $0) }) {
+		if let posterBackgroundColor = configuration.posterBackgroundColorHex.flatMap({ UIColor(hexString: $0, colorSpace: configuration.posterColorSpace) }) {
 			self.posterImageView.backgroundColor = posterBackgroundColor
 		} else {
 			self.posterImageView.theme_backgroundColor = KThemePicker.tableViewCellBackgroundColor.rawValue
@@ -164,7 +164,7 @@ extension ShowDetailHeaderCollectionViewCell {
 	///
 	/// - Parameter configuration: The values the header presents.
 	private func configureBanner(using configuration: DetailHeaderConfiguration) {
-		if let bannerBackgroundColor = configuration.bannerBackgroundColorHex.flatMap({ UIColor(hexString: $0) }) {
+		if let bannerBackgroundColor = configuration.bannerBackgroundColorHex.flatMap({ UIColor(hexString: $0, colorSpace: configuration.bannerColorSpace) }) {
 			self.bannerImageView.backgroundColor = bannerBackgroundColor
 		} else {
 			self.bannerImageView.theme_backgroundColor = KThemePicker.tableViewCellBackgroundColor.rawValue
