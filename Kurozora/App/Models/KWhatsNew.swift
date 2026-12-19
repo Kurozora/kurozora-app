@@ -6,7 +6,7 @@
 //  Copyright © 2019 Kurozora. All rights reserved.
 //
 
-import WhatsNew
+import UIKit
 
 class KWhatsNew {
 	/// Features of the current version of the app. Don't forget to change

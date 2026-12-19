@@ -59,7 +59,7 @@ class EndOfListView: UIView {
 
 		NSLayoutConstraint.activate([
 			self.imageView.topAnchor.constraint(equalTo: self.topAnchor, constant: 24),
-			self.imageView.centerXAnchor.constraint(equalTo: self.centerXAnchor),
+			self.imageView.centerXAnchor.constraint(equalTo: self.layoutMarginsGuide.centerXAnchor),
 			self.imageView.widthAnchor.constraint(equalToConstant: 96),
 			self.imageView.heightAnchor.constraint(equalToConstant: 96),
 

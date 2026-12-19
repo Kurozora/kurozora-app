@@ -10,7 +10,6 @@ import Combine
 import KurozoraKit
 import SPConfetti
 import UIKit
-import WhatsNew
 
 class HomeCollectionViewController: KCollectionViewController, SectionFetchable, MusicResolving, ProfileNavigable, TypedSegueHandling {
 	// MARK: - Enums
@@ -416,9 +415,10 @@ class HomeCollectionViewController: KCollectionViewController, SectionFetchable,
 
 	/// Shows what's new in the app if necessary.
 	fileprivate func showWhatsNew() {
-		if WhatsNew.shouldPresent(with: .majorVersion) {
-			let whatsNew = WhatsNewViewController(titleText: L10n.whatsNew, buttonText: L10n.continue, items: KWhatsNew.current)
-			self.present(whatsNew, animated: true)
+		if WhatsNewViewController.shouldPresent {
+			let whatsNewViewController = WhatsNewViewController(items: KWhatsNew.current)
+			whatsNewViewController.adaptPresentation(to: self)
+			self.present(whatsNewViewController, animated: true)
 		}
 	}
 
