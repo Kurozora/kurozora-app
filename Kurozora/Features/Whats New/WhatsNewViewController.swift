@@ -45,8 +45,11 @@ final class WhatsNewViewController: KViewController {
 	/// The view showing a Kuro-chan sticker after the last feature.
 	private let endOfListView = EndOfListView()
 
-	/// The view holding the continue button at the bottom of the screen.
+	/// The view holding the privacy policy link and the continue button at the bottom of the screen.
 	private let buttonContainerView = UIView()
+
+	/// The button showing the privacy policy.
+	private let privacyPolicyButton = KButton()
 
 	/// The button dismissing the screen.
 	private let continueButton = KTintedButton()
@@ -199,10 +202,23 @@ final class WhatsNewViewController: KViewController {
 		])
 	}
 
-	/// Pins the continue button to the bottom of the screen.
+	/// Pins the privacy policy link and the continue button to the bottom of the screen.
 	private func configureButtonContainerView() {
 		self.buttonContainerView.translatesAutoresizingMaskIntoConstraints = false
 		self.view.addSubview(self.buttonContainerView)
+
+		self.privacyPolicyButton.translatesAutoresizingMaskIntoConstraints = false
+		self.privacyPolicyButton.setTitle(L10n.aboutKurozoraAndPrivacy, for: .normal)
+		self.privacyPolicyButton.titleLabel?.font = .preferredFont(forTextStyle: .body)
+		self.privacyPolicyButton.titleLabel?.adjustsFontForContentSizeCategory = true
+		self.privacyPolicyButton.titleLabel?.numberOfLines = 0
+		self.privacyPolicyButton.titleLabel?.lineBreakMode = .byWordWrapping
+		self.privacyPolicyButton.titleLabel?.textAlignment = .center
+		self.privacyPolicyButton.addAction(UIAction { [weak self] _ in
+			guard let self = self else { return }
+			self.showPrivacyPolicy()
+		}, for: .primaryActionTriggered)
+		self.buttonContainerView.addSubview(self.privacyPolicyButton)
 
 		self.continueButton.translatesAutoresizingMaskIntoConstraints = false
 		self.continueButton.setTitle(L10n.continue, for: .normal)
@@ -240,7 +256,11 @@ final class WhatsNewViewController: KViewController {
 			self.buttonContainerView.trailingAnchor.constraint(equalTo: self.view.trailingAnchor),
 			self.buttonContainerView.bottomAnchor.constraint(equalTo: self.view.bottomAnchor),
 
-			self.continueButton.topAnchor.constraint(equalTo: self.buttonContainerView.topAnchor, constant: 16.0),
+			self.privacyPolicyButton.topAnchor.constraint(equalTo: self.buttonContainerView.topAnchor, constant: 12.0),
+			self.privacyPolicyButton.centerXAnchor.constraint(equalTo: self.contentStackView.centerXAnchor),
+			self.privacyPolicyButton.widthAnchor.constraint(lessThanOrEqualTo: self.continueButton.widthAnchor),
+
+			self.continueButton.topAnchor.constraint(equalTo: self.privacyPolicyButton.bottomAnchor, constant: 8.0),
 			self.continueButton.centerXAnchor.constraint(equalTo: self.contentStackView.centerXAnchor),
 			self.continueButton.widthAnchor.constraint(lessThanOrEqualToConstant: 480.0),
 			continueButtonWidthConstraint,
@@ -411,6 +431,12 @@ final class WhatsNewViewController: KViewController {
 
 		self.scrollView.contentInset.bottom = bottomInset
 		self.scrollView.verticalScrollIndicatorInsets.bottom = bottomInset
+	}
+
+	/// Shows the privacy policy over the screen.
+	private func showPrivacyPolicy() {
+		let kNavigationController = KNavigationController(rootViewController: LegalViewController())
+		self.present(kNavigationController, animated: true)
 	}
 
 	/// Saves the app version as presented and dismisses the screen.

@@ -1465,6 +1465,20 @@ extension L10n {
 			)
 		}
 	}
+	/// The string for the link that opens the privacy policy from the What's New screen.
+	///
+	/// - Tag: L10n-aboutKurozoraAndPrivacy
+	static var aboutKurozoraAndPrivacy: String {
+		L10n.resolve {
+			String(
+				localized: "About Kurozora & Privacy",
+				table: "Account",
+				bundle: LanguageManager.shared.bundle,
+				locale: LanguageManager.shared.locale,
+				comment: "A link above the Continue button on the What's New screen that opens Kurozora's privacy policy."
+			)
+		}
+	}
 	/// The attributed footer string linking to the privacy policy, styled via the active theme.
 	///
 	/// - Tag: L10n-visitPrivacyPolicy
