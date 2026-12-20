@@ -123,6 +123,10 @@ extension LibraryListCollectionViewController {
 
 // MARK: - UIScrollViewDelegate
 extension LibraryListCollectionViewController {
+	override func scrollViewDidScroll(_ scrollView: UIScrollView) {
+		self.updateStatusHeaderEdgeEffect()
+	}
+
 	override func scrollViewWillEndDragging(_ scrollView: UIScrollView, withVelocity velocity: CGPoint, targetContentOffset: UnsafeMutablePointer<CGPoint>) {
 		guard let syncStatusFrame = self.syncStatusFrame else { return }
 

@@ -38,7 +38,7 @@ extension LibraryListCollectionViewController {
 		}
 	}
 
-	/// Moves the scroll edge effect onto the status header crossing the top edge.
+	/// Keeps the scroll edge effect on whichever status header overlaps the top edge.
 	func updateStatusHeaderEdgeEffect() {
 		guard #available(iOS 26.0, *), self.viewMode == .list else { return }
 
@@ -54,9 +54,17 @@ extension LibraryListCollectionViewController {
 		}
 
 		let topEdgeY = self.collectionView.contentOffset.y + self.collectionView.adjustedContentInset.top
-		let topStatusHeader = self.collectionView.visibleSupplementaryViews(ofKind: LibraryStatusHeaderReusableView.elementKind).first { statusHeader in
-			statusHeader.frame.minY <= topEdgeY && statusHeader.frame.maxY > topEdgeY
+		let overlapMargin: CGFloat = 1.0
+
+		func overlapsTopEdge(_ statusHeader: UIView) -> Bool {
+			return statusHeader.frame.minY <= topEdgeY + overlapMargin && statusHeader.frame.maxY > topEdgeY - overlapMargin
 		}
+
+		if let currentStatusHeader = interaction.view, overlapsTopEdge(currentStatusHeader) {
+			return
+		}
+
+		let topStatusHeader = self.collectionView.visibleSupplementaryViews(ofKind: LibraryStatusHeaderReusableView.elementKind).first(where: overlapsTopEdge)
 
 		guard interaction.view !== topStatusHeader else { return }
 
